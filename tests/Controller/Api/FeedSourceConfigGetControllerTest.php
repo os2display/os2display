@@ -6,7 +6,7 @@ namespace App\Tests\Controller\Api;
 
 use App\Controller\Api\FeedSourceConfigGetController;
 use App\Entity\Tenant\FeedSource;
-use App\Feed\FeedConfigurationException;
+use App\Feed\FeedException;
 use App\Repository\FeedSourceRepository;
 use App\Service\FeedService;
 use App\Utils\ValidationUtils;
@@ -17,17 +17,16 @@ use Symfony\Component\Validator\Validation;
 
 class FeedSourceConfigGetControllerTest extends TestCase
 {
-    public function testConfigurationFailureReturnsOnlySafeMessage(): void
+    public function testConfigurationFailurePropagatesToExceptionHandler(): void
     {
         $feedService = $this->createMock(FeedService::class);
         $feedService->method('getConfigOptions')->willThrowException(
-            new FeedConfigurationException('Safe connection error', 0, new \RuntimeException('Sensitive provider response')),
+            new FeedException('Safe connection error', 0, new \RuntimeException('Sensitive provider response')),
         );
 
-        $response = $this->createController($feedService)(new Request(), (string) new Ulid(), 'locations');
-
-        $this->assertSame(502, $response->getStatusCode());
-        $this->assertSame(['hydra:description' => 'Safe connection error'], json_decode((string) $response->getContent(), true));
+        $this->expectException(FeedException::class);
+        $this->expectExceptionMessage('Safe connection error');
+        $this->createController($feedService)(new Request(), (string) new Ulid(), 'locations');
     }
 
     public function testSuccessfulEmptyOptionsRemainAnArray(): void

@@ -7,7 +7,7 @@ namespace App\Tests\Feed;
 use App\Entity\Tenant;
 use App\Entity\Tenant\Feed;
 use App\Entity\Tenant\FeedSource;
-use App\Feed\FeedConfigurationException;
+use App\Feed\FeedException;
 use App\Feed\FeedOutputModels;
 use App\Feed\MsGraphFeedType;
 use App\Feed\OutputModel\Calendar\CalendarEvent;
@@ -293,7 +293,7 @@ class MsGraphFeedTypeTest extends TestCase
         $apiClient = $this->createMock(ApiClient::class);
         $apiClient->method('getRooms')->willThrowException(new MsGraphException('Sensitive provider response', $status));
 
-        $this->expectException(FeedConfigurationException::class);
+        $this->expectException(FeedException::class);
         $this->expectExceptionMessage($expectedMessage);
 
         $this->createFeedType($apiClient)->getConfigOptions(new Request(), $this->createFeedSource(), 'resources');
@@ -450,7 +450,7 @@ class MsGraphFeedTypeTest extends TestCase
         try {
             $this->createFeedType($apiClient)->getConfigOptions(new Request(), $this->createFeedSource(), 'resources');
             $this->fail('Expected a safe configuration error.');
-        } catch (FeedConfigurationException $exception) {
+        } catch (FeedException $exception) {
             $this->assertStringContainsString('Place.Read.All', $exception->getMessage());
             $this->assertStringNotContainsString('Sensitive provider response', $exception->getMessage());
         }

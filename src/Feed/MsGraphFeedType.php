@@ -193,7 +193,7 @@ class MsGraphFeedType implements FeedTypeInterface
                 default => 'Forbindelsen til Microsoft Graph kunne ikke oprettes. Kontrollér de gemte legitimationsoplysninger, eller kontakt en administrator.',
             };
 
-            throw new FeedConfigurationException($message, 0, $throwable);
+            throw new FeedException($message, 0, $throwable);
         }
 
         return null;
