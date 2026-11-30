@@ -285,32 +285,6 @@ class MsGraphFeedTypeTest extends TestCase
         $this->assertNull($this->createFeedType($this->createMock(ApiClient::class))->getConfigOptions(new Request(), $this->createFeedSource(), 'unknown'));
     }
 
-    /**
-     * @dataProvider provideConfigurationFailureCases
-     */
-    public function testGetConfigOptionsReportsSafeErrors(int $status, string $expectedMessage): void
-    {
-        $apiClient = $this->createMock(ApiClient::class);
-        $apiClient->method('getRooms')->willThrowException(new MsGraphException('Sensitive provider response', $status));
-
-        $this->expectException(FeedException::class);
-        $this->expectExceptionMessage($expectedMessage);
-
-        $this->createFeedType($apiClient)->getConfigOptions(new Request(), $this->createFeedSource(), 'resources');
-    }
-
-    /**
-     * @return iterable<string, array{int, string}>
-     */
-    public function provideConfigurationFailureCases(): iterable
-    {
-        yield 'invalid credentials' => [400, 'Kontrollér Tenant ID, Client ID og Client Secret'];
-        yield 'unauthorized' => [401, 'Place.Read.All med administratorsamtykke'];
-        yield 'forbidden' => [403, 'Microsoft Graph nægtede adgang til lokalerne'];
-        yield 'throttled' => [429, 'Vent lidt, og prøv igen'];
-        yield 'connection failure' => [0, 'Forbindelsen til Microsoft Graph kunne ikke oprettes'];
-    }
-
     public function testPrivateSensitivityAndPrivateSubjectReplaceTheEventTitle(): void
     {
         $calendarQuery = [];
@@ -445,14 +419,20 @@ class MsGraphFeedTypeTest extends TestCase
     public function testRoomDiscoveryFailureDoesNotExposeProviderResponse(): void
     {
         $apiClient = $this->createMock(ApiClient::class);
-        $apiClient->method('getRooms')->willThrowException(new MsGraphException('Sensitive provider response', 401));
+        $cause = new MsGraphException('Sensitive provider response', 401);
+        $apiClient->method('getRooms')->willThrowException($cause);
+        $logger = $this->createMock(LoggerInterface::class);
+        $logger->expects($this->once())->method('error')->with(
+            $this->anything(),
+            $this->callback(static fn (array $context): bool => ($context['exception'] ?? null) === $cause),
+        );
 
         try {
-            $this->createFeedType($apiClient)->getConfigOptions(new Request(), $this->createFeedSource(), 'resources');
+            $this->createFeedType($apiClient, $logger)->getConfigOptions(new Request(), $this->createFeedSource(), 'resources');
             $this->fail('Expected a safe configuration error.');
         } catch (FeedException $exception) {
-            $this->assertStringContainsString('Place.Read.All', $exception->getMessage());
-            $this->assertStringNotContainsString('Sensitive provider response', $exception->getMessage());
+            $this->assertSame('Microsoft Graph configuration options could not be loaded.', $exception->getMessage());
+            $this->assertSame($cause, $exception->getPrevious());
         }
     }
 
@@ -494,14 +474,14 @@ class MsGraphFeedTypeTest extends TestCase
         ];
     }
 
-    private function createFeedType(ApiClient $apiClient): MsGraphFeedType
+    private function createFeedType(ApiClient $apiClient, ?LoggerInterface $logger = null): MsGraphFeedType
     {
         $feedService = $this->createMock(FeedService::class);
         $feedService->method('getFeedSourceConfigUrl')->willReturnCallback(
             static fn (FeedSource $feedSource, string $name): string => 'https://example.com/config/'.$name,
         );
 
-        return new MsGraphFeedType($feedService, $apiClient, $this->createMock(LoggerInterface::class));
+        return new MsGraphFeedType($feedService, $apiClient, $logger ?? $this->createMock(LoggerInterface::class));
     }
 
     /**

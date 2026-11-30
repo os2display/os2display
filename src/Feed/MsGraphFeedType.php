@@ -16,9 +16,11 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Uid\Ulid;
 
 /**
- * Supplies 'calendar' data from Microsoft Graph room (resource) mailboxes.
+ * Supplies "calendar" data from Microsoft Graph room (resource) mailboxes.
+ * It outputs the shared **calendar** output model
+ * (`FeedOutputModels::CALENDAR_OUTPUT`), so it can be used with the calendar
+ * template.
  *
- * Mirrors the structure of {@see CalendarApiFeedType}:
  * - The feed source holds the Entra ID app credentials and a group object ID
  *   that restricts room selection to the group's direct room members.
  * - Each feed selects the *resources* (rooms) it shows, from a dropdown that is
@@ -185,15 +187,7 @@ class MsGraphFeedType implements FeedTypeInterface
                 'exception' => $throwable,
             ]);
 
-            // Never expose provider responses, which may contain credentials.
-            $message = match ((int) $throwable->getCode()) {
-                400, 401 => 'Microsoft Graph afviste forbindelsen. Kontrollér Tenant ID, Client ID og Client Secret samt application-rettigheden Place.Read.All med administratorsamtykke. Efter ændring af rettigheder kan et cachet token være gyldigt i op til en time.',
-                403 => 'Microsoft Graph nægtede adgang til lokalerne. Kontrollér application-rettigheden Place.Read.All og administratorsamtykke.',
-                429 => 'Microsoft Graph modtager for mange forespørgsler. Vent lidt, og prøv igen.',
-                default => 'Forbindelsen til Microsoft Graph kunne ikke oprettes. Kontrollér de gemte legitimationsoplysninger, eller kontakt en administrator.',
-            };
-
-            throw new FeedException($message, 0, $throwable);
+            throw new FeedException('Microsoft Graph configuration options could not be loaded.', 0, $throwable);
         }
 
         return null;
