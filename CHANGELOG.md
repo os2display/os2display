@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- Updated the `symfony/*` packages to the latest 6.4 patch versions and `twig/twig` to 3.31.1 to fix the
+  advisories that `composer audit` reported.
+- Added the `composer-audit` job from the itkdev template to the Composer workflow.
+
 ## [3.0.1] - 2026-11-19
 
 - Updated the `symfony/*` packages to the latest 6.4 patch versions to fix the Symfony advisories that
