@@ -7,6 +7,10 @@ All notable changes to this project will be documented in this file.
 - Updated the `symfony/*` packages to the latest 6.4 patch versions and `twig/twig` to 3.31.1 to fix the
   advisories that `composer audit` reported.
 - Added the `composer-audit` job from the itkdev template to the Composer workflow.
+- Removed `package.json` and `package-lock.json` from the API image. The image SBOM showed the stale
+  `package.json` version (3.0.0) for the 3.0.1 image.
+- Added a check to the image build for tags. The check fails if the SBOM shows a different `os2display`
+  version than the tag.
 
 ## [3.0.1] - 2026-11-19
 
