@@ -93,6 +93,17 @@ jobs:
           cache-from: type=gha,scope=os2display
           cache-to: type=gha,mode=max,scope=os2display
 
+      # The SBOM must not report a version for os2display that is different
+      # from the tag. For example, a stale package.json in the image did this
+      # in 3.0.1.
+      - name: Check SBOM version (API)
+        if: github.ref_type == 'tag'
+        run: |
+          docker buildx imagetools inspect "ghcr.io/os2display/os2display:${GITHUB_REF_NAME}" \
+            --format '{{json (index .SBOM "linux/amd64").SPDX.packages}}' \
+            | jq -e --arg v "${GITHUB_REF_NAME}" \
+              '[.[] | select(.name | test("^(os2display/)?os2display$")) | select(.versionInfo != $v)] | length == 0'
+
       - name: Docker meta (Nginx)
         id: meta-nginx
         uses: docker/metadata-action@v6
