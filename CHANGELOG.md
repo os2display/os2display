@@ -6,6 +6,16 @@ All notable changes to this project will be documented in this file.
 
 - Fixed the template contribution guide in the README naming `os2display/display` instead of `os2display/os2display`.
 
+## [3.0.2] - 2026-12-01
+
+- Updated the `symfony/*` packages to the latest 6.4 patch versions and `twig/twig` to 3.31.1 to fix the
+  advisories that `composer audit` reported (#664).
+- Added the `composer-audit` job from the itkdev template to the Composer workflow (#664).
+- Removed `package.json` and `package-lock.json` from the API image. The image SBOM showed the stale
+  `package.json` version (3.0.0) for the 3.0.1 image (#664).
+- Added a check to the image build for tags. The check fails if the SBOM shows a different `os2display`
+  version than the tag (#664).
+
 ## [3.0.1] - 2026-11-19
 
 - Updated the `symfony/*` packages to the latest 6.4 patch versions to fix the Symfony advisories that
