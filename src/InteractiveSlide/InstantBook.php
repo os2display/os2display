@@ -17,6 +17,7 @@ use App\Feed\FeedOutputModels;
 use App\Service\FeedService;
 use App\Service\InteractiveSlideService;
 use App\Service\KeyVaultService;
+use App\Utils\CacheKey;
 use Psr\Cache\CacheItemInterface;
 use Psr\Cache\InvalidArgumentException;
 use Psr\Log\LoggerInterface;
@@ -186,7 +187,7 @@ class InstantBook implements InteractiveSlideInterface
         $siblingEntries = [];
         $updatedWatchedResources = [];
 
-        $result = $this->interactiveSlideCache->get(self::CACHE_KEY_OPTIONS_PREFIX.$resource,
+        $result = $this->interactiveSlideCache->get(CacheKey::create(self::CACHE_KEY_OPTIONS_PREFIX, $resource),
             function (CacheItemInterface $item) use ($slide, $resource, $interactionRequest, $start, $tenant, &$siblingEntries, &$updatedWatchedResources) {
                 $item->expiresAfter(new \DateInterval(self::CACHE_LIFETIME_QUICK_BOOK_OPTIONS));
 
@@ -249,7 +250,7 @@ class InstantBook implements InteractiveSlideInterface
         // Refresh sibling cache entries and watched resources list outside the callback.
         // $siblingEntries is only populated on cache miss (when the callback ran).
         foreach ($siblingEntries as $watchResource => $entry) {
-            $this->setCacheValue(self::CACHE_KEY_OPTIONS_PREFIX.$watchResource, $entry, self::CACHE_LIFETIME_QUICK_BOOK_OPTIONS);
+            $this->setCacheValue(CacheKey::create(self::CACHE_KEY_OPTIONS_PREFIX, $watchResource), $entry, self::CACHE_LIFETIME_QUICK_BOOK_OPTIONS);
         }
 
         if (!empty($updatedWatchedResources)) {
@@ -320,7 +321,7 @@ class InstantBook implements InteractiveSlideInterface
         $isFreshRequest = false;
 
         $this->interactiveSlideCache->get(
-            self::CACHE_PREFIX_SPAM_PROTECT_PREFIX.$resource,
+            CacheKey::create(self::CACHE_PREFIX_SPAM_PROTECT_PREFIX, $resource),
             function (CacheItemInterface $item) use (&$isFreshRequest): bool {
                 $isFreshRequest = true;
                 $item->expiresAfter(new \DateInterval(self::CACHE_LIFETIME_QUICK_BOOK_SPAM_PROTECT));
