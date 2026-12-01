@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [2.8.6] - 2026-12-01
+
+- [#665](https://github.com/os2display/os2display/pull/665)
+  - Updated the `symfony/*` packages to the latest 6.4 patch versions and `twig/twig` to 3.31.1 to fix the
+    advisories that `composer audit` reported.
+
 ## [2.8.5] - 2026-11-19
 
 - [#655](https://github.com/os2display/os2display/pull/655)
