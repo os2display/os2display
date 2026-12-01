@@ -5,6 +5,9 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 - Fixed the template contribution guide in the README naming `os2display/display` instead of `os2display/os2display`.
+- Fixed the activation of an activation code and the "refresh code" button in the admin (#683). The admin sent the
+  requests with no body, because three calls used the argument names from before the RTK Query upgrade. The login
+  page now shows an error if the activation fails.
 
 ## [3.0.3] - 2026-12-01
 

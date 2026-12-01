@@ -136,7 +136,7 @@ function ActivationCodeList() {
 
     dispatch(
       enhancedApi.endpoints.postV2UserActivationCodesRefresh.initiate({
-        userActivationCodeActivationCode: JSON.stringify({
+        userActivationCodeActivationCodeJsonld: JSON.stringify({
           activationCode: item[0].code,
         }),
       }),

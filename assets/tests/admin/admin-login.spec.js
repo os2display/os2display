@@ -3,6 +3,7 @@ import {
   adminConfigJson,
   tokenAdminJson,
   tokenEditorJson,
+  tokenExternalUserJson,
   tokenTenantsJson,
 } from "./data-fixtures.js";
 import { fulfillDataRoute, fulfillEmptyRoutes } from "./test-helper.js";
@@ -65,5 +66,55 @@ test.describe("Login works", () => {
     await expect(page.locator("main").locator("div")).toHaveText(
       "Du har ikke adgang til denne side",
     );
+  });
+
+  test("External user sends the activation code in the request body", async ({
+    page,
+  }) => {
+    await page.goto("/admin/playlist/list");
+
+    await fulfillDataRoute(page, "**/token", tokenExternalUserJson);
+
+    let activateBody = null;
+    await page.route("**/v2/user-activation-codes/activate", async (route) => {
+      activateBody = route.request().postData();
+      await route.fulfill({ status: 201, json: {} });
+    });
+
+    await page.locator("#login").click();
+    await page.locator("input[name=activationCode]").fill("ABC123");
+    await page.locator("#activation-code-submit").click();
+
+    await expect.poll(() => activateBody).not.toBeNull();
+    expect(JSON.parse(activateBody)).toEqual({ activationCode: "ABC123" });
+  });
+
+  test("External user sees an error when the activation fails", async ({
+    page,
+  }) => {
+    await page.goto("/admin/playlist/list");
+
+    await fulfillDataRoute(page, "**/token", tokenExternalUserJson);
+    await fulfillDataRoute(
+      page,
+      "**/v2/user-activation-codes/activate",
+      { "hydra:description": "Activation code not found" },
+      400,
+    );
+
+    let refreshCalled = false;
+    await page.route("**/token/refresh", async (route) => {
+      refreshCalled = true;
+      await route.fulfill({ json: {} });
+    });
+
+    await page.locator("#login").click();
+    await page.locator("input[name=activationCode]").fill("WRONG");
+    await page.locator("#activation-code-submit").click();
+
+    await expect(page.locator("input[name=activationCode]")).toHaveClass(
+      /is-invalid/,
+    );
+    expect(refreshCalled).toBe(false);
   });
 });
