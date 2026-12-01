@@ -115,6 +115,11 @@ RUN APP_ENV=prod composer install --no-dev -o --classmap-authoritative --no-scri
 # rest of public/media/ — see the file for the preserved entries.
 COPY --chown=deploy:deploy --from=repository-root ./ ./
 
+# The assets_builder stage builds the JS, thus the runtime does not use the
+# npm manifests. The SBOM scanner reads package.json and reports its version
+# field, which does not follow the release tag.
+RUN rm package.json package-lock.json
+
 # The committed .env defaults APP_ENV to dev for local development. The
 # image only ships prod dependencies (composer install --no-dev), so any
 # tooling that reads .env directly without our docker-entrypoint.sh
