@@ -52,13 +52,13 @@ class CalendarApiFeedTypeTest extends AbstractBaseApiTestCase
             300,
         );
 
-        $feed = (new Feed())->setConfiguration(['resources' => [$resourceId]]);
-        $feed->setTenant((new Tenant())->setTenantKey('Test'));
+        $feed = new Feed()->setConfiguration(['resources' => [$resourceId]]);
+        $feed->setTenant(new Tenant()->setTenantKey('Test'));
 
         try {
             $result = $feedType->getData($feed);
         } finally {
-            (new Filesystem())->remove($cacheDir);
+            new Filesystem()->remove($cacheDir);
         }
 
         $this->assertCount(1, $result);
