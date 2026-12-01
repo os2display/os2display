@@ -125,6 +125,8 @@ class RejseplanenFeedType implements FeedTypeInterface
 
             // Entries hold Station objects; the prefix keeps them apart from
             // earlier entries that held plain arrays.
+            // @TODO: Use App\Utils\CacheKey::create('stations-', mb_strtolower($search)). The cache keys change, thus
+            //   do it in a minor release, not in a patch release.
             $cacheKey = 'stations-'.sha1(mb_strtolower($search));
 
             // A failed request throws out of the callback, so errors are not cached.
