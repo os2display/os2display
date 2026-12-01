@@ -4,7 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-- Fixed the calendar feeds and Instant Book for resources with an e-mail address as ID (#668). `symfony/cache`
+## [3.0.3] - 2026-12-01
+
+- Fixed the calendar feeds and Instant Book for resources with an e-mail address as ID (#669). `symfony/cache`
   6.4.52 rejects the `@` in cache keys, thus the cache keys now use a hash of the resource ID.
 
 ## [3.0.2] - 2026-12-01
