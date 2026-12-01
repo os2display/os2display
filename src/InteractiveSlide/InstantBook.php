@@ -14,6 +14,7 @@ use App\Exceptions\NotAcceptableException;
 use App\Exceptions\TooManyRequestsException;
 use App\Service\InteractiveSlideService;
 use App\Service\KeyVaultService;
+use App\Utils\CacheKey;
 use Psr\Cache\CacheItemInterface;
 use Psr\Cache\InvalidArgumentException;
 use Symfony\Contracts\Cache\CacheInterface;
@@ -167,7 +168,7 @@ class InstantBook implements InteractiveSlideInterface
 
         $start = (new \DateTime())->setTimezone(new \DateTimeZone('UTC'));
 
-        return $this->interactiveSlideCache->get(self::CACHE_KEY_OPTIONS_PREFIX.$resource,
+        return $this->interactiveSlideCache->get(CacheKey::create(self::CACHE_KEY_OPTIONS_PREFIX, $resource),
             function (CacheItemInterface $item) use ($slide, $resource, $interactionRequest, $start, $tenant) {
                 $item->expiresAfter(new \DateInterval(self::CACHE_LIFETIME_QUICK_BOOK_OPTIONS));
 
@@ -221,8 +222,8 @@ class InstantBook implements InteractiveSlideInterface
                             $result = $entry;
                         } else {
                             // Refresh cache entry for resources in watch list that are not handled in current request.
-                            $this->interactiveSlideCache->delete(self::CACHE_KEY_OPTIONS_PREFIX.$watchResource);
-                            $this->interactiveSlideCache->get(self::CACHE_KEY_OPTIONS_PREFIX.$watchResource,
+                            $this->interactiveSlideCache->delete(CacheKey::create(self::CACHE_KEY_OPTIONS_PREFIX, $watchResource));
+                            $this->interactiveSlideCache->get(CacheKey::create(self::CACHE_KEY_OPTIONS_PREFIX, $watchResource),
                                 function (CacheItemInterface $item) use ($entry) {
                                     $item->expiresAfter(new \DateInterval(self::CACHE_LIFETIME_QUICK_BOOK_OPTIONS));
 

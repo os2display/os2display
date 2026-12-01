@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [2.8.7] - 2026-12-01
+
+- [#670](https://github.com/os2display/os2display/pull/670)
+  - Fixed the calendar feeds and Instant Book for resources with an e-mail address as ID. `symfony/cache` 6.4.52
+    rejects the `@` in cache keys, thus the cache keys now use a hash of the resource ID.
+
 ## [2.8.6] - 2026-12-01
 
 - [#665](https://github.com/os2display/os2display/pull/665)

@@ -10,6 +10,7 @@ use App\Feed\OutputModel\Calendar\CalendarEvent;
 use App\Feed\OutputModel\Calendar\Location;
 use App\Feed\OutputModel\Calendar\Resource;
 use App\Service\FeedService;
+use App\Utils\CacheKey;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Uid\Ulid;
@@ -295,7 +296,7 @@ class CalendarApiFeedType implements FeedTypeInterface
 
     private function getResourceEvents(string $resourceId): array
     {
-        return $this->calendarApiCache->get(self::CACHE_KEY_EVENTS.'-'.$resourceId, function (ItemInterface $cacheItem) use ($resourceId) {
+        return $this->calendarApiCache->get(CacheKey::create(self::CACHE_KEY_EVENTS.'-', $resourceId), function (ItemInterface $cacheItem) use ($resourceId) {
             $cacheItem->expiresAfter($this->cacheExpireSeconds);
 
             $allEvents = $this->loadEvents();
@@ -306,7 +307,7 @@ class CalendarApiFeedType implements FeedTypeInterface
 
     private function getLocationResources(string $locationId): array
     {
-        return $this->calendarApiCache->get(self::CACHE_KEY_RESOURCES.'-'.$locationId, function (ItemInterface $cacheItem) use ($locationId) {
+        return $this->calendarApiCache->get(CacheKey::create(self::CACHE_KEY_RESOURCES.'-', $locationId), function (ItemInterface $cacheItem) use ($locationId) {
             $cacheItem->expiresAfter($this->cacheExpireSeconds);
 
             $allResources = $this->loadResources();
