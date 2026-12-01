@@ -6,6 +6,11 @@ All notable changes to this project will be documented in this file.
 
 - Fixed the template contribution guide in the README naming `os2display/display` instead of `os2display/os2display`.
 
+## [3.0.3] - 2026-12-01
+
+- Fixed the calendar feeds and Instant Book for resources with an e-mail address as ID (#669). `symfony/cache`
+  6.4.52 rejects the `@` in cache keys, thus the cache keys now use a hash of the resource ID.
+
 ## [3.0.2] - 2026-12-01
 
 - Updated the `symfony/*` packages to the latest 6.4 patch versions and `twig/twig` to 3.31.1 to fix the
