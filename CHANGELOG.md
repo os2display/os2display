@@ -5,6 +5,8 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 - Fixed the template contribution guide in the README naming `os2display/display` instead of `os2display/os2display`.
+- Fixed the font URL in the Travel template. The template now loads the Rubik font, and the browser gets no 404 for
+  `fontsubik-regular.woff` (#674).
 
 ## [3.0.3] - 2026-12-01
 
