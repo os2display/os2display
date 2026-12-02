@@ -104,6 +104,8 @@ Architectural decisions are recorded in `docs/adr`.
 We use [SemVer](http://semver.org/) for versioning.
 For the versions available, see the
 [tags on this repository](https://github.com/os2display/os2display/tags).
+For the versions that get fixes, see
+[Supported versions](SECURITY.md#supported-versions).
 
 ## Technologies
 
