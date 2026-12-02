@@ -5,6 +5,8 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 - Fixed the template contribution guide in the README naming `os2display/display` instead of `os2display/os2display`.
+- Fixed the explanation of the ImageMagick limits in the README (#684). A pixel cache that does not fit in memory needs
+  `MAGICK_DISK_LIMIT`, also for memory-mapped files, and a resize needs approximately two copies of the image.
 
 ## [3.0.3] - 2026-12-01
 

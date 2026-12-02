@@ -783,21 +783,46 @@ image ships ImageMagick 7 Q16-HDRI, which uses about 16 bytes per pixel (non-HDR
 | 8660×5770 (default limit) | 50 MP | about 800 MB |
 
 ImageMagick's limits apply per php-fpm worker, so the worst case for the server is `PHP_PM_MAX_CHILDREN` workers
-resizing at once. Above `MAGICK_MEMORY_LIMIT` ImageMagick moves to memory-mapped files and then disk, which is
-slower but keeps RAM bounded; above `MAGICK_DISK_LIMIT` the resize fails and is logged on the `media` channel.
+resizing at once. A resize keeps the source image and at least one copy of it at the same time, because Imagine
+converts the image when it opens it. Thus a worker needs approximately 2 × pixels × 16 bytes.
+
+ImageMagick 7 first tries to keep the pixels in memory, within `MAGICK_MEMORY_LIMIT`. If they do not fit, it writes
+them to a temporary file in `/tmp`, within `MAGICK_DISK_LIMIT`. The memory-mapped cache (`MAGICK_MAP_LIMIT`) maps
+that temporary file, thus it also needs `MAGICK_DISK_LIMIT`. If the pixels do not fit, the resize fails and is
+logged on the `media` channel.
+
+If php-fpm stops a worker during a resize (for example at the PHP time limit), the worker cannot delete its
+temporary file. Each stopped resize can leave a file of up to `MAGICK_DISK_LIMIT` in `/tmp`, in the writable layer of
+the container. To prevent this, set a small `MAGICK_DISK_LIMIT` (for example `64MiB`), and set `MAGICK_MEMORY_LIMIT`
+to approximately 2 × `MEDIA_MAX_UPLOAD_PIXELS` × 16 bytes. Then all resizes stay in memory, and the operating system
+releases the memory when a worker stops. The cost is RAM: make sure that the server has RAM for the workers that
+resize at the same time.
+
 The application image sets:
 
 | Variable | Image default | Meaning |
 |---|---|---|
-| `MAGICK_MEMORY_LIMIT` | `256MiB` | RAM per worker before spilling to memory-mapped files |
-| `MAGICK_MAP_LIMIT` | `512MiB` | Memory-mapped files per worker before spilling to disk |
-| `MAGICK_DISK_LIMIT` | `2GiB` | Temporary disk per worker; larger images fail |
+| `MAGICK_MEMORY_LIMIT` | `256MiB` | RAM per worker for pixels |
+| `MAGICK_MAP_LIMIT` | `512MiB` | Memory-mapped temporary files per worker; needs `MAGICK_DISK_LIMIT` |
+| `MAGICK_DISK_LIMIT` | `2GiB` | Temporary disk per worker for pixels that do not fit in memory; larger images fail |
 | `MAGICK_THREAD_LIMIT` | `1` | Threads per worker, since php-fpm already runs workers in parallel |
 | `MAGICK_WIDTH_LIMIT` | `65535` | Widest image ImageMagick will open, also for media uploaded before the pixel limit |
 | `MAGICK_HEIGHT_LIMIT` | `65535` | Tallest image ImageMagick will open |
 
-Raise `MEDIA_MAX_UPLOAD_PIXELS` only together with `MAGICK_DISK_LIMIT`, keeping roughly
-`MEDIA_MAX_UPLOAD_PIXELS × 16 bytes ≤ MAGICK_MEMORY_LIMIT + MAGICK_MAP_LIMIT + MAGICK_DISK_LIMIT`.
+Raise `MEDIA_MAX_UPLOAD_PIXELS` only together with the ImageMagick limits. Keep approximately
+`2 × MEDIA_MAX_UPLOAD_PIXELS × 16 bytes ≤ MAGICK_MEMORY_LIMIT`, or `≤ MAGICK_DISK_LIMIT` if you accept temporary
+files on disk.
+
+Media uploaded before the pixel limit can be larger than the limits. To make the variants of such an image, run the
+console command with higher limits for that one process. The php-fpm workers keep their limits:
+
+```shell
+docker exec -e MAGICK_MEMORY_LIMIT=1536MiB <api-container> bin/console liip:imagine:cache:resolve \
+  --filter=screen_1920 --filter=screen_3840 --filter=screen_7680 media/<path to the image>
+```
+
+After the image cache is emptied (for example when a release changes the filters), use the same command to make the
+variants before many screens request them. Then the workers do not resize many images at the same time.
 
 ImageMagick reads these once, when ext-imagick loads in the php-fpm master process. Outside the image, set them in
 the master's environment (for example `Environment=` in its systemd unit) or as `resource` policies in ImageMagick's
