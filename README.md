@@ -1,5 +1,12 @@
 # DisplayApi
 
+> [!WARNING]
+> OS2Display 2.7 is unmaintained since 2026-12-02. It gets no fixes, also no
+> security fixes. Upgrade to 3.0 with the
+> [upgrade guide](https://github.com/os2display/os2display/blob/main/UPGRADE.md).
+> For the supported versions, see
+> [SECURITY.md](https://github.com/os2display/os2display/blob/main/SECURITY.md#supported-versions).
+
 ## OpenAPI specification
 
 The OpenAPI specification is committed to this repo as `public/api-spec-v2.yaml`
