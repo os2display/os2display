@@ -3,6 +3,19 @@
 The OS2Display development and governance teams are committed to responsible
 reporting and coordinated disclosure of security-related issues.
 
+## Supported versions
+
+| Version | Status       | Security fixes       |
+| ------- | ------------ | -------------------- |
+| 3.0.x   | Maintained   | Yes                  |
+| 2.8.x   | Unmaintained | No, ended 2026-12-02 |
+| 2.7.x   | Unmaintained | No, ended 2026-12-02 |
+| 2.6.x   | Unmaintained | No, ended 2026-12-02 |
+| < 2.6   | Unmaintained | No                   |
+
+Unmaintained versions get no fixes, also no security fixes.
+Upgrade to 3.0 with the [upgrade guide](UPGRADE.md).
+
 ## Reporting security issues
 
 Please report security issues privately.
