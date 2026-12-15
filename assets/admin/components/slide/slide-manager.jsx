@@ -226,9 +226,10 @@ function SlideManager({
       getTemplate
     ) {
       dispatch(
-        enhancedApi.endpoints.getV2TemplatesById.initiate({
-          id: idFromUrl(formStateObject.templateInfo["@id"]),
-        }),
+        enhancedApi.endpoints.getV2TemplatesById.initiate(
+          { id: idFromUrl(formStateObject.templateInfo["@id"]) },
+          { subscribe: false },
+        ),
       )
         .then((result) => {
           const template = result.data;
@@ -243,9 +244,10 @@ function SlideManager({
     // Load theme if set, getTheme because if not, it runs on every time formstateobject is changed
     if (formStateObject?.theme && getTheme) {
       dispatch(
-        enhancedApi.endpoints.getV2ThemesById.initiate({
-          id: idFromUrl(formStateObject.theme),
-        }),
+        enhancedApi.endpoints.getV2ThemesById.initiate(
+          { id: idFromUrl(formStateObject.theme) },
+          { subscribe: false },
+        ),
       )
         .then((result) => {
           // To only get the theme once.
@@ -273,9 +275,10 @@ function SlideManager({
 
       if (initialState?.feed && initialState?.feed["@id"]) {
         dispatch(
-          enhancedApi.endpoints.getV2FeedsByIdData.initiate({
-            id: idFromUrl(initialState.feed["@id"]),
-          }),
+          enhancedApi.endpoints.getV2FeedsByIdData.initiate(
+            { id: idFromUrl(initialState.feed["@id"]) },
+            { subscribe: false },
+          ),
         ).then((response) => {
           setFormStateObject({
             ...localFormStateObject,
@@ -289,15 +292,18 @@ function SlideManager({
         localFormStateObject.content = {};
       }
 
-      // Upload media already added to the slide.
+      // Load the media already added to the slide. Do not subscribe: an upload
+      // invalidates the "Media" tag, and each subscription would then fetch its
+      // media again. With many media this used up the rate limit (#693).
       const promises = [];
 
       localFormStateObject.media.forEach((media) => {
         promises.push(
           dispatch(
-            enhancedApi.endpoints.getv2MediaById.initiate({
-              id: idFromUrl(media),
-            }),
+            enhancedApi.endpoints.getv2MediaById.initiate(
+              { id: idFromUrl(media) },
+              { subscribe: false },
+            ),
           ),
         );
       });
