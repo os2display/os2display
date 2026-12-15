@@ -15,6 +15,17 @@ const tokenAdminJson = {
   },
 };
 
+const tokenExternalUserJson = {
+  token: "1",
+  refresh_token: "2",
+  tenants: [],
+  user: {
+    fullname: "EXTERNAL_NOT_SET",
+    email: "hash@ext_not_set",
+    type: "OIDC_EXTERNAL",
+  },
+};
+
 const tokenTenantsJson = {
   token: "1",
   refresh_token: "2",
@@ -1727,6 +1738,7 @@ const themesSingleJson = {
 export {
   tokenAdminJson,
   tokenTenantsJson,
+  tokenExternalUserJson,
   tokenEditorJson,
   feedSourcesJson,
   feedSourcesJson2,

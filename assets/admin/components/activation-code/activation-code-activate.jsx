@@ -62,7 +62,7 @@ function ActivationCodeActivate() {
   /** Handles submit. */
   const handleSubmit = () => {
     PostV2UserActivationCodeActivate({
-      userActivationCodeActivationCode: JSON.stringify(formStateObject),
+      userActivationCodeActivationCodeJsonld: JSON.stringify(formStateObject),
     });
   };
 
