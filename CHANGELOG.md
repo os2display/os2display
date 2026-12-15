@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- Fixed the save of a slide with many media in the admin (#693). Each upload made the admin fetch all media of the
+  slide again. With many media, the nginx rate limit then rejected the save with `429`.
+
 ## [3.0.4] - 2026-12-15
 
 - Fixed the template contribution guide in the README naming `os2display/display` instead of
