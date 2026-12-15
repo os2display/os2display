@@ -144,12 +144,19 @@ function Login() {
 
     dispatch(
       enhancedApi.endpoints.postV2UserActivationCodesActivate.initiate({
-        userActivationCodeActivationCode: JSON.stringify({
+        userActivationCodeActivationCodeJsonld: JSON.stringify({
           activationCode,
         }),
       }),
     )
-      .then(() => {
+      .then((result) => {
+        // RTK Query does not reject on an HTTP error. Thus, examine the result.
+        if (result.error) {
+          setError(true);
+          displayError(t("error-activating-code"), result.error);
+          return;
+        }
+
         refreshTokenAndLogin();
       })
       .catch((err) => {

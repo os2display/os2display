@@ -9,6 +9,12 @@ All notable changes to this project will be documented in this file.
   fixes, also no security fixes (#666).
 - Fixed the explanation of the ImageMagick limits in the README (#684). A pixel cache that does not fit in memory needs
   `MAGICK_DISK_LIMIT`, also for memory-mapped files, and a resize needs approximately two copies of the image.
+- Fixed the activation of an activation code and the "refresh code" button in the admin (#683). The admin sent the
+  requests with no body, because three calls used the argument names from before the RTK Query upgrade. The login
+  page now shows an error if the activation fails.
+- Fixed the font URL in the Travel template. The template now loads the Rubik font, and the browser gets no 404 for
+  `fontsubik-regular.woff` (#674).
+- Fixed the README naming PHP 8.3+ instead of 8.4+ for running scripts on the host.
 
 ## [3.0.3] - 2026-12-01
 
