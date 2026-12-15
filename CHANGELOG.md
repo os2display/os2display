@@ -4,20 +4,24 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-- Fixed the template contribution guide in the README naming `os2display/display` instead of `os2display/os2display`.
+## [3.0.4] - 2026-12-15
+
+- Fixed the template contribution guide in the README naming `os2display/display` instead of
+  `os2display/os2display` (#644).
 - Added the supported versions to `SECURITY.md`. 2.6, 2.7 and 2.8 are unmaintained since 2026-12-02 and get no
-  fixes, also no security fixes (#666).
+  fixes, also no security fixes (#685).
 - Fixed the explanation of the ImageMagick limits in the README (#684). A pixel cache that does not fit in memory needs
   `MAGICK_DISK_LIMIT`, also for memory-mapped files, and a resize needs approximately two copies of the image.
 - Fixed the activation of an activation code and the "refresh code" button in the admin (#683). The admin sent the
   requests with no body, because three calls used the argument names from before the RTK Query upgrade. The login
   page now shows an error if the activation fails.
 - Fixed the font URL in the Travel template. The template now loads the Rubik font, and the browser gets no 404 for
-  `fontsubik-regular.woff` (#674).
-- Fixed the README naming PHP 8.3+ instead of 8.4+ for running scripts on the host.
+  `fontsubik-regular.woff` (#675).
+- Fixed the README naming PHP 8.3+ instead of 8.4+ for running scripts on the host (#646).
 - Updated `guzzlehttp/guzzle` to 8.6.4 and `lcobucci/jwt` to 5.7.0 to fix the advisories that `composer audit`
-  reported. Ignored five `api-platform/core` advisories in `composer.json`, because they do not apply to this API and
-  no 3.x release has a fix. Corrected the reasons for the two `api-platform/core` advisories that were ignored before.
+  reported (#695). Ignored five `api-platform/core` advisories in `composer.json`, because they do not apply to this
+  API and no 3.x release has a fix. Corrected the reasons for the two `api-platform/core` advisories that were ignored
+  before.
 
 ## [3.0.3] - 2026-12-01
 
