@@ -15,6 +15,9 @@ All notable changes to this project will be documented in this file.
 - Fixed the font URL in the Travel template. The template now loads the Rubik font, and the browser gets no 404 for
   `fontsubik-regular.woff` (#674).
 - Fixed the README naming PHP 8.3+ instead of 8.4+ for running scripts on the host.
+- Updated `guzzlehttp/guzzle` to 8.6.4 and `lcobucci/jwt` to 5.7.0 to fix the advisories that `composer audit`
+  reported. Ignored five `api-platform/core` advisories in `composer.json`, because they do not apply to this API and
+  no 3.x release has a fix. Corrected the reasons for the two `api-platform/core` advisories that were ignored before.
 
 ## [3.0.3] - 2026-12-01
 
