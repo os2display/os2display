@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file.
   fixes, also no security fixes (#666).
 - Fixed the font URL in the Travel template. The template now loads the Rubik font, and the browser gets no 404 for
   `fontsubik-regular.woff` (#674).
+- Fixed the README naming PHP 8.3+ instead of 8.4+ for running scripts on the host.
 
 ## [3.0.3] - 2026-12-01
 
