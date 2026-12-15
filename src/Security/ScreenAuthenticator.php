@@ -64,6 +64,8 @@ class ScreenAuthenticator
                 $session->remove(self::AUTH_SCREEN_LOGIN_KEY);
 
                 // The screen login route has no firewall, thus no security event logs it.
+                // There is also no authenticated user, thus RequestContextProcessor adds no
+                // identity fields. Set screen.id and tenant.key here.
                 $this->screenLogger->info('Screen logged in', [
                     LogField::SCREEN_ID => (string) $result['screenId'],
                     LogField::TENANT_KEY => $result['tenantKey'],
