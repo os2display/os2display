@@ -187,6 +187,13 @@ Production 3.x deployments run two images, built and published from this reposit
      > The official `ghcr.io/os2display/os2display-nginx` image carries defaults, so it is unaffected. If you
      > run a vanilla nginx image and supply the whole config surface through compose `environment:`,
      > add both variables before upgrading.
+     >
+     > **Stacks that mount the nginx template into a vanilla nginx image.**
+     > `NGINX_SET_REAL_IP_FROM` now accepts a list of ranges, separated by spaces (#696).
+     > The template does not contain `set_real_ip_from` anymore. The script
+     > `infrastructure/nginx/docker-entrypoint.d/15-real-ip.sh` writes the directives at container start.
+     > Mount it to `/docker-entrypoint.d/15-real-ip.sh`, as `docker-compose.yml` does. If you do not mount
+     > it, nginx does not restore the client address. The official nginx image contains the script.
    - PHP-FPM: `PHP_MEMORY_LIMIT`, `PHP_MAX_EXECUTION_TIME`, `PHP_POST_MAX_SIZE`,
      `PHP_UPLOAD_MAX_FILESIZE`, `PHP_PM_*`, `PHP_OPCACHE_*` (consumed by the `itkdev/php8.4-fpm`
      base image).

@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- Added support for more than one trusted proxy range in `NGINX_SET_REAL_IP_FROM` (#696). Separate the ranges with
+  spaces. The nginx access log now also shows `$remote_addr`, the address that the rate limit uses.
+
 ## [3.0.4] - 2026-12-15
 
 - Fixed the template contribution guide in the README naming `os2display/display` instead of

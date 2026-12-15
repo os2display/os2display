@@ -872,6 +872,13 @@ The zone is keyed on the client address, so every screen behind the same NAT sha
 that `NGINX_SET_REAL_IP_FROM` (default `172.16.0.0/12`) must cover your load balancer, or nginx never
 restores the real client address and the limit becomes installation-wide.
 
+`NGINX_SET_REAL_IP_FROM` is a list of addresses or CIDR ranges, separated by spaces. Add all proxies in
+front of nginx, for example `NGINX_SET_REAL_IP_FROM="172.16.0.0/12 192.168.39.0/24"`. At container start,
+`/docker-entrypoint.d/15-real-ip.sh` writes one `set_real_ip_from` directive for each range to
+`/etc/nginx/conf.d/real-ip.conf`. An invalid range stops nginx with an `[emerg]` message. The last field of
+the access log is `$remote_addr`: the address that nginx uses for the rate limit. If this field shows the
+address of your proxy, the list does not include the proxy.
+
 Both variables are substituted into the nginx config at container start; leaving one undefined produces an
 invalid config and nginx refuses to start. The official image carries defaults, so this only bites a stack
 that runs a vanilla nginx image and sets `environment:` itself — see `UPGRADE.md`.

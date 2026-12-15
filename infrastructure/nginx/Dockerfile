@@ -42,6 +42,8 @@ COPY --from=app --chown=$UID:0 --chmod=775 /app/public ./public
 
 # Copy nginx configuration
 COPY --chown=$UID:0 etc /etc/nginx
+# Writes the trusted proxy ranges from NGINX_SET_REAL_IP_FROM at start (#696).
+COPY --chmod=755 docker-entrypoint.d/15-real-ip.sh /docker-entrypoint.d/15-real-ip.sh
 
 # Add health check
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
