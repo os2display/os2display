@@ -7,6 +7,8 @@ All notable changes to this project will be documented in this file.
 - Fixed the template contribution guide in the README naming `os2display/display` instead of `os2display/os2display`.
 - Added the supported versions to `SECURITY.md`. 2.6, 2.7 and 2.8 are unmaintained since 2026-12-02 and get no
   fixes, also no security fixes (#666).
+- Fixed the font URL in the Travel template. The template now loads the Rubik font, and the browser gets no 404 for
+  `fontsubik-regular.woff` (#674).
 - Fixed the README naming PHP 8.3+ instead of 8.4+ for running scripts on the host.
 
 ## [3.0.3] - 2026-12-01
