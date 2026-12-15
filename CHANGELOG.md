@@ -20,6 +20,8 @@ All notable changes to this project will be documented in this file.
   no 3.x release has a fix. Corrected the reasons for the two `api-platform/core` advisories that were ignored before.
 - Changed the log level of "Authentication succeeded" to `debug` for the JWT check on each request (#681). A
   login and a token refresh still log at `info`. These records made most of the log volume, mostly from screens.
+  A log query or an alert that counts these records will show lower numbers. To get the old behaviour, set
+  `LOG_LEVEL_AUTH=debug`.
 - Added the log records "Screen bound" and "Screen logged in" on the `screen` channel (#681). Before, a screen
   login made no log record.
 
