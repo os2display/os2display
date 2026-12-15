@@ -110,6 +110,7 @@
             "ignore": {
                 "CVE-2026-49858": "Applies only to the JSON:API and HAL item normalizers. The API enables only the jsonld and html formats, and GraphQL is disabled.",
                 "CVE-2026-54164": "Applies when API Platform denormalizes relation IRIs into resource objects. The input DTOs declare relations as strings, and the custom write operations set 'deserialize: false'.",
+                "GHSA-35f3-vw58-447m": "Applies only to GraphQL mutations. GraphQL is disabled in the api_platform configuration.",
                 "GHSA-74mw-9v8j-74g2": "The input DTO classes have only scalar and array properties. API Platform 3.4 sends them to the Symfony ObjectNormalizer, which rejects dotted keys.",
                 "GHSA-8v47-3hr7-pqm3": "Applies only when a property has SerializedName or SerializedPath and a securityPostDenormalize option. No property in the API has these.",
                 "GHSA-cwhh-732q-p35c": "Applies only to the ApiProperty 'policy' option. API Platform 3.4 does not have this option.",
