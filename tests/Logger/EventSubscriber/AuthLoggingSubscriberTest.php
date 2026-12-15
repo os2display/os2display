@@ -9,6 +9,7 @@ use Lexik\Bundle\JWTAuthenticationBundle\Event\JWTExpiredEvent;
 use Lexik\Bundle\JWTAuthenticationBundle\Event\JWTFailureEventInterface;
 use Lexik\Bundle\JWTAuthenticationBundle\Event\JWTInvalidEvent;
 use Lexik\Bundle\JWTAuthenticationBundle\Event\JWTNotFoundEvent;
+use Lexik\Bundle\JWTAuthenticationBundle\Security\Authenticator\JWTAuthenticator;
 use Monolog\Handler\TestHandler;
 use Monolog\Level;
 use Monolog\Logger;
@@ -19,6 +20,7 @@ use Symfony\Component\Security\Core\Exception\AuthenticationException;
 use Symfony\Component\Security\Core\Exception\BadCredentialsException;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Http\Authenticator\AuthenticatorInterface;
+use Symfony\Component\Security\Http\Authenticator\Debug\TraceableAuthenticator;
 use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
 use Symfony\Component\Security\Http\Authenticator\Passport\SelfValidatingPassport;
 use Symfony\Component\Security\Http\Event\LoginFailureEvent;
@@ -53,6 +55,46 @@ class AuthLoggingSubscriberTest extends TestCase
         $this->assertSame('editor@example.com', $record->context['user_identifier']);
         $this->assertSame('main', $record->context['firewall']);
         $this->assertSame($authenticator::class, $record->context['authenticator']);
+    }
+
+    /**
+     * A stateless JWT firewall sends LoginSuccessEvent on each request. Only a
+     * real login logs at `info` (#681). In debug mode Symfony wraps the
+     * authenticator, thus the wrapped case must also give `debug`.
+     *
+     * @param callable(self): AuthenticatorInterface $authenticator
+     *
+     * @dataProvider loginSuccessLevelProvider
+     */
+    public function testLoginSuccessLevelDependsOnAuthenticator(callable $authenticator, Level $expected): void
+    {
+        $handler = new TestHandler();
+        $subscriber = new AuthLoggingSubscriber(new Logger('auth', [$handler]));
+
+        $user = $this->createMock(UserInterface::class);
+        $user->method('getUserIdentifier')->willReturn('screen-1');
+
+        $subscriber->onLoginSuccess(new LoginSuccessEvent(
+            $authenticator($this),
+            new SelfValidatingPassport(new UserBadge('screen-1', fn () => $user)),
+            $this->createMock(TokenInterface::class),
+            Request::create('/v2/screens/1'),
+            null,
+            'api',
+        ));
+
+        $this->assertCount(1, $handler->getRecords());
+        $this->assertSame($expected, $handler->getRecords()[0]->level);
+    }
+
+    /**
+     * @return iterable<string, array{callable(self): AuthenticatorInterface, Level}>
+     */
+    public static function loginSuccessLevelProvider(): iterable
+    {
+        yield 'login' => [fn (self $t) => $t->createMock(AuthenticatorInterface::class), Level::Info];
+        yield 'jwt' => [fn (self $t) => $t->createMock(JWTAuthenticator::class), Level::Debug];
+        yield 'jwt, traceable' => [fn (self $t) => new TraceableAuthenticator($t->createMock(JWTAuthenticator::class)), Level::Debug];
     }
 
     /**

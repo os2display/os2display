@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\Api;
 
 use App\Exceptions\AuthScreenBindException;
+use App\Logger\LogField;
 use App\Repository\ScreenRepository;
 use App\Security\ScreenAuthenticator;
 use App\Utils\ValidationUtils;
@@ -49,6 +50,8 @@ class AuthScreenBindController extends AbstractController
 
             return new JsonResponse('Key not accepted', Response::HTTP_BAD_REQUEST);
         }
+
+        $this->screenLogger->info('Screen bound', [LogField::SCREEN_ID => (string) $screenUlid]);
 
         return new Response(null, Response::HTTP_NO_CONTENT);
     }

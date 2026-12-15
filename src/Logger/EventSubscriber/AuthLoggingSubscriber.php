@@ -9,8 +9,11 @@ use Lexik\Bundle\JWTAuthenticationBundle\Event\JWTFailureEventInterface;
 use Lexik\Bundle\JWTAuthenticationBundle\Event\JWTInvalidEvent;
 use Lexik\Bundle\JWTAuthenticationBundle\Event\JWTNotFoundEvent;
 use Lexik\Bundle\JWTAuthenticationBundle\Events as LexikEvents;
+use Lexik\Bundle\JWTAuthenticationBundle\Security\Authenticator\JWTAuthenticator;
 use Psr\Log\LoggerInterface;
+use Psr\Log\LogLevel;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\Security\Http\Authenticator\Debug\TraceableAuthenticator;
 use Symfony\Component\Security\Http\Event\LoginFailureEvent;
 use Symfony\Component\Security\Http\Event\LoginSuccessEvent;
 use Symfony\Component\Security\Http\Event\LogoutEvent;
@@ -44,14 +47,30 @@ final readonly class AuthLoggingSubscriber implements EventSubscriberInterface
         ];
     }
 
+    /**
+     * Logs a login at `info`, and a JWT check at `debug`.
+     *
+     * The stateless firewalls send LoginSuccessEvent on each request that has a
+     * valid JWT, not only at login. Screens make many such requests, thus these
+     * records made most of the log volume (#681).
+     */
     public function onLoginSuccess(LoginSuccessEvent $event): void
     {
-        $this->guard(fn () => $this->authLogger->info('Authentication succeeded', [
-            'event' => 'auth.login_success',
-            'user_identifier' => $event->getUser()->getUserIdentifier(),
-            'firewall' => $event->getFirewallName(),
-            'authenticator' => $event->getAuthenticator()::class,
-        ]));
+        $this->guard(function () use ($event): void {
+            $authenticator = $event->getAuthenticator();
+            if ($authenticator instanceof TraceableAuthenticator) {
+                $authenticator = $authenticator->getAuthenticator();
+            }
+
+            $level = $authenticator instanceof JWTAuthenticator ? LogLevel::DEBUG : LogLevel::INFO;
+
+            $this->authLogger->log($level, 'Authentication succeeded', [
+                'event' => 'auth.login_success',
+                'user_identifier' => $event->getUser()->getUserIdentifier(),
+                'firewall' => $event->getFirewallName(),
+                'authenticator' => $authenticator::class,
+            ]);
+        });
     }
 
     public function onLoginFailure(LoginFailureEvent $event): void

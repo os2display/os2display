@@ -43,6 +43,13 @@ App\Service\FeedService:
 | `error` | An operation failed and a user/screen is affected. |
 | `critical` | A subsystem is down (database connection pressure/unreachable). |
 
+The stateless JWT firewalls send `LoginSuccessEvent` on each request, not only at login. Thus `AuthLoggingSubscriber`
+logs "Authentication succeeded" at `info` only for a login or a token refresh. A JWT check on a request logs at
+`debug`. To see each JWT check, set `LOG_LEVEL_AUTH=debug`.
+
+The screen login (`/v2/authentication/screen`) has no firewall, thus it sends no security events. The `screen` channel
+logs "Screen bound" when a user binds a screen, and "Screen logged in" when the screen gets its token.
+
 ## Message and context rules
 
 1. **The message is a static string.** Never interpolate variables into it.

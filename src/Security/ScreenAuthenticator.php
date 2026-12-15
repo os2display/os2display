@@ -7,12 +7,14 @@ namespace App\Security;
 use App\Entity\ScreenUser;
 use App\Entity\Tenant\Screen;
 use App\Exceptions\EntityException;
+use App\Logger\LogField;
 use Doctrine\ORM\EntityManagerInterface;
 use Gesdinet\JWTRefreshTokenBundle\Generator\RefreshTokenGeneratorInterface;
 use Gesdinet\JWTRefreshTokenBundle\Model\RefreshTokenManagerInterface;
 use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
 use Psr\Cache\CacheItemPoolInterface;
 use Psr\Cache\InvalidArgumentException;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Uid\Ulid;
 
@@ -29,6 +31,7 @@ class ScreenAuthenticator
         private readonly RequestStack $requestStack,
         private readonly RefreshTokenGeneratorInterface $refreshTokenGenerator,
         private readonly RefreshTokenManagerInterface $refreshTokenManager,
+        private readonly LoggerInterface $screenLogger,
     ) {}
 
     /**
@@ -59,6 +62,12 @@ class ScreenAuthenticator
 
                 // Remove session key.
                 $session->remove(self::AUTH_SCREEN_LOGIN_KEY);
+
+                // The screen login route has no firewall, thus no security event logs it.
+                $this->screenLogger->info('Screen logged in', [
+                    LogField::SCREEN_ID => (string) $result['screenId'],
+                    LogField::TENANT_KEY => $result['tenantKey'],
+                ]);
             }
         } else {
             // Get unique bind key.

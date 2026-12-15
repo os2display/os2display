@@ -290,6 +290,7 @@ services:
     App\Security\ScreenAuthenticator:
         arguments:
             $jwtScreenRefreshTokenTtl: '%env(int:JWT_SCREEN_REFRESH_TOKEN_TTL)%'
+            $screenLogger: '@monolog.logger.screen'
 
     App\OpenApi\OpenApiFactory:
         decorates: 'api_platform.openapi.factory'
