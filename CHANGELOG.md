@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- Updated the `symfony/*` packages to 6.4.53 and `guzzlehttp/guzzle` to 8.8.1 to fix the advisories that
+  `composer audit` reported.
+
 ## [3.0.4] - 2026-12-15
 
 - Fixed the template contribution guide in the README naming `os2display/display` instead of
