@@ -1,0 +1,100 @@
+{
+  "data": [
+    {
+      "type": "taxonomy_term--district",
+      "id": "a18bf6f2-abd2-45f9-85ec-92c4ea16ee0b",
+      "attributes": {
+        "name": "Amager Vest",
+        "weight": 0
+      }
+    },
+    {
+      "type": "taxonomy_term--district",
+      "id": "36ed2f89-75c3-4dc4-95c4-80831c794e7f",
+      "attributes": {
+        "name": "Amager Øst",
+        "weight": 1
+      }
+    },
+    {
+      "type": "taxonomy_term--district",
+      "id": "1d04453e-8208-4cc8-8edf-61b0957f361e",
+      "attributes": {
+        "name": "Bispebjerg /Nordvest",
+        "weight": 2
+      }
+    },
+    {
+      "type": "taxonomy_term--district",
+      "id": "11b7f44f-c215-404c-9ec7-dfd7a5ac7896",
+      "attributes": {
+        "name": "Brønshøj-Husum",
+        "weight": 3
+      }
+    },
+    {
+      "type": "taxonomy_term--district",
+      "id": "a0417e48-71dc-4d22-acf9-890d09dbfffa",
+      "attributes": {
+        "name": "Hele byen",
+        "weight": 4
+      }
+    },
+    {
+      "type": "taxonomy_term--district",
+      "id": "0ee52d1d-5065-4b3f-93b5-12bc7aff9b06",
+      "attributes": {
+        "name": "Indre by",
+        "weight": 5
+      }
+    },
+    {
+      "type": "taxonomy_term--district",
+      "id": "22bda97f-3abc-46b7-9bef-d847ecedd9dd",
+      "attributes": {
+        "name": "Nørrebro",
+        "weight": 6
+      }
+    },
+    {
+      "type": "taxonomy_term--district",
+      "id": "1564b5bf-f011-44d0-9498-2abb987e1b6a",
+      "attributes": {
+        "name": "Valby",
+        "weight": 7
+      }
+    },
+    {
+      "type": "taxonomy_term--district",
+      "id": "f969a443-d6a9-486a-a29b-e4fe6f83617d",
+      "attributes": {
+        "name": "Vanløse",
+        "weight": 8
+      }
+    },
+    {
+      "type": "taxonomy_term--district",
+      "id": "4f22fc11-aabb-4758-af72-fb255452d55d",
+      "attributes": {
+        "name": "Vesterbro / Kgs. Enghave",
+        "weight": 9
+      }
+    },
+    {
+      "type": "taxonomy_term--district",
+      "id": "fa2a1d9e-c5b5-40dc-a938-b2e793ba698c",
+      "attributes": {
+        "name": "Østerbro",
+        "weight": 10
+      }
+    }
+  ],
+  "links": {
+    "self": {
+      "href": "https://brugbyen.kk.dk/api/taxonomy_term/district?page%5Blimit%5D=50"
+    }
+  },
+  "meta": {
+    "count": 11
+  }
+}

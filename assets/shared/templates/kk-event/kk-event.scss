@@ -1,0 +1,636 @@
+@use "../kk-common/kk-cross-fade";
+
+/* Themeable variables - overridden from frontend / theme.
+   Consumed here, and nothing else (readers take this list as the contract, so
+   it is kept exact):
+   --background-color, --text-color, --color-primary,
+   --font-family-base, --h1-font-size, --font-weight-bold,
+   --line-height-base, --line-height-sm,
+   --border-radius-sm, --box-shadow-lg.
+
+   NOT consumed here: --font-size-base and --spacer.
+
+   Both are host-owned in the OS2Display admin. The admin's live preview
+   (the admin client's component wrapper) mounts this component in
+   a small box and writes, onto the wrapper this component's root inherits from:
+
+       --font-size-base: <box width / 1920>rem      // ~0.25rem in a 478px box
+       --spacer:         <that * 12>px              // ~3px
+
+   because the built-in templates size everything in `rem` off --font-size-base and
+   that is how their preview is scaled down. There is no way to tell that write
+   apart from a theme's: it lands on the same element, in the same property, in
+   the same unit. So this file does not read either one. Type and spacing here
+   come from the component's OWN measured region (--kk-event-cw / --kk-event-ch
+   and the scale derived from them, below), which the host does not write, and
+   which means the preview is a faithful scale model of the real screen instead
+   of a fight between two sizing systems.
+
+   The editor's "Tekststørrelse" choice still applies: it arrives as the
+   font-size-xs…xl class on the root, and the component turns that class into a
+   number and folds it into --kk-event-root-size.
+   assets/shared/slide-utils/global-styles.css
+   re-points --font-size-base from that class as well; this file ignores that
+   route and uses the number.
+
+   Optional knobs a theme may set. Each has a default that reproduces the
+   sketch, so a theme that sets none of them gets the drawing:
+   --kk-event-desc-lines   (4)                line clamp on the description
+   --kk-event-icon-chip    (white 10%)        icon chip fill; `transparent`
+                                              gives the bare glyph
+   --kk-event-title-scale  (1)                title hierarchy; try 2.1
+   --kk-event-rule-width   (1px)              heavier
+   --kk-event-rule-opacity (0.25)             separators for distance
+   --kk-event-rule-color   (--text-color)
+   --kk-event-text-scale   (1)                unitless multiplier on all type.
+                                              This is the namespaced stand-in
+                                              for --font-size-base: a theme that
+                                              wants bigger or smaller type sets
+                                              it, and no host writes it.
+
+   Written from the component, never by a theme:
+   --kk-event-size          the fitted panel font-size in px (the layout effect
+                            in the component's script). Absent, the declarative fallback
+                            below applies, so the slide is still sane with no JS.
+   --kk-event-root-size     the root font-size in px, derived from the measured
+                            region. Replaces --font-size-base as the root's own
+                            reference so a host rewriting that property cannot
+                            reach anything sized in em.
+   --kk-event-scale         the region's size relative to the 1080px reference
+                            short side, unitless. Every absolute px constant in
+                            the fit is multiplied by it, which is what makes a
+                            small preview box a scale model rather than a
+                            differently-proportioned layout.
+   --kk-event-image-squeeze percentage points the fit took off the image track
+                            and gave to the content, as a last resort.
+   --kk-event-logo-reserve  the corner the logo occupies, as a fraction of the
+                            region's shorter side.
+   --kk-event-cw / --kk-event-ch is the measured container size in px, so sizes
+   can scale with the component's own region rather than the viewport
+   (sizes follow the region, not the viewport). --image-track / --content-track are internal to this
+   file: the split classes set them and the orientation classes read them.
+
+   Class names: every class this file styles below the root is `kk-event-`
+   prefixed. Not cosmetic — the admin renders the preview inside its own
+   Bootstrap page, and Bootstrap's `.row > * { width: 100% }` put each row's
+   icon on its own line above its label. A generic class name is a shared
+   namespace with whatever host the component is mounted in; a prefixed one is
+   not. The root's own classes (orientation-*, split-*, font-size-*, logo*) are
+   the documented API the admin and the e2e suite address and stay as they are.
+*/
+
+.template-kk-event {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: var(--font-family-base);
+  // The root's own reference size, in px, from the component's measurement of
+  // its own region (the component's script). It was `var(--font-size-base)`, which in the
+  // admin's live preview resolves to ~4.5px because the host rewrites that
+  // property to scale the built-in rem-based templates down -- and everything
+  // sized in `em` outside the fitted panel went with it. The declarative
+  // fallback is the no-JS path and reproduces the same number from the region
+  // alone: 18px at the 1080px reference short side (ROOT_SIZE_REFERENCE_PX in
+  // kk-fit.js), scaled with the region.
+  // --kk-event-text-scale is the namespaced stand-in for --font-size-base: a
+  // unitless multiplier a theme sets to move all the type, on a property no
+  // host writes.
+  --kk-event-root-fallback: calc(
+    min(var(--kk-event-cw, 100vw), var(--kk-event-ch, 100vh)) * 0.0167
+  );
+
+  font-size: calc(
+    var(--kk-event-root-size, var(--kk-event-root-fallback)) *
+      var(--kk-event-text-scale, 1)
+  );
+  line-height: var(--line-height-base);
+
+  // The rotating event. One element at a time; the fade is a sequential
+  // fade-out / fade-in.
+  .kk-event-frame {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    overflow: hidden;
+
+    &.kk-event-fade-in {
+      animation-name: kk-cross-fade-in-frames;
+      animation-timing-function: ease;
+      animation-fill-mode: both;
+    }
+
+    &.kk-event-fade-out {
+      animation-name: kk-cross-fade-out-frames;
+      animation-timing-function: ease;
+      animation-fill-mode: both;
+    }
+  }
+
+  // ---- Orientation + split ---------------------------------------------
+  // The grid container is `.kk-event-frame` (display: grid above). The orientation and
+  // split classes live on the root, so the grid template must target `.kk-event-frame`
+  // beneath them. Previously these rules sat on the root, which is not the grid
+  // container, so the 60/40 split did not actually render — the image and
+  // content stacked in a single implicit column instead.
+
+  &.orientation-horizontal {
+    .kk-event-frame {
+      grid-template-columns:
+        calc(var(--image-track, 60%) - var(--kk-event-image-squeeze, 0%))
+        calc(var(--content-track, 40%) + var(--kk-event-image-squeeze, 0%));
+      grid-template-areas: "image content";
+    }
+  }
+
+  &.orientation-vertical {
+    .kk-event-frame {
+      grid-template-rows:
+        calc(var(--image-track, 40%) - var(--kk-event-image-squeeze, 0%))
+        calc(var(--content-track, 60%) + var(--kk-event-image-squeeze, 0%));
+      grid-template-areas:
+        "image"
+        "content";
+    }
+  }
+
+  // --kk-event-image-squeeze is set by the layout effect as a last resort when
+  // the rows will not fit at the smallest readable type: the image track loses
+  // that many percentage points and the content track gains exactly the same,
+  // so the two still sum to 100%. It is 0 unless the fit had to reach for it,
+  // which keeps acceptance criteria 3 and 4 (60/40 and 40/60) exact for any
+  // content that fits -- which is all of it, at the sizes measured.
+  &.split-60-40 {
+    --image-track: 60%;
+    --content-track: 40%;
+  }
+
+  &.split-50-50 {
+    --image-track: 50%;
+    --content-track: 50%;
+  }
+
+  &.split-40-60 {
+    --image-track: 40%;
+    --content-track: 60%;
+  }
+
+  // ---- Image -----------------------------------------------------------
+
+  .kk-event-image-area {
+    grid-area: image;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    &.kk-event-media-contain {
+      background-size: contain;
+    }
+  }
+
+  // ---- Content panel ---------------------------------------------------
+
+  .kk-event-panel {
+    grid-area: content;
+    min-width: 0;
+    // Measured off the mockup: the panel's own width is what the drawing's
+    // padding tracks, not a constant. Sides are 6.9% (horizontal) and 5.5%
+    // (vertical) of the panel width, top and bottom 2.7% and 3.9%-5.5%; a
+    // percentage padding resolves against the containing block's *width* on
+    // every side, which reproduces both from one declaration. The previous
+    // flat `--spacer * 1.5` came out at 3.1% of a 768px panel and 2.2% of a
+    // 1080px one -- half the drawing, and shrinking as the screen grows.
+    padding: 3.5% 6%;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    // A column, so `.kk-event-rows` below fills the panel *vertically*. It was a row
+    // (the flex default), which is why `flex: 1 1 auto` on `.kk-event-rows` grew its
+    // width and never its height, and why the `space-between` that was meant
+    // to spread the stack down the panel never fired once.
+    display: flex;
+    flex-direction: column;
+    // The fitted size, in px, from the layout effect in the component. The
+    // fallback is the no-JS path: it scales with the component's own region
+    // (sizes follow the region) against an ABSOLUTE floor. Both axes matter --
+    // the panel is 40% of the width but the *full* height in 16:9, so scaling
+    // on width alone gives a wide screen a large width to scale from and a
+    // short panel to fit in, and the last row falls off the bottom.
+    //
+    // What is deliberately gone: a `--font-size-base` ceiling. It pinned the
+    // panel type at 22.5px on a 768px panel and 21.6px on a 1080px one, which
+    // is a third to a half of what the mockup draws, and that gap *is* the
+    // empty panel -- 497px of content in 1104px of panel at 1080x1920.
+    // The floor was `1rem`, which is the document root's size -- a number the
+    // component does not own and that has nothing to do with its region. In a
+    // 478px preview box it was three times the size the layout wanted. It is
+    // now the same absolute floor the fit uses (FIT_MIN_PX), scaled by the
+    // region, so it cannot outgrow the panel it is a floor for.
+    //
+    // --kk-event-text-scale multiplies here too. The fit search measures the
+    // rendered result rather than assuming it, so it converges on the same
+    // fitting panel whatever a theme sets this to.
+    --kk-event-size-fallback: max(
+      calc(12px * var(--kk-event-scale, 1)),
+      min(var(--kk-event-cw, 100vw) * 0.022, var(--kk-event-ch, 100vh) * 0.03)
+    );
+
+    font-size: calc(
+      var(--kk-event-size, var(--kk-event-size-fallback)) *
+        var(--kk-event-text-scale, 1)
+    );
+    overflow: hidden;
+
+    // Two elements, because filling and measuring are different jobs and one
+    // element cannot do both: a flex child that is stretched to the panel
+    // reports the panel's height, not the content's, which is what made the
+    // old fit search believe a clipped stack "fits".
+    //
+    //   .kk-event-rows       fills the panel, and centres what cannot fill it. Short
+    //               content is centred rather than dropped at the top, which
+    //               is the one thing the sketches cannot tell us -- they draw
+    //               a full panel only.
+    //   .kk-event-rows-stack plain flow inside it, so its height is always the natural
+    //               height of the content, at sub-pixel precision.
+    //
+    // A readable line length, horizontally centred.
+    .kk-event-rows {
+      width: 100%;
+      max-width: 62ch;
+      margin: 0 auto;
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      justify-content: center;
+      // Load-bearing, not defensive. A flex item's automatic minimum size is
+      // its content, so without this `.kk-event-rows` grows past the panel whenever the
+      // stack is too tall -- and then it is no longer the panel's height, which
+      // is the one number the fit needs. Measured, before this line: a stack
+      // needing 1796px reported a 1796px budget and "fitted" at the cap.
+      // At 0 the box is the panel's free space in both directions: it grows to
+      // fill when the stack is short, and shrinks back to the panel when the
+      // stack is long, so `clientHeight` is always the budget.
+      min-height: 0;
+    }
+
+    .kk-event-rows-stack {
+      display: flex;
+      flex-direction: column;
+      // The drawing's rhythm is proportional to the type, not to a constant:
+      // 1.33em between a row and its hairline in the horizontal comp, 1.00em
+      // in the vertical one. A flat 12px came out at 0.53em once the type is
+      // sized to the panel.
+      gap: 1.15em;
+    }
+  }
+
+  // Fuld baggrund: the image fills the frame, content sits on a panel.
+  &.split-full-background {
+    .kk-event-frame {
+      display: block;
+    }
+
+    .kk-event-image-area {
+      position: absolute;
+      inset: 0;
+      grid-area: auto;
+    }
+
+    .kk-event-panel {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-height: 65%;
+      overflow: auto;
+      grid-area: auto;
+      background-color: color-mix(
+        in srgb,
+        var(--background-color) 82%,
+        transparent
+      );
+    }
+
+    &.orientation-horizontal.reversed .kk-event-panel,
+    &.orientation-vertical.reversed .kk-event-panel {
+      // `reversed` has no meaningful "side" in full-background; keep the panel
+      // at the bottom where it stays readable over most images.
+      bottom: 0;
+      top: auto;
+    }
+  }
+
+  // In horizontal orientation the logo sits over the content panel, so the
+  // panel reserves the corner it occupies. Without this the title runs
+  // underneath the seal -- the sketch draws the seal top-right with the first
+  // row clear below it, 100px into a 672px panel.
+  //
+  // Two things changed here. The allowance is on `.kk-event-panel`, not on
+  // `.kk-event-rows`: the fit measures the budget from `.kk-event-rows`, so an allowance held
+  // *inside* that box was spent but never subtracted, and a slide with a
+  // top-corner logo clipped its last row by 27px. And it is sized against the
+  // region rather than in `em`, because the type is now what the fit is
+  // searching -- an `em` allowance would move under the search's feet.
+  // --kk-event-logo-reserve is the logo's own fraction of the shorter side
+  // plus its margin, written by the component from `logoSize`.
+  //
+  // The `.kk-event-frame` step is not decoration: these rules follow the
+  // `.split-full-background` block, whose reversed rules already target
+  // `.kk-event-panel` at four classes deep, and stylelint's
+  // no-descending-specificity requires a later rule on the same subject not to
+  // be weaker.
+  &.orientation-horizontal.has-logo-top .kk-event-frame .kk-event-panel {
+    padding-top: calc(
+      min(var(--kk-event-cw, 100vw), var(--kk-event-ch, 100vh)) *
+        var(--kk-event-logo-reserve, 0.2)
+    );
+  }
+
+  &.orientation-horizontal.has-logo-bottom .kk-event-frame .kk-event-panel {
+    padding-bottom: calc(
+      min(var(--kk-event-cw, 100vw), var(--kk-event-ch, 100vh)) *
+        var(--kk-event-logo-reserve, 0.2)
+    );
+  }
+
+  // Vertical: the panel spans the whole screen, and the sketch runs the rows
+  // the full width of it. The readable-line cap is aimed
+  // at the horizontal layout, where the panel is only 40% wide; applying it
+  // here centred a 62ch column and left a wide margin down both sides that the
+  // drawing does not have.
+  &.orientation-vertical .kk-event-panel .kk-event-rows {
+    max-width: none;
+  }
+
+  // Reversed orientation: swap the image/content areas. Kept after the base
+  // and full-background `.kk-event-frame` rules so specificity ascends (stylelint
+  // no-descending-specificity): these carry an extra `.reversed` class.
+  &.orientation-horizontal.reversed .kk-event-frame {
+    grid-template-areas: "content image";
+  }
+
+  &.orientation-vertical.reversed .kk-event-frame {
+    grid-template-areas:
+      "content"
+      "image";
+  }
+
+  // ---- Rows ------------------------------------------------------------
+
+  .kk-event-row {
+    display: flex;
+    align-items: flex-start;
+    // The drawing leaves 1.47em (horizontal comp) / 1.57em (vertical) between
+    // the icon and the label. A flat `--spacer` was 0.71em of a panel sized to
+    // the mockup, and got relatively tighter as the screen grew.
+    gap: 1.5em;
+    // Belt to the prefix's braces. The prefix means no host class rule can
+    // reach this element; these declarations mean that even one that did --
+    // Bootstrap's `.row` / `.row > *`, which is exactly what broke the admin
+    // preview -- has nothing left to change. Stated, not reset: a declaration
+    // at this specificity wins, whereas a property left unstated is a property
+    // the host still owns.
+    margin: 0;
+    padding: 0;
+    flex-wrap: nowrap;
+    min-width: 0;
+
+    // Both sketches draw the icon as a glyph on a soft rounded-square chip,
+    // not as a bare glyph. The chip is what keeps the icon column reading as a
+    // column at distance; without it the marks float. `--kk-event-icon-chip`
+    // lets a theme turn the chip off (set it to `transparent`).
+    .kk-event-icon {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.6em;
+      max-width: 1.6em;
+      height: 1.6em;
+      margin: 0;
+      padding: 0;
+      border-radius: var(--border-radius-sm);
+      // The visual mockup draws the icons as bare glyphs on the navy; only the
+      // wireframe puts them on a chip. Default to the mockup, and leave the
+      // chip one custom property away for a theme that wants the wireframe's
+      // treatment (`--kk-event-icon-chip: rgb(255 255 255 / 10%)`).
+      background-color: var(--kk-event-icon-chip, transparent);
+      color: var(--color-primary);
+
+      svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    .kk-event-row-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15em;
+      min-width: 0;
+      // `width: auto`, not left unstated: Bootstrap's `.row > *` sets
+      // `width: 100%` on exactly this element, which is what pushed the label
+      // onto the line below its icon in the admin preview.
+      width: auto;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      flex: 1 1 auto;
+    }
+
+    // Sentence case, panel text colour, and a shade larger than the value —
+    // as drawn in both sketches ("Overskrift på event", "Beskrivelse"). It was
+    // small gold uppercase with letter-spacing, which is a house style neither
+    // sketch asks for and which inverts the intended hierarchy: the label is
+    // the bolder of the two lines in the drawing, not a caption above it.
+    // 1.1em from the comp: the all-caps rows ("URL", "Pris") give a clean cap
+    // height to measure, and the label/value ratio comes out 1.08 in the
+    // horizontal drawing and 1.17 in the vertical one.
+    .kk-event-label {
+      font-size: 1.1em;
+      font-weight: var(--font-weight-bold);
+      line-height: var(--line-height-sm);
+      color: var(--text-color);
+    }
+
+    .kk-event-value {
+      font-size: 1em;
+      line-height: var(--line-height-base);
+
+      // Break at word boundaries. `word-break: break-word` is the legacy alias
+      // for `overflow-wrap: anywhere`, which lets the line filler split inside
+      // a word even when the space beside it would do — "Kulturnatten 2026"
+      // rendered as "Kulturnatte" / "n 2026" in a narrow region.
+      // `overflow-wrap: break-word` only splits a word that cannot fit a line
+      // of its own, and `hyphens` puts the split at a hyphenation point in the
+      // Danish compounds this template is full of (the root element carries
+      // lang="da"; without a dictionary the browser simply does not hyphenate).
+      overflow-wrap: break-word;
+      -webkit-hyphens: auto;
+      hyphens: auto;
+    }
+
+    // Title hierarchy. A proposal is built as a configurable option defaulting
+    // to the sketch's behaviour, and in both sketches the title row is typographically
+    // identical to the other four. This was shipped switched on, which is why a
+    // render diverged from the drawing: the title came out at 33.75px against
+    // 15.75px for every other value.
+    //
+    // So the default is now the sketch, and the proposal is one custom property
+    // away. A theme that wants the title to dominate sets:
+    //
+    //   #SLIDE_ID { --kk-event-title-scale: 2.1; }
+    //
+    // The clamp this replaces did NOT collapse at a scale of 1, which is the
+    // whole promise: its preferred arm was `--kk-event-cw * 0.03`, the *root
+    // container's* width rather than the panel's, and no arm of it reduced to
+    // 1em. Measured, at the documented default of 1: 56.25px against 22.5px
+    // for every other value on a 1920x1080 screen, 32.4px against 21.6px at
+    // 1080x1920, and 15.75px against 15.75px in a small region -- inconsistent
+    // with itself and 2.5x what the mockup draws, where the title value is the
+    // same size as "Gratis" and "brugbyen.kk.dk".
+    //
+    // A plain multiple of the panel type is the sketch at 1 and the proposal at
+    // 2.1, and it still scales with the region because the panel type does.
+    &.kk-event-row-title .kk-event-value {
+      font-size: calc(1em * var(--kk-event-title-scale, 1));
+    }
+  }
+
+  // A hairline rule, as drawn. These may not survive a real screen at
+  // distance, but a proposal defaults to the sketch and is offered as an
+  // option. A theme that wants the heavier rule sets:
+  //
+  //   #SLIDE_ID { --kk-event-rule-width: 2px; --kk-event-rule-opacity: 0.65; }
+  //
+  // It was shipped at the proposal's weight in the accent colour, which read as
+  // a gold 2px band the drawing does not have.
+  .kk-event-separator {
+    flex: none;
+    width: 100%;
+    height: var(--kk-event-rule-width, 1px);
+    background-color: var(--kk-event-rule-color, var(--text-color));
+    opacity: var(--kk-event-rule-opacity, 0.25);
+    border: 0;
+  }
+
+  // ---- Description clamping --------------------------------
+  // Two clamps, deliberately, and at different levels:
+  // the component cuts the *text* at descriptionMaxLength characters on a word
+  // boundary (configurable, default 220), and this rule cuts the *rendered
+  // block* at a number of lines, which is what actually keeps a long
+  // description inside the panel at any font size. The line count is a custom
+  // property so a theme or a future admin option can tune it without touching
+  // the template.
+
+  // Clamped only to the editor's or theme's own line count. The fit never
+  // reduces it -- silently dropping half a sentence on a monitor read from
+  // several metres, with no way to ask for the rest, is worse than any layout
+  // compromise. When the stack will not fit at the smallest readable type the
+  // image track yields instead (see the layout effect).
+  // the absolute type floor overflows the panel, lines are shed rather than the
+  // type dropped below what carries at five metres. It is a separate property so
+  // a theme's --kk-event-desc-lines stays the starting point and is never
+  // overwritten by the component.
+  .kk-event-description-text {
+    display: -webkit-box;
+    -webkit-line-clamp: var(--kk-event-desc-lines, 4);
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+
+    p {
+      margin: 0 0 0.5em;
+    }
+  }
+
+  // ---- Location lines --------------------------------------------------
+
+  .kk-event-location-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1em;
+
+    .kk-event-line {
+      display: block;
+    }
+  }
+
+  // ---- QR code (toggled by showQrCode) -----------
+
+  .kk-event-qr-code {
+    display: block;
+    width: 7em;
+    height: 7em;
+    max-width: 40%;
+    padding: 0.4em;
+    background: #fff;
+    border-radius: var(--border-radius-sm);
+    box-shadow: var(--box-shadow-lg);
+
+    // The code is generated at 512px and displayed far smaller, so this is a
+    // downscale. Smooth interpolation blurs the module edges and can cost a
+    // scan at an angle; keep the edges hard.
+    image-rendering: pixelated;
+  }
+
+  // ---- Logo (lifted verbatim from image-text) ------------
+
+  // Sized against the region's SHORTER side, not its width. As a percentage of
+  // width the seal came out half the size on a 9:16 screen as on a 16:9 one
+  // (10% of 1080 against 10% of 1920) — visibly small, and inconsistent between
+  // two screens standing next to each other. The coefficients are chosen so the
+  // horizontal size is unchanged and the vertical one grows to match it.
+  .logo {
+    position: absolute;
+    width: calc(
+      min(var(--kk-event-cw, 100vw), var(--kk-event-ch, 100vh)) * 0.18
+    );
+  }
+
+  .logo-size-s {
+    width: calc(
+      min(var(--kk-event-cw, 100vw), var(--kk-event-ch, 100vh)) * 0.09
+    );
+  }
+
+  .logo-size-m {
+    width: calc(
+      min(var(--kk-event-cw, 100vw), var(--kk-event-ch, 100vh)) * 0.18
+    );
+  }
+
+  .logo-size-l {
+    width: calc(
+      min(var(--kk-event-cw, 100vw), var(--kk-event-ch, 100vh)) * 0.27
+    );
+  }
+
+  .logo-position-top-left {
+    top: 0;
+    left: 0;
+  }
+
+  .logo-position-top-right {
+    top: 0;
+    right: 0;
+  }
+
+  .logo-position-bottom-left {
+    bottom: 0;
+    left: 0;
+  }
+
+  .logo-position-bottom-right {
+    bottom: 0;
+    right: 0;
+  }
+
+  .logo-margin {
+    margin: 1%;
+  }
+}

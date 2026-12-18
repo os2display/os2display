@@ -1,0 +1,446 @@
+{
+  "title": "KK Event",
+  "id": "01M0YY4PCVCRYAE8Q5SJ9CW4M7",
+  "options": {},
+  "adminForm": [
+    {
+      "key": "kk-event-form-1",
+      "input": "header",
+      "text": "Skabelon: KK Event",
+      "name": "header1",
+      "formGroupClasses": "h4 mb-3"
+    },
+    {
+      "key": "kk-event-form-2",
+      "input": "header-h3",
+      "text": "Opsæt feed",
+      "name": "header2",
+      "formGroupClasses": "h5 mb-3"
+    },
+    {
+      "key": "kk-event-form-3",
+      "input": "feed",
+      "text": "Opsæt feed",
+      "name": "feeds",
+      "supportedFeedOutputType": "event",
+      "singleSelect": false,
+      "formGroupClasses": "mb-3"
+    },
+    {
+      "key": "kk-event-form-4",
+      "input": "duration",
+      "name": "duration",
+      "type": "number",
+      "min": "1",
+      "label": "Varighed pr. begivenhed (i sekunder)",
+      "helpText": "Antal sekunder hver begivenhed vises, før feedet skifter til den næste.",
+      "required": true,
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-5",
+      "input": "input",
+      "type": "number",
+      "name": "maxEvents",
+      "label": "Maks. antal begivenheder",
+      "helpText": "Begræns hvor mange begivenheder fra feedet der indgår i rotationen. Lad stå tomt for at vise alle.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-6",
+      "input": "header-h3",
+      "text": "Visning",
+      "name": "header3",
+      "formGroupClasses": "h5 mt-3 mb-3"
+    },
+    {
+      "key": "kk-event-form-7",
+      "input": "select",
+      "required": true,
+      "label": "Opdeling, horisontal visning",
+      "helpText": "Fordeling mellem billede og indhold, når regionen er bredere, end den er høj.",
+      "formGroupClasses": "col-md-6 mb-3",
+      "options": [
+        {
+          "key": "split-horizontal-1",
+          "title": "60/40",
+          "value": "60-40"
+        },
+        {
+          "key": "split-horizontal-2",
+          "title": "50/50",
+          "value": "50-50"
+        },
+        {
+          "key": "split-horizontal-3",
+          "title": "40/60",
+          "value": "40-60"
+        },
+        {
+          "key": "split-horizontal-4",
+          "title": "Fuld baggrund",
+          "value": "full-background"
+        }
+      ],
+      "name": "splitHorizontal"
+    },
+    {
+      "key": "kk-event-form-8",
+      "input": "select",
+      "required": true,
+      "label": "Opdeling, vertikal visning",
+      "helpText": "Fordeling mellem billede og indhold, når regionen er højere, end den er bred.",
+      "formGroupClasses": "col-md-6 mb-3",
+      "options": [
+        {
+          "key": "split-vertical-1",
+          "title": "40/60",
+          "value": "40-60"
+        },
+        {
+          "key": "split-vertical-2",
+          "title": "50/50",
+          "value": "50-50"
+        },
+        {
+          "key": "split-vertical-3",
+          "title": "60/40",
+          "value": "60-40"
+        },
+        {
+          "key": "split-vertical-4",
+          "title": "Fuld baggrund",
+          "value": "full-background"
+        }
+      ],
+      "name": "splitVertical"
+    },
+    {
+      "key": "kk-event-form-9",
+      "input": "checkbox",
+      "label": "Ombyt billede og tekst",
+      "helpText": "Bytter om på billedets og indholdets placering.",
+      "name": "reversed",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-10",
+      "input": "select",
+      "required": true,
+      "label": "Tekststørrelse",
+      "formGroupClasses": "col-md-6 mb-3",
+      "options": [
+        {
+          "key": "fontsize1",
+          "title": "xs",
+          "value": "font-size-xs"
+        },
+        {
+          "key": "fontsize2",
+          "title": "s",
+          "value": "font-size-s"
+        },
+        {
+          "key": "fontsize3",
+          "title": "m",
+          "value": "font-size-m"
+        },
+        {
+          "key": "fontsize4",
+          "title": "l",
+          "value": "font-size-lg"
+        },
+        {
+          "key": "fontsize5",
+          "title": "xl",
+          "value": "font-size-xl"
+        }
+      ],
+      "name": "fontSize"
+    },
+    {
+      "key": "kk-event-form-11",
+      "input": "checkbox",
+      "name": "mediaContain",
+      "label": "Deaktivér billedbeskæring",
+      "helpText": "Billedet vil blive vist ubeskåret med tomme områder omkring.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-12",
+      "input": "image",
+      "name": "fallbackImage",
+      "label": "Reservebillede",
+      "helpText": "Vises, når en begivenhed fra feedet ikke selv har et billede.",
+      "formGroupClasses": "mb-3"
+    },
+    {
+      "key": "kk-event-form-13",
+      "input": "header-h3",
+      "text": "Felter",
+      "name": "header4",
+      "formGroupClasses": "h5 mt-3 mb-3"
+    },
+    {
+      "key": "kk-event-form-18",
+      "input": "checkbox",
+      "name": "hideIcons",
+      "label": "Skjul ikoner",
+      "helpText": "Fjerner ikonet ud for hver linje.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-19",
+      "input": "checkbox",
+      "name": "hideLabels",
+      "label": "Skjul feltoverskrifter",
+      "helpText": "Fjerner etiketten (f.eks. \"Pris\") foran feltets værdi.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-20",
+      "input": "checkbox",
+      "name": "hideSeparators",
+      "label": "Skjul skillelinjer",
+      "helpText": "Fjerner den tynde streg mellem rækkerne.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-21",
+      "input": "checkbox",
+      "name": "hideTitle",
+      "label": "Skjul overskrift-feltet",
+      "helpText": "Fjerner titel-rækken fra slidet.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-22",
+      "input": "input",
+      "name": "labelTitle",
+      "label": "Etiket for overskrift",
+      "helpText": "Overskriver standard-etiketten \"Overskrift på event\" for denne række. Lad stå tomt for at bruge standardetiketten.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-23",
+      "input": "checkbox",
+      "name": "hideDescription",
+      "label": "Skjul beskrivelse-feltet",
+      "helpText": "Fjerner beskrivelse-rækken fra slidet.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-24",
+      "input": "input",
+      "name": "labelDescription",
+      "label": "Etiket for beskrivelse",
+      "helpText": "Overskriver standard-etiketten \"Beskrivelse\" for denne række. Lad stå tomt for at bruge standardetiketten.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-25",
+      "input": "checkbox",
+      "name": "hideLocation",
+      "label": "Skjul lokation-feltet",
+      "helpText": "Fjerner rækken for lokation og tidspunkt fra slidet.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-26",
+      "input": "input",
+      "name": "labelLocation",
+      "label": "Etiket for lokation og tidspunkt",
+      "helpText": "Overskriver standard-etiketten \"Lokation og tidspunkt\" for denne række. Lad stå tomt for at bruge standardetiketten.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-27",
+      "input": "checkbox",
+      "name": "hidePrice",
+      "label": "Skjul pris-feltet",
+      "helpText": "Fjerner pris-rækken fra slidet.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-status",
+      "input": "checkbox",
+      "name": "hideStatus",
+      "label": "Skjul status (Udsolgt, Få billetter, Venteliste)",
+      "helpText": "Fjerner statusmærket (Udsolgt, Få billetter, Venteliste).",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-28",
+      "input": "input",
+      "name": "labelPrice",
+      "label": "Etiket for pris",
+      "helpText": "Overskriver standard-etiketten \"Pris\" for denne række. Lad stå tomt for at bruge standardetiketten.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-29",
+      "input": "checkbox",
+      "name": "hideUrl",
+      "label": "Skjul URL-feltet",
+      "helpText": "Fjerner URL-rækken fra slidet.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-30",
+      "input": "input",
+      "name": "labelUrl",
+      "label": "Etiket for URL",
+      "helpText": "Overskriver standard-etiketten \"URL\" for denne række. Lad stå tomt for at bruge standardetiketten.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-31",
+      "input": "input",
+      "name": "overrideTitle",
+      "label": "Fast indhold – overskrift",
+      "helpText": "Erstatter overskriften fra feedet med denne tekst for alle begivenheder i rotationen. Lad stå tomt for at bruge overskriften fra feedet.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-32",
+      "input": "textarea",
+      "name": "overrideDescription",
+      "label": "Fast indhold – beskrivelse",
+      "helpText": "Erstatter beskrivelsen fra feedet med denne tekst for alle begivenheder i rotationen. Lad stå tomt for at bruge beskrivelsen fra feedet.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-33",
+      "input": "textarea",
+      "name": "overrideLocation",
+      "label": "Fast indhold – lokation og tidspunkt",
+      "helpText": "Erstatter hele lokations- og tidsblokken (sted, adresse og dato/klokkeslæt) med denne tekst for alle begivenheder i rotationen. Lad stå tomt for at bruge værdien fra feedet.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-34",
+      "input": "input",
+      "name": "overridePrice",
+      "label": "Fast indhold – pris",
+      "helpText": "Erstatter prisen fra feedet med denne tekst for alle begivenheder i rotationen. Lad stå tomt for at bruge prisen fra feedet.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-35",
+      "input": "input",
+      "name": "overrideUrl",
+      "label": "Fast indhold – URL",
+      "helpText": "Erstatter den viste URL med denne tekst for alle begivenheder i rotationen. Lad stå tomt for at bruge URL'en fra feedet.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-36",
+      "input": "checkbox",
+      "name": "hideTime",
+      "label": "Skjul tidspunkt",
+      "helpText": "Skjuler dato og klokkeslæt i lokations-rækken, men beholder stedsnavn og adresse.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-37",
+      "input": "input",
+      "name": "freeText",
+      "label": "Tekst når prisen er 0",
+      "helpText": "Vises i stedet for prisen, når begivenheden er gratis. Lades feltet stå tomt, bruges feedets egen tekst.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-38",
+      "input": "input",
+      "type": "number",
+      "name": "descriptionMaxLength",
+      "label": "Maks. længde på beskrivelse",
+      "helpText": "Antal tegn beskrivelsen klippes til, ved et ordskel, før den afkortes med ellipsis. Standard: 220.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-39",
+      "input": "checkbox",
+      "name": "showQrCode",
+      "label": "Vis QR-kode i stedet for URL",
+      "helpText": "Viser en QR-kode, der linker til begivenhedens URL, i stedet for URL-teksten.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-40",
+      "input": "header-h3",
+      "text": "Logo",
+      "name": "header5",
+      "formGroupClasses": "h5 mt-3 mb-3"
+    },
+    {
+      "key": "kk-event-form-14",
+      "input": "checkbox",
+      "label": "Vis logo fra tema",
+      "name": "showLogo",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-form-15",
+      "input": "select",
+      "required": false,
+      "label": "Logostørrelse",
+      "formGroupClasses": "col-md-6 mb-3",
+      "options": [
+        {
+          "key": "logosize1",
+          "title": "s",
+          "value": "logo-size-s"
+        },
+        {
+          "key": "logosize2",
+          "title": "m",
+          "value": "logo-size-m"
+        },
+        {
+          "key": "logosize3",
+          "title": "l",
+          "value": "logo-size-l"
+        }
+      ],
+      "name": "logoSize"
+    },
+    {
+      "key": "kk-event-form-16",
+      "input": "select",
+      "required": false,
+      "label": "Logoposition",
+      "formGroupClasses": "col-md-6 mb-3",
+      "options": [
+        {
+          "key": "logoposition1",
+          "title": "Top/venstre",
+          "value": "logo-position-top-left"
+        },
+        {
+          "key": "logoposition2",
+          "title": "Top/højre",
+          "value": "logo-position-top-right"
+        },
+        {
+          "key": "logoposition3",
+          "title": "Bund/venstre",
+          "value": "logo-position-bottom-left"
+        },
+        {
+          "key": "logoposition4",
+          "title": "Bund/højre",
+          "value": "logo-position-bottom-right"
+        }
+      ],
+      "name": "logoPosition"
+    },
+    {
+      "key": "kk-event-form-17",
+      "input": "checkbox",
+      "label": "Margin om logo",
+      "name": "logoMargin",
+      "formGroupClasses": "col-md-6 mb-3"
+    }
+  ]
+}

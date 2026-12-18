@@ -881,6 +881,9 @@ that runs a vanilla nginx image and sets `environment:` itself — see `UPGRADE.
 - See `docs/configuration/openid-connect.md` for configuration of OpenID Connect.
 - See `docs/configuration/calendar-api-feed.md` for configuration of CalenderApiFeedType.
 - See `docs/configuration/rejseplanen-feed.md` for configuration of RejseplanenFeedType.
+- See `docs/configuration/brugbyen-feed.md` for configuration of BrugByenFeedType.
+- See `docs/configuration/kk-bibliotek-feed.md` for configuration of KkBibliotekFeedType.
+- See `docs/configuration/kk-event-settings.md` for the settings shared by the KK event feed types.
 
 #### Event Database Api V2 Feed Type
 

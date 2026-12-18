@@ -115,4 +115,43 @@ class FeedOutputModels
      * @see OutputModel\Travel\Station
      */
     final public const string TRAVEL_OUTPUT = 'travel';
+
+    /**
+     * Data example:
+     * [
+     *   {
+     *     "id": "ev-full-1",
+     *     "title": "Kulturhavn Festival 2025",
+     *     "description": "En todags festival med musik, mad og aktiviteter for hele familien.",
+     *     "descriptionHtml": null,
+     *     "startDate": "2025-06-15T16:00:00+02:00",
+     *     "endDate": "2025-06-15T19:00:00+02:00",
+     *     "allDay": false,
+     *     "place": {
+     *       "name": "Kulturhavn KBH",
+     *       "streetAddress": "Nordre Toldbod 1",
+     *       "postalCode": "1259",
+     *       "city": "København K",
+     *       "phone": null
+     *     },
+     *     "price": {
+     *       "free": false,
+     *       "text": "50 DKK",
+     *       "url": "https://tickets.example"
+     *     },
+     *     "url": "https://brugbyen.kk.dk/kulturhavn-festival",
+     *     "image": "/fixtures/template/images/kk-showcase-1.jpg",
+     *     "category": null,
+     *     "district": null,
+     *     "targetGroup": null,
+     *     "source": null,
+     *     "status": null
+     *   }
+     * ]
+     *
+     * Start/end date are ISO-8601 with offset in Europe/Copenhagen.
+     *
+     * @see OutputModel\Event\EventItem
+     */
+    final public const string EVENT_OUTPUT = 'event';
 }

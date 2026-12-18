@@ -286,6 +286,12 @@
     "brnd-feed-type": {
       "title": "BRND"
     },
+    "brugbyen-feed-type": {
+      "title": "BrugByen"
+    },
+    "kk-bibliotek-feed-type": {
+      "title": "Københavns Biblioteker"
+    },
     "rejseplanen-feed-type": {
       "title": "Rejseplanen"
     },
@@ -1185,6 +1191,12 @@
     "redacted-value-input-placeholder": "Skjult værdi",
     "save-before-recipients-can-be-set": "Bemærk! Datakilden skal gemmes før der kan tilkobles tilladte modtagergrupper. Gem og åbn datakilden igen.",
     "allowed-recipients-help": "Det er kun disse modtagergrupper, der vil være tilgængelige, når man opretter et slide, der bruger datakilden."
+  },
+  "event-host-feed-type": {
+    "host": "Host",
+    "host-help": "Adressen på kilden, fx https://brugbyen.kk.dk eller https://bibliotek.kk.dk. Udfyldes automatisk, når datakilden vælges.",
+    "api-path": "API-sti",
+    "api-path-help": "Stien til begivenheder på kilden, fx /api/event eller /api/v1/events. Udfyldes automatisk, når datakilden vælges."
   },
   "brnd-feed-type": {
     "title": "BRND feed",

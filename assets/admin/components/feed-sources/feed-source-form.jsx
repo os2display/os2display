@@ -13,6 +13,7 @@ import ColiboFeedType from "./templates/colibo-feed-type";
 import StickyFooter from "../util/sticky-footer";
 import EventDatabaseApiV2FeedType from "./templates/event-database-v2-feed-type";
 import BrndFeedType from "./templates/brnd-feed-type.jsx";
+import EventHostFeedType from "./templates/event-host-feed-type.jsx";
 
 /**
  * The feed-source form component.
@@ -130,6 +131,13 @@ function FeedSourceForm({
                   formStateObject={feedSource.secrets}
                   mode={mode}
                   feedSourceId={feedSource["@id"]}
+                />
+              )}
+              {(feedSource?.feedType === "App\\Feed\\BrugByenFeedType" ||
+                feedSource?.feedType === "App\\Feed\\KkBibliotekFeedType") && (
+                <EventHostFeedType
+                  handleInput={handleSecretInput}
+                  formStateObject={feedSource.secrets}
                 />
               )}
               {feedSource?.feedType ===

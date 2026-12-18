@@ -1,0 +1,427 @@
+@use "../kk-common/kk-cross-fade";
+
+/* Themeable variables - overridden from frontend / theme.
+   Consumed here, and nothing else:
+   --background-color, --text-color, --font-family-base, --font-weight-bold,
+   --line-height-base, --line-height-sm, --border-radius-sm.
+
+   No colour is written in this file: every colour is derived from
+   --background-color and --text-color, so another culture house's theme
+   restyles the list the way it restyles kk-event.
+
+   Like kk-event this file does not read --font-size-base or --spacer, which
+   the admin's live preview rewrites. Sizing comes from the component's own
+   measured region, written onto the root by the component's layout effect:
+
+   --kk-event-list-size     the list type size in px (root font-size). Never
+                            below the legibility floor shared with kk-event.
+   --kk-event-list-row-em   a row's height in em of that size. The component
+                            divides the measured body height by the same
+                            number to decide how many rows make a page.
+   --kk-event-list-cw / -ch the measured container size in px.
+
+   Optional knobs a theme may set:
+   --kk-event-list-rule-opacity  (0.25)  hairline rule between rows, in %/100
+   --kk-event-list-chip-opacity  (0.1)   date block fill
+
+   Every class below the root is `kk-event-list-` prefixed so the admin's
+   Bootstrap page cannot collide with it (see kk-event.scss). */
+
+.template-kk-event-list {
+  --kk-event-list-rule: color-mix(
+    in srgb,
+    var(--text-color) calc(var(--kk-event-list-rule-opacity, 0.25) * 100%),
+    transparent
+  );
+  --kk-event-list-chip: color-mix(
+    in srgb,
+    var(--text-color) calc(var(--kk-event-list-chip-opacity, 0.1) * 100%),
+    transparent
+  );
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: var(--font-family-base);
+  font-size: var(--kk-event-list-size, 20px);
+  line-height: var(--line-height-sm);
+
+  // ---- Header ----------------------------------------------------------
+
+  .kk-event-list-header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 1em;
+    padding: 0.6em 1.2em;
+    border-bottom: 1px solid var(--kk-event-list-rule);
+  }
+
+  .kk-event-list-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 1.8em;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.06em;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .kk-event-list-today {
+    flex: none;
+    font-size: 1em;
+    white-space: nowrap;
+  }
+
+  // ---- Body: one page of rows at a time --------------------------------
+
+  // The body takes whatever the header and footer leave. Its page is
+  // absolutely positioned, so nothing the page holds can change the body's
+  // size -- the component measures this element to count rows per page.
+  .kk-event-list-body {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .kk-event-list-page {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 0 1.2em;
+    overflow: hidden;
+
+    &.kk-event-list-fade-in {
+      animation-name: kk-cross-fade-in-frames;
+      animation-timing-function: ease;
+      animation-fill-mode: both;
+    }
+
+    &.kk-event-list-fade-out {
+      animation-name: kk-cross-fade-out-frames;
+      animation-timing-function: ease;
+      animation-fill-mode: both;
+    }
+  }
+
+  // Black on white, so no colour is set here: the data url carries both, and
+  // its quiet zone is the border.
+  .kk-event-list-qr {
+    display: block;
+    flex: none;
+    width: 2.8em;
+    height: 2.8em;
+    object-fit: contain;
+    image-rendering: pixelated;
+  }
+
+  // ---- Featured first event --------------------------------------------
+
+  .kk-event-list-featured {
+    position: relative;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 0.5em 0;
+    border-bottom: 1px solid var(--kk-event-list-rule);
+  }
+
+  .kk-event-list-featured-image {
+    flex: 1;
+    min-height: 0;
+    background-color: var(--kk-event-list-chip);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: var(--border-radius-sm);
+  }
+
+  .kk-event-list-featured-text {
+    flex: none;
+    padding-top: 0.5em;
+  }
+
+  .kk-event-list-title-line {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .kk-event-list-featured-title {
+    overflow: hidden;
+    font-size: 1.6em;
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .kk-event-list-featured-line {
+    overflow: hidden;
+    font-size: 0.9em;
+    line-height: var(--line-height-base);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .kk-event-list-featured .kk-event-list-qr {
+    position: absolute;
+    top: 0.9em;
+    right: 0.4em;
+    width: 5em;
+    height: 5em;
+  }
+
+  // ---- Date groups and rows --------------------------------------------
+
+  .kk-event-list-group {
+    display: flex;
+    flex: none;
+    align-items: stretch;
+
+    // An inset shadow, not a border: a border would add a pixel to every
+    // group, and the page is sized in whole rows.
+    box-shadow: inset 0 -1px 0 var(--kk-event-list-rule);
+  }
+
+  .kk-event-list-block-cell {
+    display: flex;
+    flex: none;
+    width: 4.6em;
+    padding: 0.4em 0.8em 0.4em 0;
+    box-sizing: border-box;
+  }
+
+  .kk-event-list-block {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.05;
+    background-color: var(--kk-event-list-chip);
+    border-radius: var(--border-radius-sm);
+  }
+
+  .kk-event-list-block-day,
+  .kk-event-list-block-month {
+    font-size: 0.7em;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.08em;
+  }
+
+  .kk-event-list-block-number {
+    font-size: 1.7em;
+    font-weight: var(--font-weight-bold);
+  }
+
+  .kk-event-list-group-rows {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .kk-event-list-row {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.8em;
+    box-sizing: border-box;
+    height: calc(var(--kk-event-list-row-em, 4.6) * 1em);
+    padding: 0.4em 0;
+    overflow: hidden;
+
+    + .kk-event-list-row {
+      border-top: 1px solid var(--kk-event-list-rule);
+    }
+  }
+
+  // The hidden row the component measures to count rows per page.
+  .kk-event-list-probe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .kk-event-list-thumb {
+    flex: none;
+    height: 100%;
+    background-color: var(--kk-event-list-chip);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: var(--border-radius-sm);
+    aspect-ratio: 1;
+  }
+
+  .kk-event-list-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .kk-event-list-ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .kk-event-list-row-title {
+    font-size: 1.1em;
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-sm);
+  }
+
+  .kk-event-list-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    margin-top: 0.2em;
+    overflow: hidden;
+    font-size: 0.85em;
+    line-height: var(--line-height-base);
+    white-space: nowrap;
+  }
+
+  .kk-event-list-place {
+    display: inline-flex;
+    flex: 0 1 auto;
+    align-items: center;
+    gap: 0.35em;
+    min-width: 0;
+  }
+
+  .kk-event-list-time {
+    flex: none;
+  }
+
+  .kk-event-list-pin {
+    flex: none;
+    width: 1em;
+    height: 1em;
+  }
+
+  .kk-event-list-side {
+    display: flex;
+    flex: none;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    gap: 0.7em;
+  }
+
+  // Price and QR sit side by side, never stacked: a stack is taller than the
+  // row's inner height once the QR is a scannable size. The price is never
+  // shrunk or truncated; the title gives way instead.
+  .kk-event-list-price {
+    flex: none;
+    font-weight: var(--font-weight-bold);
+    white-space: nowrap;
+  }
+
+  // ---- Footer: page dots ------------------------------------------------
+
+  .kk-event-list-footer {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 1em;
+    padding: 0.5em 1.2em;
+  }
+
+  .kk-event-list-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+  }
+
+  .kk-event-list-dot {
+    width: 0.6em;
+    height: 0.6em;
+    box-sizing: border-box;
+    background-color: transparent;
+    border: 0.12em solid var(--text-color);
+    border-radius: 50%;
+    opacity: 0.7;
+
+    &[data-active="true"] {
+      background-color: var(--text-color);
+      opacity: 1;
+    }
+  }
+
+  // ---- Logo (the classes shared with image-text) ---------------------------------------
+
+  // In the header for the top positions, in the footer for the bottom ones,
+  // so it never lands on a row. -left puts it first, -right last.
+  .logo {
+    flex: none;
+    box-sizing: content-box;
+    width: auto;
+    height: 3.2em;
+    margin-left: auto;
+  }
+
+  .logo-size-s {
+    height: 2.2em;
+  }
+
+  .logo-size-m {
+    height: 3.2em;
+  }
+
+  .logo-size-l {
+    height: 4.4em;
+  }
+
+  .logo-margin {
+    padding: 0.3em;
+  }
+
+  .logo-left > .logo {
+    order: -1;
+    margin-right: auto;
+    margin-left: 0;
+  }
+
+  .logo-left > .kk-event-list-title {
+    flex: 1;
+  }
+
+  &.orientation-vertical {
+    .kk-event-list-header {
+      padding: 0.5em 1em;
+    }
+
+    .kk-event-list-title {
+      font-size: 1.5em;
+    }
+
+    .kk-event-list-today {
+      font-size: 0.85em;
+    }
+
+    .kk-event-list-block-cell {
+      width: 3.8em;
+      padding-right: 0.6em;
+    }
+
+    .kk-event-list-side {
+      gap: 0.5em;
+    }
+  }
+}

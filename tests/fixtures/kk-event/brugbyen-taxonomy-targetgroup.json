@@ -1,0 +1,44 @@
+{
+  "data": [
+    {
+      "type": "taxonomy_term--events_targetgroup",
+      "id": "76d24157-5ab4-4e64-a93c-036eddf61d76",
+      "attributes": {
+        "name": "Børn",
+        "weight": 0
+      }
+    },
+    {
+      "type": "taxonomy_term--events_targetgroup",
+      "id": "f78c00d0-3df3-48ab-9919-8926da171dde",
+      "attributes": {
+        "name": "Unge",
+        "weight": 1
+      }
+    },
+    {
+      "type": "taxonomy_term--events_targetgroup",
+      "id": "976b8392-b844-46d8-8f08-cd1909936d01",
+      "attributes": {
+        "name": "Voksne",
+        "weight": 2
+      }
+    },
+    {
+      "type": "taxonomy_term--events_targetgroup",
+      "id": "a3c29e3a-7a46-47f1-98b4-768879066653",
+      "attributes": {
+        "name": "Seniorer",
+        "weight": 3
+      }
+    }
+  ],
+  "links": {
+    "self": {
+      "href": "https://brugbyen.kk.dk/api/taxonomy_term/events_targetgroup?page%5Blimit%5D=50"
+    }
+  },
+  "meta": {
+    "count": 4
+  }
+}

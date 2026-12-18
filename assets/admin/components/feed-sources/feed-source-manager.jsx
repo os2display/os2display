@@ -119,6 +119,24 @@ function FeedSourceManager({
         api_version: "1.0",
       },
     },
+    {
+      value: "App\\Feed\\BrugByenFeedType",
+      title: t("brugbyen-feed-type.title"),
+      key: "BrugByenFeedType",
+      secretsDefault: {
+        host: "https://brugbyen.kk.dk",
+        api_path: "/api/event",
+      },
+    },
+    {
+      value: "App\\Feed\\KkBibliotekFeedType",
+      title: t("kk-bibliotek-feed-type.title"),
+      key: "KkBibliotekFeedType",
+      secretsDefault: {
+        host: "https://bibliotek.kk.dk",
+        api_path: "/api/v1/events",
+      },
+    },
   ];
 
   /**

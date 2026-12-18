@@ -1,0 +1,60 @@
+{
+  "data": [],
+  "links": {
+    "last": {
+      "href": "https://brugbyen.kk.dk/api/event?page%5Boffset%5D=1305&page%5Blimit%5D=5"
+    },
+    "next": {
+      "href": "https://brugbyen.kk.dk/api/event?page%5Boffset%5D=5&page%5Blimit%5D=5"
+    },
+    "self": {
+      "href": "https://brugbyen.kk.dk/api/event?page%5Blimit%5D=5"
+    }
+  },
+  "meta": {
+    "count": 1309,
+    "omitted": {
+      "detail": "Some resources have been omitted because of insufficient authorization.",
+      "links": {
+        "help": {
+          "href": "https://www.drupal.org/docs/8/modules/json-api/filtering#filters-access-control"
+        },
+        "item--JUPobz0": {
+          "href": "https://brugbyen.kk.dk/api/event/9fbc3085-0716-4616-8f53-8cefbd9050b7",
+          "meta": {
+            "rel": "item",
+            "detail": "The current user is not allowed to GET the selected resource. The 'view any unpublished content' permission is required."
+          }
+        },
+        "item--1pxbQdF": {
+          "href": "https://brugbyen.kk.dk/api/event/9ac118ea-414a-44a9-8231-978573de901b",
+          "meta": {
+            "rel": "item",
+            "detail": "The current user is not allowed to GET the selected resource. The 'view any unpublished content' permission is required."
+          }
+        },
+        "item--bMW8ROO": {
+          "href": "https://brugbyen.kk.dk/api/event/86fd71ad-4bbb-49da-bb7d-cfd8d8f3fe01",
+          "meta": {
+            "rel": "item",
+            "detail": "The current user is not allowed to GET the selected resource. The 'view any unpublished content' permission is required."
+          }
+        },
+        "item--bYs9AIg": {
+          "href": "https://brugbyen.kk.dk/api/event/73ef5f36-44b1-41c5-8dc7-39b99becd40c",
+          "meta": {
+            "rel": "item",
+            "detail": "The current user is not allowed to GET the selected resource. The 'view any unpublished content' permission is required."
+          }
+        },
+        "item--wp34J4k": {
+          "href": "https://brugbyen.kk.dk/api/event/05a70e5d-b2c2-4802-9d78-67e0376aa890",
+          "meta": {
+            "rel": "item",
+            "detail": "The current user is not allowed to GET the selected resource. The 'view any unpublished content' permission is required."
+          }
+        }
+      }
+    }
+  }
+}

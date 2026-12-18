@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- Added the KK Event and KK Event-liste templates and the BrugByen and Københavns Biblioteker feed types.
+
 ## [3.0.4] - 2026-12-15
 
 - Fixed the template contribution guide in the README naming `os2display/display` instead of

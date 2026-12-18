@@ -1,0 +1,204 @@
+{
+  "data": [
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "958b14b9-87cb-4b5d-a0e6-8b4474adeae3",
+      "attributes": {
+        "name": "Film",
+        "weight": 4
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "8a1a0a53-4187-49fd-a5bc-2eac0f37a627",
+      "attributes": {
+        "name": "Udstilling",
+        "weight": 21
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "f601e492-b24d-4d30-b7a1-87e8e22ef1fd",
+      "attributes": {
+        "name": "Debat og foredrag",
+        "weight": 1
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "4e2a36f7-d30b-40b8-9cce-9c7b658a4dfe",
+      "attributes": {
+        "name": "Krea",
+        "weight": 10
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "59ed4265-effc-488d-934b-99195abafaa0",
+      "attributes": {
+        "name": "Marked",
+        "weight": 14
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "053c9213-7fce-4831-890b-fb4285b7039f",
+      "attributes": {
+        "name": "Kunst",
+        "weight": 11
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "d89a18e3-a449-4983-85de-72d1290b938c",
+      "attributes": {
+        "name": "Bevægelse",
+        "weight": 0
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "511233b9-01d8-4716-aa2a-80aae150af2c",
+      "attributes": {
+        "name": "Rundvisning",
+        "weight": 18
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "8d6145bd-3892-425c-a591-7a800ae50296",
+      "attributes": {
+        "name": "Quiz",
+        "weight": 17
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "3c9d37d7-a2dd-44e9-bc9c-f8045d5c592f",
+      "attributes": {
+        "name": "Spil og gaming",
+        "weight": 20
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "54cbd825-d0b6-421c-b87d-a56fe4fda28d",
+      "attributes": {
+        "name": "Undervisning",
+        "weight": 22
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "7fc4c6a8-053a-4346-98dd-154afc7b168a",
+      "attributes": {
+        "name": "Klima og bæredygtighed",
+        "weight": 9
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "9fddbff8-ada9-4b2e-8513-a1db43b61f08",
+      "attributes": {
+        "name": "Efterårsferie",
+        "weight": 2
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "d7db2b7d-1fda-4cb0-8648-84f771aa499d",
+      "attributes": {
+        "name": "Historie og samfund",
+        "weight": 7
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "c710b152-f836-4098-a763-50f0a629584e",
+      "attributes": {
+        "name": "Jul",
+        "weight": 8
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "2abae604-733c-41e4-8e78-f5aabaa0fa0d",
+      "attributes": {
+        "name": "Vinterferie",
+        "weight": 23
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "ad3eb807-ab47-412e-8b1d-5031336b5420",
+      "attributes": {
+        "name": "Forestilling",
+        "weight": 5
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "b2bd87aa-8227-4e5e-b985-34a268b8476f",
+      "attributes": {
+        "name": "Fællesskaber",
+        "weight": 6
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "9a569ec3-7337-45ad-a035-084e2f59e310",
+      "attributes": {
+        "name": "Festival",
+        "weight": 3
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "0a5cb693-79bc-4255-892a-9c39feadc24f",
+      "attributes": {
+        "name": "Musik",
+        "weight": 15
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "6b52a361-853d-448f-a988-6662c98e4391",
+      "attributes": {
+        "name": "Litteratur",
+        "weight": 12
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "67cf3933-d5a5-4f97-88cd-982ad23f27c6",
+      "attributes": {
+        "name": "Natur",
+        "weight": 16
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "b70a49fa-9b8b-4d13-8a62-7e9457de0d22",
+      "attributes": {
+        "name": "Mad",
+        "weight": 13
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "ab0b19d5-228c-4eaa-94a6-da431022039c",
+      "attributes": {
+        "name": "Sommerferie",
+        "weight": 19
+      }
+    }
+  ],
+  "links": {
+    "self": {
+      "href": "https://brugbyen.kk.dk/api/taxonomy_term/events_category?page%5Blimit%5D=50"
+    }
+  },
+  "meta": {
+    "count": 24
+  }
+}

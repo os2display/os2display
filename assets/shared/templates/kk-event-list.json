@@ -1,0 +1,297 @@
+{
+  "title": "KK Event-liste",
+  "id": "01M3V8GSS4582VV2F0Y30V3FN2",
+  "options": {},
+  "adminForm": [
+    {
+      "key": "kk-event-list-form-1",
+      "input": "header",
+      "text": "Skabelon: KK Event-liste",
+      "name": "header1",
+      "formGroupClasses": "h4 mb-3"
+    },
+    {
+      "key": "kk-event-list-form-2",
+      "input": "header-h3",
+      "text": "Opsæt feed",
+      "name": "header2",
+      "formGroupClasses": "h5 mb-3"
+    },
+    {
+      "key": "kk-event-list-form-3",
+      "input": "feed",
+      "text": "Opsæt feed",
+      "name": "feeds",
+      "supportedFeedOutputType": "event",
+      "singleSelect": false,
+      "formGroupClasses": "mb-3"
+    },
+    {
+      "key": "kk-event-list-form-4",
+      "input": "duration",
+      "name": "duration",
+      "type": "number",
+      "min": "1",
+      "label": "Varighed pr. side (i sekunder)",
+      "helpText": "Antal sekunder hver side med begivenheder vises, før listen skifter til næste side.",
+      "required": true,
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-list-form-5",
+      "input": "input",
+      "type": "number",
+      "name": "maxEvents",
+      "label": "Maks. antal begivenheder",
+      "helpText": "Begræns hvor mange begivenheder fra feedet der indgår i listen. Standard: 12.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-list-form-6",
+      "input": "header-h3",
+      "text": "Visning",
+      "name": "header3",
+      "formGroupClasses": "h5 mt-3 mb-3"
+    },
+    {
+      "key": "kk-event-list-form-7",
+      "input": "input",
+      "name": "title",
+      "label": "Overskrift",
+      "helpText": "Overskriften øverst på listen. Standard: \"Det sker\".",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-list-form-8",
+      "input": "checkbox",
+      "name": "hideHeader",
+      "label": "Skjul overskrift",
+      "helpText": "Fjerner overskriften og datoen øverst på listen.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-list-form-9",
+      "input": "checkbox",
+      "name": "hideHeaderDate",
+      "label": "Skjul dato i overskrift",
+      "helpText": "Fjerner dagens dato fra overskriften.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-list-form-10",
+      "input": "select",
+      "required": true,
+      "label": "Fremhæv første begivenhed",
+      "helpText": "Viser den første begivenhed som et stort kort over listen. Automatisk gør det kun i stående visning.",
+      "formGroupClasses": "col-md-6 mb-3",
+      "options": [
+        {
+          "key": "featurefirst1",
+          "title": "Automatisk (kun stående)",
+          "value": "auto"
+        },
+        {
+          "key": "featurefirst2",
+          "title": "Altid",
+          "value": "always"
+        },
+        {
+          "key": "featurefirst3",
+          "title": "Aldrig",
+          "value": "never"
+        }
+      ],
+      "name": "featureFirst"
+    },
+    {
+      "key": "kk-event-list-form-11",
+      "input": "checkbox",
+      "name": "hideGroupByDay",
+      "label": "Saml begivenheder samme dag",
+      "helpText": "Sæt kryds for IKKE at samle: så får hver begivenhed sin egen datoblok i stedet for at dele den med andre samme dag.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-list-form-12",
+      "input": "select",
+      "required": true,
+      "label": "Tekststørrelse",
+      "formGroupClasses": "col-md-6 mb-3",
+      "options": [
+        {
+          "key": "fontsize1",
+          "title": "xs",
+          "value": "font-size-xs"
+        },
+        {
+          "key": "fontsize2",
+          "title": "s",
+          "value": "font-size-s"
+        },
+        {
+          "key": "fontsize3",
+          "title": "m",
+          "value": "font-size-m"
+        },
+        {
+          "key": "fontsize4",
+          "title": "l",
+          "value": "font-size-lg"
+        },
+        {
+          "key": "fontsize5",
+          "title": "xl",
+          "value": "font-size-xl"
+        }
+      ],
+      "name": "fontSize"
+    },
+    {
+      "key": "kk-event-list-form-13",
+      "input": "header-h3",
+      "text": "Felter",
+      "name": "header4",
+      "formGroupClasses": "h5 mt-3 mb-3"
+    },
+    {
+      "key": "kk-event-list-form-14",
+      "input": "checkbox",
+      "name": "hideImages",
+      "label": "Skjul billeder",
+      "helpText": "Fjerner miniaturebillederne. Giver en tættere liste.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-list-form-15",
+      "input": "checkbox",
+      "name": "hidePlace",
+      "label": "Skjul sted",
+      "helpText": "Fjerner stedet fra hver række.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-list-form-16",
+      "input": "checkbox",
+      "name": "hideTime",
+      "label": "Skjul tidspunkt",
+      "helpText": "Fjerner klokkeslættet fra hver række.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-list-form-17",
+      "input": "checkbox",
+      "name": "hidePrice",
+      "label": "Skjul pris",
+      "helpText": "Fjerner prisen fra hver række.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-list-form-status",
+      "input": "checkbox",
+      "name": "hideStatus",
+      "label": "Skjul status (Udsolgt, Få billetter, Venteliste)",
+      "helpText": "Fjerner statusmærket (Udsolgt, Få billetter, Venteliste).",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-list-form-18",
+      "input": "checkbox",
+      "name": "showQrCode",
+      "label": "Vis QR-kode",
+      "helpText": "Viser en QR-kode til hver begivenheds URL i højre side af rækken.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-list-form-19",
+      "input": "input",
+      "name": "freeText",
+      "label": "Tekst når prisen er 0",
+      "helpText": "Vises i stedet for prisen, når begivenheden er gratis. Lades feltet stå tomt, bruges feedets egen tekst.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-list-form-20",
+      "input": "image",
+      "name": "fallbackImage",
+      "label": "Reservebillede",
+      "helpText": "Vises, når en begivenhed fra feedet ikke selv har et billede.",
+      "formGroupClasses": "mb-3"
+    },
+    {
+      "key": "kk-event-list-form-21",
+      "input": "header-h3",
+      "text": "Logo",
+      "name": "header5",
+      "formGroupClasses": "h5 mt-3 mb-3"
+    },
+    {
+      "key": "kk-event-list-form-22",
+      "input": "checkbox",
+      "label": "Vis logo fra tema",
+      "name": "showLogo",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-event-list-form-23",
+      "input": "select",
+      "required": false,
+      "label": "Logostørrelse",
+      "formGroupClasses": "col-md-6 mb-3",
+      "options": [
+        {
+          "key": "logosize1",
+          "title": "s",
+          "value": "logo-size-s"
+        },
+        {
+          "key": "logosize2",
+          "title": "m",
+          "value": "logo-size-m"
+        },
+        {
+          "key": "logosize3",
+          "title": "l",
+          "value": "logo-size-l"
+        }
+      ],
+      "name": "logoSize"
+    },
+    {
+      "key": "kk-event-list-form-24",
+      "input": "select",
+      "required": false,
+      "label": "Logoposition",
+      "formGroupClasses": "col-md-6 mb-3",
+      "options": [
+        {
+          "key": "logoposition1",
+          "title": "Top/venstre",
+          "value": "logo-position-top-left"
+        },
+        {
+          "key": "logoposition2",
+          "title": "Top/højre",
+          "value": "logo-position-top-right"
+        },
+        {
+          "key": "logoposition3",
+          "title": "Bund/venstre",
+          "value": "logo-position-bottom-left"
+        },
+        {
+          "key": "logoposition4",
+          "title": "Bund/højre",
+          "value": "logo-position-bottom-right"
+        }
+      ],
+      "name": "logoPosition"
+    },
+    {
+      "key": "kk-event-list-form-25",
+      "input": "checkbox",
+      "label": "Margin om logo",
+      "name": "logoMargin",
+      "formGroupClasses": "col-md-6 mb-3"
+    }
+  ]
+}

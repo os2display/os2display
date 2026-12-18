@@ -1,0 +1,48 @@
+{
+  "free": [
+    {
+      "type": 0,
+      "value": "Gratis"
+    }
+  ],
+  "labelTitle": [
+    {
+      "type": 0,
+      "value": "Overskrift på event"
+    }
+  ],
+  "labelDescription": [
+    {
+      "type": 0,
+      "value": "Beskrivelse"
+    }
+  ],
+  "labelLocation": [
+    {
+      "type": 0,
+      "value": "Lokation og tidspunkt"
+    }
+  ],
+  "labelPrice": [
+    {
+      "type": 0,
+      "value": "Pris"
+    }
+  ],
+  "labelUrl": [
+    {
+      "type": 0,
+      "value": "URL"
+    }
+  ],
+  "timeAt": [
+    {
+      "type": 0,
+      "value": "kl. "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ]
+}

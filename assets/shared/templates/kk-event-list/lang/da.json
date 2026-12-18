@@ -1,0 +1,30 @@
+{
+  "free": [
+    {
+      "type": 0,
+      "value": "Gratis"
+    }
+  ],
+  "allDay": [
+    {
+      "type": 0,
+      "value": "Hele dagen"
+    }
+  ],
+  "timeAt": [
+    {
+      "type": 0,
+      "value": "kl. "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "defaultTitle": [
+    {
+      "type": 0,
+      "value": "Det sker"
+    }
+  ]
+}

@@ -2466,6 +2466,1968 @@ const slideFixtures = [
       mediaContain: true,
     },
   },
+  {
+    id: "kk-event-full",
+    templateData: {
+      id: "01M0YY4PCVCRYAE8Q5SJ9CW4M7",
+    },
+    themeFile: null,
+    feedData: [
+      {
+        id: "ev-full-1",
+        title: "Kulturhavn Festival 2025",
+        description:
+          "En todags festival med musik, mad og aktiviteter for hele familien.",
+        startDate: "2025-06-15T16:00:00+02:00",
+        endDate: "2025-06-15T19:00:00+02:00",
+        allDay: false,
+        url: "https://brugbyen.kk.dk/kulturhavn-festival",
+        image: "/fixtures/template/images/kk-showcase-1.jpg",
+        place: {
+          name: "Kulturhavn KBH",
+          streetAddress: "Nordre Toldbod 1",
+          postalCode: "1259",
+          city: "København K",
+        },
+        price: {
+          free: false,
+          text: "50 DKK",
+          url: "https://tickets.example",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M0YY4PCVCRYAE8Q5SJ9CW4M8"],
+      duration: 10000,
+      splitHorizontal: "60-40",
+      splitVertical: "40-60",
+      fontSize: "font-size-m",
+      hideIcons: false,
+      hideLabels: false,
+      hideSeparators: false,
+      hideTitle: false,
+      hideDescription: false,
+      hideLocation: false,
+      hidePrice: false,
+      hideUrl: false,
+      freeText: "Gratis",
+      descriptionMaxLength: 220,
+    },
+  },
+  {
+    id: "kk-event-minimal",
+    templateData: {
+      id: "01M0YY4PCVCRYAE8Q5SJ9CW4M7",
+    },
+    themeFile: null,
+    feedData: [
+      {
+        id: "ev-min-1",
+        title: "Kun en titel",
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M0YY4PCVCRYAE8Q5SJ9CW4M8"],
+      duration: 10000,
+      splitHorizontal: "60-40",
+      splitVertical: "40-60",
+      fontSize: "font-size-m",
+      hideIcons: false,
+      hideLabels: false,
+      hideSeparators: false,
+      hideTitle: false,
+      hideDescription: false,
+      hideLocation: false,
+      hidePrice: false,
+      hideUrl: false,
+      freeText: "Gratis",
+    },
+  },
+  {
+    id: "kk-event-overrides",
+    templateData: {
+      id: "01M0YY4PCVCRYAE8Q5SJ9CW4M7",
+    },
+    themeFile: null,
+    feedData: [
+      {
+        id: "ov-1",
+        title: "Feed titel",
+        url: "https://brugbyen.kk.dk/ignored",
+        place: {
+          name: "Venue",
+        },
+        price: {
+          free: true,
+          text: "",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M0YY4PCVCRYAE8Q5SJ9CW4M8"],
+      duration: 10000,
+      splitHorizontal: "60-40",
+      splitVertical: "40-60",
+      fontSize: "font-size-m",
+      hideIcons: false,
+      hideLabels: false,
+      hideSeparators: false,
+      hideTitle: false,
+      hideDescription: true,
+      hideLocation: false,
+      hidePrice: false,
+      hideUrl: false,
+      overrideTitle: "Overstyr titel",
+      overrideUrl: "https://overstyr.example",
+      freeText: "Gratis",
+    },
+  },
+  {
+    id: "kk-event-hide-time",
+    templateData: {
+      id: "01M0YY4PCVCRYAE8Q5SJ9CW4M7",
+    },
+    themeFile: null,
+    feedData: [
+      {
+        id: "ht-1",
+        title: "Skjul tidspunkt",
+        startDate: "2025-06-15T16:00:00+02:00",
+        endDate: "2025-06-15T19:00:00+02:00",
+        place: {
+          name: "Kulturhavn KBH",
+          streetAddress: "Nordre Toldbod 1",
+          postalCode: "1259",
+          city: "København K",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M0YY4PCVCRYAE8Q5SJ9CW4M8"],
+      duration: 10000,
+      splitHorizontal: "60-40",
+      splitVertical: "40-60",
+      fontSize: "font-size-m",
+      hideIcons: false,
+      hideLabels: false,
+      hideSeparators: false,
+      hideTitle: false,
+      hideDescription: true,
+      hideLocation: false,
+      hidePrice: true,
+      hideUrl: true,
+      hideTime: true,
+      freeText: "Gratis",
+    },
+  },
+  {
+    id: "kk-event-logo",
+    templateData: {
+      id: "01M0YY4PCVCRYAE8Q5SJ9CW4M7",
+    },
+    themeFile: null,
+    theme: {
+      logo: {
+        assets: {
+          uri: "/fixtures/template/images/kk-logo-placeholder.svg",
+        },
+      },
+    },
+    feedData: [
+      {
+        id: "lg-1",
+        title: "Med logo og QR",
+        url: "https://brugbyen.kk.dk/qr-event",
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M0YY4PCVCRYAE8Q5SJ9CW4M8"],
+      duration: 10000,
+      splitHorizontal: "60-40",
+      splitVertical: "40-60",
+      fontSize: "font-size-m",
+      hideIcons: false,
+      hideLabels: false,
+      hideSeparators: false,
+      hideTitle: false,
+      hideDescription: true,
+      hideLocation: true,
+      hidePrice: true,
+      hideUrl: false,
+      showQrCode: true,
+      showLogo: true,
+      logoSize: "logo-size-m",
+      logoPosition: "logo-position-bottom-right",
+      logoMargin: true,
+      freeText: "Gratis",
+    },
+  },
+  {
+    id: "kk-event-empty",
+    templateData: {
+      id: "01M0YY4PCVCRYAE8Q5SJ9CW4M7",
+    },
+    themeFile: null,
+    feedData: [],
+    content: {
+      feeds: ["/v2/feeds/01M0YY4PCVCRYAE8Q5SJ9CW4M8"],
+      duration: 10000,
+      splitHorizontal: "60-40",
+      splitVertical: "40-60",
+      fontSize: "font-size-m",
+    },
+  },
+  {
+    id: "kk-event-split-5050",
+    templateData: {
+      id: "01M0YY4PCVCRYAE8Q5SJ9CW4M7",
+    },
+    themeFile: null,
+    feedData: [
+      {
+        id: "sp-1",
+        title: "Halv og halv",
+        description: "Vandret opdeling 50/50, lodret opdeling 60/40.",
+        startDate: "2025-06-15T16:00:00+02:00",
+        image: "/fixtures/template/images/kk-showcase-1.jpg",
+        place: {
+          name: "Kulturhavn KBH",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M0YY4PCVCRYAE8Q5SJ9CW4M8"],
+      duration: 10000,
+      splitHorizontal: "50-50",
+      splitVertical: "60-40",
+      fontSize: "font-size-m",
+      hideIcons: false,
+      hideLabels: false,
+      hideSeparators: false,
+      hideTitle: false,
+      hideDescription: false,
+      hideLocation: false,
+      hidePrice: true,
+      hideUrl: true,
+      freeText: "Gratis",
+    },
+  },
+  {
+    id: "kk-event-reversed",
+    templateData: {
+      id: "01M0YY4PCVCRYAE8Q5SJ9CW4M7",
+    },
+    themeFile: null,
+    feedData: [
+      {
+        id: "rev-1",
+        title: "Ombyttet visning",
+        description: "Indholdet står til venstre for billedet.",
+        startDate: "2025-06-15T16:00:00+02:00",
+        image: "/fixtures/template/images/kk-showcase-1.jpg",
+        place: {
+          name: "Kulturhavn KBH",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M0YY4PCVCRYAE8Q5SJ9CW4M8"],
+      duration: 10000,
+      splitHorizontal: "60-40",
+      splitVertical: "40-60",
+      fontSize: "font-size-m",
+      hideIcons: false,
+      hideLabels: false,
+      hideSeparators: false,
+      hideTitle: false,
+      hideDescription: false,
+      hideLocation: false,
+      hidePrice: true,
+      hideUrl: true,
+      freeText: "Gratis",
+      reversed: true,
+    },
+  },
+  {
+    id: "kk-event-full-background",
+    templateData: {
+      id: "01M0YY4PCVCRYAE8Q5SJ9CW4M7",
+    },
+    themeFile: null,
+    feedData: [
+      {
+        id: "fb-1",
+        title: "Billede i fuld baggrund",
+        description: "Indholdspanelet ligger oven på billedet.",
+        startDate: "2025-06-15T16:00:00+02:00",
+        image: "/fixtures/template/images/kk-showcase-1.jpg",
+        place: {
+          name: "Kulturhavn KBH",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M0YY4PCVCRYAE8Q5SJ9CW4M8"],
+      duration: 10000,
+      splitHorizontal: "full-background",
+      splitVertical: "full-background",
+      fontSize: "font-size-m",
+      hideIcons: false,
+      hideLabels: false,
+      hideSeparators: false,
+      hideTitle: false,
+      hideDescription: false,
+      hideLocation: false,
+      hidePrice: true,
+      hideUrl: true,
+      freeText: "Gratis",
+    },
+  },
+  {
+    id: "kk-event-multi-day",
+    templateData: {
+      id: "01M0YY4PCVCRYAE8Q5SJ9CW4M7",
+    },
+    themeFile: null,
+    feedData: [
+      {
+        id: "md-1",
+        title: "Flerdages festival",
+        description:
+          "Denne beskrivelse må ikke vises: hideDescription er slået til.",
+        startDate: "2025-06-22T10:00:00+02:00",
+        endDate: "2025-06-24T16:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Kulturhavn KBH",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M0YY4PCVCRYAE8Q5SJ9CW4M8"],
+      duration: 10000,
+      splitHorizontal: "60-40",
+      splitVertical: "40-60",
+      fontSize: "font-size-m",
+      hideIcons: false,
+      hideLabels: false,
+      hideSeparators: false,
+      hideTitle: false,
+      hideDescription: true,
+      hideLocation: false,
+      hidePrice: true,
+      hideUrl: true,
+      freeText: "Gratis",
+    },
+  },
+  {
+    id: "kk-event-all-day",
+    templateData: {
+      id: "01M0YY4PCVCRYAE8Q5SJ9CW4M7",
+    },
+    themeFile: null,
+    feedData: [
+      {
+        id: "ad-1",
+        title: "Sæsonåbning på Østerbro — æ ø å",
+        startDate: "2025-06-22T00:00:00+02:00",
+        allDay: true,
+        place: {
+          name: "Kulturhuset Indre By",
+          streetAddress: "Rådhusstræde 13",
+          postalCode: "1466",
+          city: "København K",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M0YY4PCVCRYAE8Q5SJ9CW4M8"],
+      duration: 10000,
+      splitHorizontal: "60-40",
+      splitVertical: "40-60",
+      fontSize: "font-size-m",
+      hideIcons: false,
+      hideLabels: false,
+      hideSeparators: false,
+      hideTitle: false,
+      hideDescription: true,
+      hideLocation: false,
+      hidePrice: true,
+      hideUrl: true,
+      freeText: "Gratis",
+    },
+  },
+  {
+    id: "kk-event-rotation",
+    templateData: {
+      id: "01M0YY4PCVCRYAE8Q5SJ9CW4M7",
+    },
+    themeFile: null,
+    feedData: [
+      {
+        id: "rot-1",
+        title: "Første begivenhed",
+        url: "https://brugbyen.kk.dk/en",
+        place: {
+          name: "Kulturhavn KBH",
+        },
+      },
+      {
+        id: "rot-2",
+        title: "Anden begivenhed",
+        url: "https://brugbyen.kk.dk/to",
+        place: {
+          name: "Kulturhavn KBH",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M0YY4PCVCRYAE8Q5SJ9CW4M8"],
+      duration: 900,
+      splitHorizontal: "60-40",
+      splitVertical: "40-60",
+      fontSize: "font-size-m",
+      hideIcons: false,
+      hideLabels: false,
+      hideSeparators: false,
+      hideTitle: false,
+      hideDescription: true,
+      hideLocation: false,
+      hidePrice: true,
+      hideUrl: false,
+      freeText: "Gratis",
+      labelTitle: "Begivenhed",
+      overrideUrl: "https://overstyr.example",
+    },
+  },
+  {
+    id: "kk-event-fallback",
+    templateData: {
+      id: "01M0YY4PCVCRYAE8Q5SJ9CW4M7",
+    },
+    themeFile: null,
+    mediaData: {
+      "/v2/media/00000000000000000000000001": {
+        assets: {
+          uri: "/fixtures/template/images/kk-showcase-1.jpg",
+        },
+      },
+    },
+    feedData: [
+      {
+        id: "fb-2",
+        title: "Uden eget billede",
+        description:
+          "Begivenheden har intet billede, så reservebilledet vises.",
+        startDate: "2025-06-15T16:00:00+02:00",
+        place: {
+          name: "Kulturhavn KBH",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M0YY4PCVCRYAE8Q5SJ9CW4M8"],
+      duration: 10000,
+      splitHorizontal: "60-40",
+      splitVertical: "40-60",
+      fontSize: "font-size-m",
+      hideIcons: false,
+      hideLabels: true,
+      hideSeparators: false,
+      hideTitle: false,
+      hideDescription: false,
+      hideLocation: false,
+      hidePrice: true,
+      hideUrl: true,
+      freeText: "Gratis",
+      fallbackImage: ["/v2/media/00000000000000000000000001"],
+      overrideTitle: "",
+    },
+  },
+  {
+    id: "kk-event-logo-alt",
+    templateData: {
+      id: "01M0YY4PCVCRYAE8Q5SJ9CW4M7",
+    },
+    themeFile: null,
+    theme: {
+      logo: {
+        assets: {
+          uri: "/fixtures/template/images/kk-logo-placeholder.svg",
+        },
+      },
+    },
+    feedData: [
+      {
+        id: "lg-2",
+        title: "Logo øverst til venstre",
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M0YY4PCVCRYAE8Q5SJ9CW4M8"],
+      duration: 10000,
+      splitHorizontal: "60-40",
+      splitVertical: "40-60",
+      fontSize: "font-size-m",
+      hideIcons: false,
+      hideLabels: false,
+      hideSeparators: false,
+      hideTitle: false,
+      hideDescription: true,
+      hideLocation: true,
+      hidePrice: true,
+      hideUrl: true,
+      freeText: "Gratis",
+      showLogo: true,
+      logoSize: "logo-size-s",
+      logoPosition: "logo-position-top-left",
+      logoMargin: false,
+    },
+  },
+  {
+    id: "kk-event-status",
+    templateData: {
+      id: "01M0YY4PCVCRYAE8Q5SJ9CW4M7",
+    },
+    themeFile: null,
+    feedData: [
+      {
+        id: "kk-event-status-1",
+        title: "Udsolgt koncert",
+        startDate: "2025-06-15T16:00:00+02:00",
+        endDate: "2025-06-15T19:00:00+02:00",
+        status: "Udsolgt",
+        place: {
+          name: "Kulturhavn KBH",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M0YY4PCVCRYAE8Q5SJ9CW4M8"],
+      duration: 10000,
+    },
+  },
+  {
+    id: "kk-event-status-hidden",
+    templateData: {
+      id: "01M0YY4PCVCRYAE8Q5SJ9CW4M7",
+    },
+    themeFile: null,
+    feedData: [
+      {
+        id: "kk-event-status-hidden-1",
+        title: "Udsolgt koncert",
+        startDate: "2025-06-15T16:00:00+02:00",
+        endDate: "2025-06-15T19:00:00+02:00",
+        status: "Udsolgt",
+        place: {
+          name: "Kulturhavn KBH",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M0YY4PCVCRYAE8Q5SJ9CW4M8"],
+      duration: 10000,
+      hideStatus: true,
+    },
+  },
+  {
+    id: "kk-event-html-description",
+    templateData: {
+      id: "01M0YY4PCVCRYAE8Q5SJ9CW4M7",
+    },
+    themeFile: null,
+    feedData: [
+      {
+        id: "kk-event-html-1",
+        title: "Koncert med HTML-beskrivelse",
+        description: "Kort teaser der vises",
+        descriptionHtml:
+          '<p>Beskrivelse med <strong>fed</strong> tekst</p><img src=x onerror=alert(1)><a href="javascript:alert(1)">farligt link</a>',
+        startDate: "2025-06-15T16:00:00+02:00",
+        endDate: "2025-06-15T19:00:00+02:00",
+        place: {
+          name: "Kulturhavn KBH",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M0YY4PCVCRYAE8Q5SJ9CW4M8"],
+      duration: 10000,
+    },
+  },
+  {
+    id: "kk-event-html-only",
+    templateData: {
+      id: "01M0YY4PCVCRYAE8Q5SJ9CW4M7",
+    },
+    themeFile: null,
+    feedData: [
+      {
+        id: "kk-event-html-only-1",
+        title: "Koncert med lang HTML-beskrivelse",
+        descriptionHtml:
+          '<p>Aftenens program byder på <strong>fed</strong> musik fra flere af byens bedste orkestre, og der er rig mulighed for at møde musikerne efter koncerten.</p><p>Dørene åbner klokken seksten, og der serveres kaffe og kage i foyeren, mens publikum finder sin plads i salen.</p><img src=x onerror=alert(1)><a href="javascript:alert(1)">farligt link</a>',
+        startDate: "2025-06-15T16:00:00+02:00",
+        endDate: "2025-06-15T19:00:00+02:00",
+        place: {
+          name: "Kulturhavn KBH",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M0YY4PCVCRYAE8Q5SJ9CW4M8"],
+      duration: 10000,
+      descriptionMaxLength: 60,
+    },
+  },
+  {
+    id: "kk-event-list-five",
+    templateData: {
+      id: "01M3V8GSS4582VV2F0Y30V3FN2",
+    },
+    themeFile: null,
+    darkModeEnabled: false,
+    theme: {
+      logo: {
+        assets: {
+          uri: "/fixtures/template/images/kk-logo-placeholder.svg",
+        },
+      },
+    },
+    feedData: [
+      {
+        id: "l5-a",
+        title: "Repair Café Brønshøj",
+        startDate: "2026-10-02T16:00:00+02:00",
+        endDate: "2026-10-02T19:00:00+02:00",
+        allDay: false,
+        url: "https://brugbyen.kk.dk/a",
+        image: "/fixtures/template/images/kk-showcase-1.jpg",
+        place: {
+          name: "BRØK",
+          streetAddress: "Brønshøj Torv 4",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "l5-b",
+        title: "Koncert: Københavns Drengekor",
+        startDate: "2026-10-02T19:30:00+02:00",
+        endDate: "2026-10-02T21:00:00+02:00",
+        allDay: false,
+        url: "https://brugbyen.kk.dk/b",
+        image: "/fixtures/template/images/kk-showcase-2.jpg",
+        place: {
+          name: "Nikolaj Kunsthal",
+        },
+        price: {
+          free: false,
+          text: "120 kr.",
+        },
+      },
+      {
+        id: "l5-c",
+        title: "Loppemarked på Toftegårds Plads",
+        startDate: "2026-10-03T10:00:00+02:00",
+        endDate: "2026-10-03T15:00:00+02:00",
+        allDay: false,
+        url: "https://brugbyen.kk.dk/c",
+        image: "/fixtures/template/images/kk-showcase-3.jpg",
+        place: {
+          name: "Toftegårds Plads",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "l5-d",
+        title: "Børneteater uden billede",
+        startDate: "2026-10-03T14:00:00+02:00",
+        allDay: false,
+        url: "https://brugbyen.kk.dk/d",
+        place: {
+          name: "Teaterhuset",
+        },
+        price: {
+          free: false,
+          text: "40 kr.",
+        },
+      },
+      {
+        id: "l5-e",
+        title: "Søndagsbrunch i Havnebadet",
+        startDate: "2026-10-04T11:00:00+02:00",
+        endDate: "2026-10-04T13:00:00+02:00",
+        allDay: false,
+        url: "https://brugbyen.kk.dk/e",
+        image: "/fixtures/template/images/kk-showcase-5.jpg",
+        place: {
+          name: "Havnebadet Islands Brygge",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M3V8GSS4582VV2F0Y30V3FN3"],
+      duration: 10000,
+      fontSize: "font-size-m",
+      showLogo: true,
+      logoSize: "logo-size-m",
+      logoPosition: "logo-position-top-right",
+      logoMargin: true,
+    },
+  },
+  {
+    id: "kk-event-list-one",
+    templateData: {
+      id: "01M3V8GSS4582VV2F0Y30V3FN2",
+    },
+    themeFile: null,
+    darkModeEnabled: false,
+    feedData: [
+      {
+        id: "l1-a",
+        title: "Repair Café Brønshøj",
+        startDate: "2026-10-02T16:00:00+02:00",
+        endDate: "2026-10-02T19:00:00+02:00",
+        allDay: false,
+        url: "https://brugbyen.kk.dk/a",
+        image: "/fixtures/template/images/kk-showcase-1.jpg",
+        place: {
+          name: "BRØK",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M3V8GSS4582VV2F0Y30V3FN3"],
+      duration: 10000,
+    },
+  },
+  {
+    id: "kk-event-list-title",
+    templateData: {
+      id: "01M3V8GSS4582VV2F0Y30V3FN2",
+    },
+    themeFile: null,
+    darkModeEnabled: false,
+    feedData: [
+      {
+        id: "lt-a",
+        title: "Repair Café Brønshøj",
+        startDate: "2026-10-02T16:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "BRØK",
+        },
+      },
+      {
+        id: "lt-b",
+        title: "Koncert: Københavns Drengekor",
+        startDate: "2026-10-03T19:30:00+02:00",
+        allDay: false,
+        place: {
+          name: "Nikolaj Kunsthal",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M3V8GSS4582VV2F0Y30V3FN3"],
+      duration: 10000,
+      title: "Weekendens program",
+      featureFirst: "never",
+    },
+  },
+  {
+    id: "kk-event-list-merge",
+    templateData: {
+      id: "01M3V8GSS4582VV2F0Y30V3FN2",
+    },
+    themeFile: null,
+    darkModeEnabled: false,
+    feedData: [
+      {
+        id: "lm-3",
+        title: "Tredje",
+        startDate: "2026-10-04T10:00:00+02:00",
+        allDay: false,
+      },
+      {
+        id: "lm-1",
+        title: "Første",
+        startDate: "2026-10-02T10:00:00+02:00",
+        allDay: false,
+      },
+      {
+        id: "lm-4",
+        title: "Fjerde",
+        startDate: "2026-10-05T10:00:00+02:00",
+        allDay: false,
+      },
+      {
+        id: "lm-1",
+        title: "Første",
+        startDate: "2026-10-02T10:00:00+02:00",
+        allDay: false,
+      },
+      {
+        id: "lm-2",
+        title: "Anden",
+        startDate: "2026-10-03T10:00:00+02:00",
+        allDay: false,
+      },
+    ],
+    content: {
+      feeds: [
+        "/v2/feeds/01M3V8GSS4582VV2F0Y30V3FN3",
+        "/v2/feeds/01M3V8GSS4582VV2F0Y30V3FN4",
+      ],
+      duration: 10000,
+      featureFirst: "never",
+    },
+  },
+  {
+    id: "kk-event-list-many",
+    templateData: {
+      id: "01M3V8GSS4582VV2F0Y30V3FN2",
+    },
+    themeFile: null,
+    darkModeEnabled: false,
+    feedData: [
+      {
+        id: "ln-01",
+        title: "Programpunkt 01",
+        startDate: "2026-10-02T10:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Sted 1",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "ln-02",
+        title: "Programpunkt 02",
+        startDate: "2026-10-02T14:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Sted 2",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "ln-03",
+        title: "Programpunkt 03",
+        startDate: "2026-10-03T10:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Sted 3",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "ln-04",
+        title: "Programpunkt 04",
+        startDate: "2026-10-03T14:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Sted 4",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "ln-05",
+        title: "Programpunkt 05",
+        startDate: "2026-10-04T10:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Sted 5",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "ln-06",
+        title: "Programpunkt 06",
+        startDate: "2026-10-04T14:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Sted 6",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "ln-07",
+        title: "Programpunkt 07",
+        startDate: "2026-10-05T10:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Sted 7",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "ln-08",
+        title: "Programpunkt 08",
+        startDate: "2026-10-05T14:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Sted 8",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "ln-09",
+        title: "Programpunkt 09",
+        startDate: "2026-10-06T10:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Sted 9",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "ln-10",
+        title: "Programpunkt 10",
+        startDate: "2026-10-06T14:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Sted 10",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "ln-11",
+        title: "Programpunkt 11",
+        startDate: "2026-10-07T10:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Sted 11",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "ln-12",
+        title: "Programpunkt 12",
+        startDate: "2026-10-07T14:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Sted 12",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "ln-13",
+        title: "Programpunkt 13",
+        startDate: "2026-10-08T10:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Sted 13",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "ln-14",
+        title: "Programpunkt 14",
+        startDate: "2026-10-08T14:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Sted 14",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "ln-15",
+        title: "Programpunkt 15",
+        startDate: "2026-10-09T10:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Sted 15",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "ln-16",
+        title: "Programpunkt 16",
+        startDate: "2026-10-09T14:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Sted 16",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "ln-17",
+        title: "Programpunkt 17",
+        startDate: "2026-10-10T10:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Sted 17",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "ln-18",
+        title: "Programpunkt 18",
+        startDate: "2026-10-10T14:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Sted 18",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "ln-19",
+        title: "Programpunkt 19",
+        startDate: "2026-10-11T10:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Sted 19",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "ln-20",
+        title: "Programpunkt 20",
+        startDate: "2026-10-11T14:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Sted 20",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "ln-21",
+        title: "Programpunkt 21",
+        startDate: "2026-10-12T10:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Sted 21",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "ln-22",
+        title: "Programpunkt 22",
+        startDate: "2026-10-12T14:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Sted 22",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "ln-23",
+        title: "Programpunkt 23",
+        startDate: "2026-10-13T10:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Sted 23",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "ln-24",
+        title: "Programpunkt 24",
+        startDate: "2026-10-13T14:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Sted 24",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "ln-25",
+        title: "Programpunkt 25",
+        startDate: "2026-10-14T10:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Sted 25",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M3V8GSS4582VV2F0Y30V3FN3"],
+      duration: 8000,
+      maxEvents: 20,
+      featureFirst: "never",
+      hideImages: true,
+      hideGroupByDay: true,
+    },
+  },
+  {
+    id: "kk-event-list-feature-always",
+    templateData: {
+      id: "01M3V8GSS4582VV2F0Y30V3FN2",
+    },
+    themeFile: null,
+    darkModeEnabled: false,
+    feedData: [
+      {
+        id: "lf-a",
+        title: "Repair Café Brønshøj",
+        startDate: "2026-10-02T16:00:00+02:00",
+        allDay: false,
+        image: "/fixtures/template/images/kk-showcase-1.jpg",
+        place: {
+          name: "BRØK",
+        },
+      },
+      {
+        id: "lf-b",
+        title: "Koncert: Københavns Drengekor",
+        startDate: "2026-10-02T19:30:00+02:00",
+        allDay: false,
+        place: {
+          name: "Nikolaj Kunsthal",
+        },
+      },
+      {
+        id: "lf-c",
+        title: "Loppemarked på Toftegårds Plads",
+        startDate: "2026-10-03T10:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Toftegårds Plads",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M3V8GSS4582VV2F0Y30V3FN3"],
+      duration: 10000,
+      featureFirst: "always",
+    },
+  },
+  {
+    id: "kk-event-list-featured-status",
+    templateData: {
+      id: "01M3V8GSS4582VV2F0Y30V3FN2",
+    },
+    themeFile: null,
+    darkModeEnabled: false,
+    feedData: [
+      {
+        id: "lfs-a",
+        title: "Repair Café Brønshøj",
+        startDate: "2026-10-02T16:00:00+02:00",
+        allDay: false,
+        status: "Udsolgt",
+        place: {
+          name: "BRØK",
+        },
+      },
+      {
+        id: "lfs-b",
+        title: "Koncert: Københavns Drengekor",
+        startDate: "2026-10-02T19:30:00+02:00",
+        allDay: false,
+        place: {
+          name: "Nikolaj Kunsthal",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M3V8GSS4582VV2F0Y30V3FN3"],
+      duration: 10000,
+      featureFirst: "always",
+    },
+  },
+  {
+    id: "kk-event-list-featured-nodate",
+    templateData: {
+      id: "01M3V8GSS4582VV2F0Y30V3FN2",
+    },
+    themeFile: null,
+    darkModeEnabled: false,
+    feedData: [
+      {
+        id: "lfn-a",
+        title: "Repair Café Brønshøj",
+        allDay: false,
+        place: {
+          name: "BRØK",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M3V8GSS4582VV2F0Y30V3FN3"],
+      duration: 10000,
+      featureFirst: "always",
+    },
+  },
+  {
+    id: "kk-event-list-feature-never",
+    templateData: {
+      id: "01M3V8GSS4582VV2F0Y30V3FN2",
+    },
+    themeFile: null,
+    darkModeEnabled: false,
+    feedData: [
+      {
+        id: "lv-a",
+        title: "Repair Café Brønshøj",
+        startDate: "2026-10-02T16:00:00+02:00",
+        allDay: false,
+        image: "/fixtures/template/images/kk-showcase-1.jpg",
+        place: {
+          name: "BRØK",
+        },
+      },
+      {
+        id: "lv-b",
+        title: "Koncert: Københavns Drengekor",
+        startDate: "2026-10-02T19:30:00+02:00",
+        allDay: false,
+        place: {
+          name: "Nikolaj Kunsthal",
+        },
+      },
+      {
+        id: "lv-c",
+        title: "Loppemarked på Toftegårds Plads",
+        startDate: "2026-10-03T10:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Toftegårds Plads",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M3V8GSS4582VV2F0Y30V3FN3"],
+      duration: 10000,
+      featureFirst: "never",
+    },
+  },
+  {
+    id: "kk-event-list-fallback",
+    templateData: {
+      id: "01M3V8GSS4582VV2F0Y30V3FN2",
+    },
+    themeFile: null,
+    darkModeEnabled: false,
+    mediaData: {
+      "/v2/media/00000000000000000000000001": {
+        assets: {
+          uri: "/fixtures/template/images/mountain1.jpeg",
+        },
+      },
+    },
+    feedData: [
+      {
+        id: "lb-a",
+        title: "Med eget billede",
+        startDate: "2026-10-02T16:00:00+02:00",
+        allDay: false,
+        image: "/fixtures/template/images/kk-showcase-1.jpg",
+        place: {
+          name: "BRØK",
+        },
+      },
+      {
+        id: "lb-b",
+        title: "Uden eget billede",
+        startDate: "2026-10-03T10:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Toftegårds Plads",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M3V8GSS4582VV2F0Y30V3FN3"],
+      duration: 10000,
+      featureFirst: "never",
+      fallbackImage: ["/v2/media/00000000000000000000000001"],
+    },
+  },
+  {
+    id: "kk-event-list-qr",
+    templateData: {
+      id: "01M3V8GSS4582VV2F0Y30V3FN2",
+    },
+    themeFile: null,
+    darkModeEnabled: false,
+    feedData: [
+      {
+        id: "lq-a",
+        title: "Repair Café Brønshøj",
+        startDate: "2026-10-02T16:00:00+02:00",
+        allDay: false,
+        url: "https://brugbyen.kk.dk/a",
+        place: {
+          name: "BRØK",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "lq-b",
+        title: "Koncert: Københavns Drengekor",
+        startDate: "2026-10-02T19:30:00+02:00",
+        allDay: false,
+        url: "https://brugbyen.kk.dk/b",
+        place: {
+          name: "Nikolaj Kunsthal",
+        },
+        price: {
+          free: false,
+          text: "120 kr.",
+        },
+      },
+      {
+        id: "lq-c",
+        title: "Loppemarked på Toftegårds Plads",
+        startDate: "2026-10-03T10:00:00+02:00",
+        allDay: false,
+        url: "https://brugbyen.kk.dk/c",
+        place: {
+          name: "Toftegårds Plads",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M3V8GSS4582VV2F0Y30V3FN3"],
+      duration: 10000,
+      featureFirst: "never",
+      showQrCode: true,
+      freeText: "Fri entré",
+    },
+  },
+  {
+    id: "kk-event-list-hide-header",
+    templateData: {
+      id: "01M3V8GSS4582VV2F0Y30V3FN2",
+    },
+    themeFile: null,
+    darkModeEnabled: false,
+    feedData: [
+      {
+        id: "lh-a",
+        title: "Repair Café Brønshøj",
+        startDate: "2026-10-02T16:00:00+02:00",
+        allDay: false,
+        image: "/fixtures/template/images/kk-showcase-1.jpg",
+        place: {
+          name: "BRØK",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "lh-b",
+        title: "Koncert: Københavns Drengekor",
+        startDate: "2026-10-02T19:30:00+02:00",
+        allDay: false,
+        image: "/fixtures/template/images/kk-showcase-2.jpg",
+        place: {
+          name: "Nikolaj Kunsthal",
+        },
+        price: {
+          free: false,
+          text: "120 kr.",
+        },
+      },
+      {
+        id: "lh-c",
+        title: "Loppemarked på Toftegårds Plads",
+        startDate: "2026-10-03T10:00:00+02:00",
+        allDay: false,
+        image: "/fixtures/template/images/kk-showcase-3.jpg",
+        place: {
+          name: "Toftegårds Plads",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M3V8GSS4582VV2F0Y30V3FN3"],
+      duration: 10000,
+      featureFirst: "never",
+      hideHeader: true,
+    },
+  },
+  {
+    id: "kk-event-list-hide-header-date",
+    templateData: {
+      id: "01M3V8GSS4582VV2F0Y30V3FN2",
+    },
+    themeFile: null,
+    darkModeEnabled: false,
+    feedData: [
+      {
+        id: "lh-a",
+        title: "Repair Café Brønshøj",
+        startDate: "2026-10-02T16:00:00+02:00",
+        allDay: false,
+        image: "/fixtures/template/images/kk-showcase-1.jpg",
+        place: {
+          name: "BRØK",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "lh-b",
+        title: "Koncert: Københavns Drengekor",
+        startDate: "2026-10-02T19:30:00+02:00",
+        allDay: false,
+        image: "/fixtures/template/images/kk-showcase-2.jpg",
+        place: {
+          name: "Nikolaj Kunsthal",
+        },
+        price: {
+          free: false,
+          text: "120 kr.",
+        },
+      },
+      {
+        id: "lh-c",
+        title: "Loppemarked på Toftegårds Plads",
+        startDate: "2026-10-03T10:00:00+02:00",
+        allDay: false,
+        image: "/fixtures/template/images/kk-showcase-3.jpg",
+        place: {
+          name: "Toftegårds Plads",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M3V8GSS4582VV2F0Y30V3FN3"],
+      duration: 10000,
+      featureFirst: "never",
+      hideHeaderDate: true,
+    },
+  },
+  {
+    id: "kk-event-list-hide-group",
+    templateData: {
+      id: "01M3V8GSS4582VV2F0Y30V3FN2",
+    },
+    themeFile: null,
+    darkModeEnabled: false,
+    feedData: [
+      {
+        id: "lh-a",
+        title: "Repair Café Brønshøj",
+        startDate: "2026-10-02T16:00:00+02:00",
+        allDay: false,
+        image: "/fixtures/template/images/kk-showcase-1.jpg",
+        place: {
+          name: "BRØK",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "lh-b",
+        title: "Koncert: Københavns Drengekor",
+        startDate: "2026-10-02T19:30:00+02:00",
+        allDay: false,
+        image: "/fixtures/template/images/kk-showcase-2.jpg",
+        place: {
+          name: "Nikolaj Kunsthal",
+        },
+        price: {
+          free: false,
+          text: "120 kr.",
+        },
+      },
+      {
+        id: "lh-c",
+        title: "Loppemarked på Toftegårds Plads",
+        startDate: "2026-10-03T10:00:00+02:00",
+        allDay: false,
+        image: "/fixtures/template/images/kk-showcase-3.jpg",
+        place: {
+          name: "Toftegårds Plads",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M3V8GSS4582VV2F0Y30V3FN3"],
+      duration: 10000,
+      featureFirst: "never",
+      hideGroupByDay: true,
+    },
+  },
+  {
+    id: "kk-event-list-hide-images",
+    templateData: {
+      id: "01M3V8GSS4582VV2F0Y30V3FN2",
+    },
+    themeFile: null,
+    darkModeEnabled: false,
+    feedData: [
+      {
+        id: "lh-a",
+        title: "Repair Café Brønshøj",
+        startDate: "2026-10-02T16:00:00+02:00",
+        allDay: false,
+        image: "/fixtures/template/images/kk-showcase-1.jpg",
+        place: {
+          name: "BRØK",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "lh-b",
+        title: "Koncert: Københavns Drengekor",
+        startDate: "2026-10-02T19:30:00+02:00",
+        allDay: false,
+        image: "/fixtures/template/images/kk-showcase-2.jpg",
+        place: {
+          name: "Nikolaj Kunsthal",
+        },
+        price: {
+          free: false,
+          text: "120 kr.",
+        },
+      },
+      {
+        id: "lh-c",
+        title: "Loppemarked på Toftegårds Plads",
+        startDate: "2026-10-03T10:00:00+02:00",
+        allDay: false,
+        image: "/fixtures/template/images/kk-showcase-3.jpg",
+        place: {
+          name: "Toftegårds Plads",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M3V8GSS4582VV2F0Y30V3FN3"],
+      duration: 10000,
+      featureFirst: "never",
+      hideImages: true,
+    },
+  },
+  {
+    id: "kk-event-list-hide-place",
+    templateData: {
+      id: "01M3V8GSS4582VV2F0Y30V3FN2",
+    },
+    themeFile: null,
+    darkModeEnabled: false,
+    feedData: [
+      {
+        id: "lh-a",
+        title: "Repair Café Brønshøj",
+        startDate: "2026-10-02T16:00:00+02:00",
+        allDay: false,
+        image: "/fixtures/template/images/kk-showcase-1.jpg",
+        place: {
+          name: "BRØK",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "lh-b",
+        title: "Koncert: Københavns Drengekor",
+        startDate: "2026-10-02T19:30:00+02:00",
+        allDay: false,
+        image: "/fixtures/template/images/kk-showcase-2.jpg",
+        place: {
+          name: "Nikolaj Kunsthal",
+        },
+        price: {
+          free: false,
+          text: "120 kr.",
+        },
+      },
+      {
+        id: "lh-c",
+        title: "Loppemarked på Toftegårds Plads",
+        startDate: "2026-10-03T10:00:00+02:00",
+        allDay: false,
+        image: "/fixtures/template/images/kk-showcase-3.jpg",
+        place: {
+          name: "Toftegårds Plads",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M3V8GSS4582VV2F0Y30V3FN3"],
+      duration: 10000,
+      featureFirst: "never",
+      hidePlace: true,
+    },
+  },
+  {
+    id: "kk-event-list-hide-time",
+    templateData: {
+      id: "01M3V8GSS4582VV2F0Y30V3FN2",
+    },
+    themeFile: null,
+    darkModeEnabled: false,
+    feedData: [
+      {
+        id: "lh-a",
+        title: "Repair Café Brønshøj",
+        startDate: "2026-10-02T16:00:00+02:00",
+        allDay: false,
+        image: "/fixtures/template/images/kk-showcase-1.jpg",
+        place: {
+          name: "BRØK",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "lh-b",
+        title: "Koncert: Københavns Drengekor",
+        startDate: "2026-10-02T19:30:00+02:00",
+        allDay: false,
+        image: "/fixtures/template/images/kk-showcase-2.jpg",
+        place: {
+          name: "Nikolaj Kunsthal",
+        },
+        price: {
+          free: false,
+          text: "120 kr.",
+        },
+      },
+      {
+        id: "lh-c",
+        title: "Loppemarked på Toftegårds Plads",
+        startDate: "2026-10-03T10:00:00+02:00",
+        allDay: false,
+        image: "/fixtures/template/images/kk-showcase-3.jpg",
+        place: {
+          name: "Toftegårds Plads",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M3V8GSS4582VV2F0Y30V3FN3"],
+      duration: 10000,
+      featureFirst: "never",
+      hideTime: true,
+    },
+  },
+  {
+    id: "kk-event-list-hide-price",
+    templateData: {
+      id: "01M3V8GSS4582VV2F0Y30V3FN2",
+    },
+    themeFile: null,
+    darkModeEnabled: false,
+    feedData: [
+      {
+        id: "lh-a",
+        title: "Repair Café Brønshøj",
+        startDate: "2026-10-02T16:00:00+02:00",
+        allDay: false,
+        image: "/fixtures/template/images/kk-showcase-1.jpg",
+        place: {
+          name: "BRØK",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+      {
+        id: "lh-b",
+        title: "Koncert: Københavns Drengekor",
+        startDate: "2026-10-02T19:30:00+02:00",
+        allDay: false,
+        image: "/fixtures/template/images/kk-showcase-2.jpg",
+        place: {
+          name: "Nikolaj Kunsthal",
+        },
+        price: {
+          free: false,
+          text: "120 kr.",
+        },
+      },
+      {
+        id: "lh-c",
+        title: "Loppemarked på Toftegårds Plads",
+        startDate: "2026-10-03T10:00:00+02:00",
+        allDay: false,
+        image: "/fixtures/template/images/kk-showcase-3.jpg",
+        place: {
+          name: "Toftegårds Plads",
+        },
+        price: {
+          free: true,
+          text: "Gratis",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M3V8GSS4582VV2F0Y30V3FN3"],
+      duration: 10000,
+      featureFirst: "never",
+      hidePrice: true,
+    },
+  },
+  {
+    id: "kk-event-list-picked",
+    templateData: {
+      id: "01M3V8GSS4582VV2F0Y30V3FN2",
+    },
+    themeFile: null,
+    darkModeEnabled: false,
+    feed: {
+      configuration: {
+        eventIds: ["lp-3", "lp-1", "lp-2"],
+      },
+    },
+    feedData: [
+      {
+        id: "lp-3",
+        title: "Valgt tredje",
+        startDate: "2026-10-04T10:00:00+02:00",
+        allDay: false,
+      },
+      {
+        id: "lp-1",
+        title: "Valgt første",
+        startDate: "2026-10-02T10:00:00+02:00",
+        allDay: false,
+      },
+      {
+        id: "lp-2",
+        title: "Valgt anden",
+        startDate: "2026-10-03T10:00:00+02:00",
+        allDay: false,
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M3V8GSS4582VV2F0Y30V3FN3"],
+      duration: 10000,
+      featureFirst: "never",
+    },
+  },
+  {
+    id: "kk-event-list-empty",
+    templateData: {
+      id: "01M3V8GSS4582VV2F0Y30V3FN2",
+    },
+    themeFile: null,
+    darkModeEnabled: false,
+    feedData: [],
+    content: {
+      feeds: ["/v2/feeds/01M3V8GSS4582VV2F0Y30V3FN3"],
+      duration: 10000,
+    },
+  },
+  {
+    id: "kk-event-list-status",
+    templateData: {
+      id: "01M3V8GSS4582VV2F0Y30V3FN2",
+    },
+    themeFile: null,
+    darkModeEnabled: false,
+    feedData: [
+      {
+        id: "kk-event-list-status-a",
+        title: "Koncert med få billetter",
+        startDate: "2026-10-02T16:00:00+02:00",
+        endDate: "2026-10-02T19:00:00+02:00",
+        allDay: false,
+        status: "Få billetter",
+        place: {
+          name: "BRØK",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M3V8GSS4582VV2F0Y30V3FN3"],
+      duration: 10000,
+    },
+  },
+  {
+    id: "kk-event-list-status-hidden",
+    templateData: {
+      id: "01M3V8GSS4582VV2F0Y30V3FN2",
+    },
+    themeFile: null,
+    darkModeEnabled: false,
+    feedData: [
+      {
+        id: "kk-event-list-status-hidden-a",
+        title: "Koncert med få billetter",
+        startDate: "2026-10-02T16:00:00+02:00",
+        endDate: "2026-10-02T19:00:00+02:00",
+        allDay: false,
+        status: "Få billetter",
+        place: {
+          name: "BRØK",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M3V8GSS4582VV2F0Y30V3FN3"],
+      duration: 10000,
+      hideStatus: true,
+    },
+  },
+  {
+    id: "kk-event-list-long-title",
+    templateData: {
+      id: "01M3V8GSS4582VV2F0Y30V3FN2",
+    },
+    themeFile: null,
+    darkModeEnabled: false,
+    feedData: [
+      {
+        id: "kk-event-list-long-title-a",
+        title:
+          "Et meget langt arrangementsnavn der fortsætter og fortsætter langt ud over hvad en enkelt række i listen kan rumme på skærmen",
+        startDate: "2026-10-02T16:00:00+02:00",
+        endDate: "2026-10-02T19:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "BRØK",
+        },
+      },
+      {
+        id: "kk-event-list-long-title-b",
+        title: "Repair Café Brønshøj",
+        startDate: "2026-10-02T19:30:00+02:00",
+        endDate: "2026-10-02T21:00:00+02:00",
+        allDay: false,
+        place: {
+          name: "Nikolaj Kunsthal",
+        },
+      },
+    ],
+    content: {
+      feeds: ["/v2/feeds/01M3V8GSS4582VV2F0Y30V3FN3"],
+      duration: 10000,
+    },
+  },
 ];
 
 export default slideFixtures;

@@ -220,6 +220,61 @@ services:
         arguments:
             $cacheExpire: '%env(int:EVENTDATABASE_API_V2_CACHE_EXPIRE_SECONDS)%'
 
+    # Shared helpers of the KK event feed types (see docs/configuration/kk-event-settings.md).
+    App\Feed\SourceType\KkCommon\KkEventSwitch:
+        arguments:
+            $enabled: '%env(bool:KK_EVENT_ENABLED)%'
+            $feedLogger: '@monolog.logger.feed'
+
+    App\Feed\SourceType\KkCommon\EventHostPolicy:
+        arguments:
+            $allowedHostSuffixes: '%env(string:KK_EVENT_ALLOWED_HOST_SUFFIXES)%'
+
+    App\Feed\SourceType\KkCommon\HttpFetcherFactory:
+        arguments:
+            $feedLogger: '@monolog.logger.feed'
+            $timeout: '%env(int:KK_EVENT_HTTP_TIMEOUT)%'
+            $maxDuration: '%env(int:KK_EVENT_HTTP_MAX_DURATION)%'
+
+    App\Feed\SourceType\KkCommon\LastKnownGoodCache:
+        arguments:
+            $pool: '@feed.without.expire.cache'
+            $feedLogger: '@monolog.logger.feed'
+
+    App\Feed\SourceType\KkCommon\PriceFormatter:
+        arguments:
+            $feedLogger: '@monolog.logger.feed'
+
+    App\Feed\BrugByenFeedType:
+        arguments:
+            $feedLogger: '@monolog.logger.feed'
+            $cacheExpire: '%env(int:BRUGBYEN_CACHE_EXPIRE_SECONDS)%'
+
+    App\Feed\SourceType\BrugByen\ApiClient:
+        arguments:
+            $feedLogger: '@monolog.logger.feed'
+            $timeout: '%env(int:KK_EVENT_HTTP_TIMEOUT)%'
+            $maxDuration: '%env(int:KK_EVENT_HTTP_MAX_DURATION)%'
+
+    App\Feed\SourceType\BrugByen\EventMapper:
+        arguments:
+            $feedLogger: '@monolog.logger.feed'
+
+    App\Feed\SourceType\BrugByen\OccurrenceExpander:
+        arguments:
+            $feedLogger: '@monolog.logger.feed'
+
+    App\Feed\KkBibliotekFeedType:
+        arguments:
+            $feedLogger: '@monolog.logger.feed'
+            $cacheExpire: '%env(int:KK_BIBLIOTEK_CACHE_EXPIRE_SECONDS)%'
+
+    App\Feed\SourceType\KkBibliotek\ApiClient:
+        arguments:
+            $feedLogger: '@monolog.logger.feed'
+            $timeout: '%env(int:KK_EVENT_HTTP_TIMEOUT)%'
+            $maxDuration: '%env(int:KK_EVENT_HTTP_MAX_DURATION)%'
+
     App\Feed\CalendarApiFeedType:
         arguments:
             $locationEndpoint: '%env(string:CALENDAR_API_FEED_SOURCE_LOCATION_ENDPOINT)%'

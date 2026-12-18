@@ -1,0 +1,1931 @@
+{
+  "data": [
+    {
+      "type": "event",
+      "id": "d7f989ef-5e04-4f2e-9853-87a2f4c659c6",
+      "attributes": {
+        "drupal_internal__nid": 9536,
+        "title": "Ratha Yatra 2025",
+        "teaser": "Vi fejrer en af vores årlige festivaller, nemlig Ratha Yatra ved at lave et optog med forskellige former for optræden inde i byen. Vi synger og spiller musik, danser samt holder lidt taler - og uddeler lidt søde sager.",
+        "body": "<p>Vi fejrer en af vores årlige festivaller, nemlig Ratha Yatra ved at lave et optog med forskellige former for optræden inde i byen. Vi synger og spiller musik, danser samt holder lidt taler - og uddeler lidt søde sager. Alle er meget velkomne til at være med.</p>",
+        "path": "https://brugbyen.kk.dk/det-sker/ratha-yatra-2025",
+        "external_url": null,
+        "scheduled_dates": [
+          {
+            "value": "2025-07-05T12:00:00+02:00",
+            "end_value": "2025-07-05T15:30:00+02:00",
+            "rrule": null,
+            "timezone": "Europe/Copenhagen",
+            "infinite": false
+          }
+        ],
+        "schedule_type": "single",
+        "status": true,
+        "changed": "2025-07-03T08:49:21+00:00",
+        "langcode": "da"
+      },
+      "relationships": {
+        "node_type": {
+          "data": null
+        },
+        "uid": {
+          "data": null
+        },
+        "categories": {
+          "data": [
+            {
+              "type": "taxonomy_term--events_category",
+              "id": "d89a18e3-a449-4983-85de-72d1290b938c",
+              "meta": {
+                "drupal_internal__target_id": 76
+              }
+            }
+          ]
+        },
+        "contact_list": {
+          "data": {
+            "type": "paragraph--contact_box",
+            "id": "ea5efcce-9540-481c-8e80-43c90c698c42",
+            "meta": {
+              "target_revision_id": 2846432,
+              "drupal_internal__target_id": 2835188
+            }
+          }
+        },
+        "content_status": {
+          "data": null
+        },
+        "district": {
+          "data": {
+            "type": "taxonomy_term--district",
+            "id": "a18bf6f2-abd2-45f9-85ec-92c4ea16ee0b",
+            "meta": {
+              "drupal_internal__target_id": 41
+            }
+          }
+        },
+        "external_entity_source": {
+          "data": null
+        },
+        "group": {
+          "data": [
+            {
+              "type": "taxonomy_term--events_targetgroup",
+              "id": "76d24157-5ab4-4e64-a93c-036eddf61d76",
+              "meta": {
+                "drupal_internal__target_id": 10
+              }
+            }
+          ]
+        },
+        "image": {
+          "data": {
+            "type": "media--image",
+            "id": "2638b0eb-bffa-4013-b727-3c1e91c9ec35",
+            "meta": {
+              "drupal_internal__target_id": 8162
+            }
+          }
+        },
+        "local_keywords": {
+          "data": []
+        },
+        "paragraphs": {
+          "data": []
+        },
+        "price": {
+          "data": {
+            "type": "paragraph--price",
+            "id": "fe229868-602e-44e5-9429-d5ac50b94ffb",
+            "meta": {
+              "target_revision_id": 2846435,
+              "drupal_internal__target_id": 2835191
+            }
+          }
+        },
+        "superevent": {
+          "data": null
+        },
+        "video": {
+          "data": null
+        }
+      }
+    },
+    {
+      "type": "event",
+      "id": "d280da27-00d8-4760-a278-8b63e1a3492b",
+      "attributes": {
+        "drupal_internal__nid": 17981,
+        "title": "LYDBAD MED OLE TESTESEN",
+        "teaser": "Vi inviterer til fordybelse i kunsten, og byder indenfor til en helt unik koncertform, der giver en afslappende og afspændende oplevelse midt iblandt Thorvaldsens kunst og museets unikke arkitektur.",
+        "body": "<p>Blide klange skaber i samspil med den himmelske akustik og smukke atmosfære på museet en exceptionel sonisk og afslappende oplevelse. Igennem det 45 min lange lydbad vil du kunne fordybe dig i detaljerne i kunsten og rummet på en måde, du med garanti aldrig har prøvet før.</p><p><br><strong>OM KONCERTEN</strong></p><p>Et lydbad er en blanding af en guidet meditation og en ambient-koncert. Deltagerne ligger ned og bliver guidet igennem et lydlandskab af bløde meditative klange fra gong og elektroniske instrumenter</p><p>Lydbadet fremføres af Ole Testesen, der er en erfaren komponist og musiker, har udgivet adskillige plader internationalt og turneret den vestlige verden tynd. Du kan følge Ole Testesens lydunivers via <a href=\"https://example.org/\" target=\"_blank\">https://example.org/</a><br><br>Dørene åbner en halv time før og lydbadet starter til tiden, så sørg for at komme i lidt god tid.<br>Museet står for yogamåtter, og tæpper så du kan komme som du er. Hvis man er meget kuldskær kan det være rart at tage lidt varmt tøj på.</p><p>&nbsp;<br><strong>Hvor: Thorvaldsens Museum</strong><br><strong>Pris: 180 kr.</strong></p>",
+        "path": "https://brugbyen.kk.dk/det-sker/lydbad-med-ole-testesen-0",
+        "external_url": null,
+        "scheduled_dates": [
+          {
+            "value": "2026-09-01T17:30:00+02:00",
+            "end_value": "2026-09-01T18:30:00+02:00",
+            "rrule": null,
+            "timezone": "Europe/Copenhagen",
+            "infinite": false
+          },
+          {
+            "value": "2026-09-01T19:30:00+02:00",
+            "end_value": "2026-09-01T20:30:00+02:00",
+            "rrule": null,
+            "timezone": "Europe/Copenhagen",
+            "infinite": false
+          },
+          {
+            "value": "2026-10-13T17:30:00+02:00",
+            "end_value": "2026-10-13T18:30:00+02:00",
+            "rrule": null,
+            "timezone": "Europe/Copenhagen",
+            "infinite": false
+          },
+          {
+            "value": "2025-10-13T19:30:00+02:00",
+            "end_value": "2025-10-13T20:30:00+02:00",
+            "rrule": null,
+            "timezone": "Europe/Copenhagen",
+            "infinite": false
+          },
+          {
+            "value": "2026-11-03T17:30:00+01:00",
+            "end_value": "2026-11-03T18:30:00+01:00",
+            "rrule": null,
+            "timezone": "Europe/Copenhagen",
+            "infinite": false
+          },
+          {
+            "value": "2026-11-03T19:30:00+01:00",
+            "end_value": "2026-11-03T20:30:00+01:00",
+            "rrule": null,
+            "timezone": "Europe/Copenhagen",
+            "infinite": false
+          },
+          {
+            "value": "2026-12-01T17:30:00+01:00",
+            "end_value": "2026-12-01T18:30:00+01:00",
+            "rrule": null,
+            "timezone": "Europe/Copenhagen",
+            "infinite": false
+          },
+          {
+            "value": "2026-12-01T19:30:00+01:00",
+            "end_value": "2026-12-01T20:30:00+01:00",
+            "rrule": null,
+            "timezone": "Europe/Copenhagen",
+            "infinite": false
+          }
+        ],
+        "schedule_type": "repeated",
+        "status": true,
+        "changed": "2026-08-07T12:19:47+00:00",
+        "langcode": "da"
+      },
+      "relationships": {
+        "node_type": {
+          "data": null
+        },
+        "uid": {
+          "data": null
+        },
+        "categories": {
+          "data": [
+            {
+              "type": "taxonomy_term--events_category",
+              "id": "0a5cb693-79bc-4255-892a-9c39feadc24f",
+              "meta": {
+                "drupal_internal__target_id": 184
+              }
+            }
+          ]
+        },
+        "contact_list": {
+          "data": {
+            "type": "paragraph--contact_box",
+            "id": "b41e35b8-2917-4ea9-be64-2151e9578bf9",
+            "meta": {
+              "target_revision_id": 3445010,
+              "drupal_internal__target_id": 2884796
+            }
+          }
+        },
+        "content_status": {
+          "data": null
+        },
+        "district": {
+          "data": {
+            "type": "taxonomy_term--district",
+            "id": "0ee52d1d-5065-4b3f-93b5-12bc7aff9b06",
+            "meta": {
+              "drupal_internal__target_id": 46
+            }
+          }
+        },
+        "external_entity_source": {
+          "data": null
+        },
+        "group": {
+          "data": [
+            {
+              "type": "taxonomy_term--events_targetgroup",
+              "id": "976b8392-b844-46d8-8f08-cd1909936d01",
+              "meta": {
+                "drupal_internal__target_id": 12
+              }
+            }
+          ]
+        },
+        "image": {
+          "data": {
+            "type": "media--image",
+            "id": "05f69af0-2ebc-4fce-a3f7-62152487a69a",
+            "meta": {
+              "drupal_internal__target_id": 12635
+            }
+          }
+        },
+        "local_keywords": {
+          "data": [
+            {
+              "type": "taxonomy_term--event_local",
+              "id": "60a9b54c-3bba-4aca-903d-6048e502f9cc",
+              "meta": {
+                "drupal_internal__target_id": 209
+              }
+            }
+          ]
+        },
+        "paragraphs": {
+          "data": []
+        },
+        "price": {
+          "data": {
+            "type": "paragraph--price",
+            "id": "550fea5f-baa5-48cf-96c0-4fc4fad89299",
+            "meta": {
+              "target_revision_id": 3445013,
+              "drupal_internal__target_id": 2884799
+            }
+          }
+        },
+        "superevent": {
+          "data": null
+        },
+        "video": {
+          "data": null
+        }
+      }
+    },
+    {
+      "type": "event",
+      "id": "67b68aa1-93b3-4381-8f13-8dfb51e7a93b",
+      "attributes": {
+        "drupal_internal__nid": 25686,
+        "title": "Det Grønne Loppemarked",
+        "teaser": "Det Grønne Loppemarked banker for naturen – en pulserende markedsplads på Nørrebro og et fællesskab for sociale og grønne initiativer. Oplev 100+ genbrugsstande, øko-kaffe, plantebaseret mad, workshops, skaklounge og samtaler. ",
+        "body": "<p>Det Grønne Loppemarked er mere end et marked. Det er et levende mødested, hvor genbrug, fællesskab og grønne visioner flettes sammen i praksis. Med rødder i Nørrebros mangfoldige lokalmiljø skaber vi et rum, hvor mennesker mødes på tværs af baggrunde, generationer og interesser omkring omsorg for hinanden og for den verden, vi er en del af.</p><p>Markedet fungerer som platform for cirkulær økonomi og social bæredygtighed. Her gives ting nyt liv, idéer deles frit, og lokale initiativer får plads til at spire. Gennem genbrug, plantebaseret mad, workshops, talks, skaklounge, helbredshjørne og samtalesaloner inviterer vi både besøgende og aktører til at deltage aktivt, ikke kun som forbrugere, men som medskabere af et fællesskab.</p><p>Vi tror på, at forandring starter i det nære. I mødet mellem mennesker. I langsommere tempo, fælles refleksion og konkrete handlinger. Det Grønne Loppemarked er et eksperimenterende frirum, hvor vi øver os i at forestille os – og afprøve – andre måder at være i verden på.</p><p>📍 Den Grønne Cykelsti, Pladsen mellem Jagtvej og Rantzausgade, Nørrebro<br>🔗 Standbooking: https://detgroenneloppemarked.dk/</p>",
+        "path": "https://brugbyen.kk.dk/det-sker/det-groenne-loppemarked",
+        "external_url": null,
+        "scheduled_dates": [
+          {
+            "value": "2026-05-03T10:00:00+02:00",
+            "end_value": "2026-05-03T16:00:00+02:00",
+            "rrule": "RRULE:FREQ=MONTHLY;UNTIL=20261004T215900Z;BYDAY=SU;BYSETPOS=1\nEXDATE:20260705T080000Z,20260802T080000Z,20261004T080000Z",
+            "timezone": "Europe/Copenhagen",
+            "infinite": false
+          },
+          {
+            "value": "2026-05-17T10:00:00+02:00",
+            "end_value": "2026-05-17T16:00:00+02:00",
+            "rrule": null,
+            "timezone": "Europe/Copenhagen",
+            "infinite": false
+          },
+          {
+            "value": "2026-06-21T10:00:00+02:00",
+            "end_value": "2026-06-21T16:00:00+02:00",
+            "rrule": null,
+            "timezone": "Europe/Copenhagen",
+            "infinite": false
+          },
+          {
+            "value": "2026-08-09T10:00:00+02:00",
+            "end_value": "2026-08-09T16:00:00+02:00",
+            "rrule": null,
+            "timezone": "Europe/Copenhagen",
+            "infinite": false
+          },
+          {
+            "value": "2026-08-23T10:00:00+02:00",
+            "end_value": "2026-08-23T16:00:00+02:00",
+            "rrule": null,
+            "timezone": "Europe/Copenhagen",
+            "infinite": false
+          },
+          {
+            "value": "2026-09-20T10:00:00+02:00",
+            "end_value": "2026-09-20T16:00:00+02:00",
+            "rrule": null,
+            "timezone": "Europe/Copenhagen",
+            "infinite": false
+          }
+        ],
+        "schedule_type": "repeated",
+        "status": true,
+        "changed": "2026-02-04T14:01:32+00:00",
+        "langcode": "da"
+      },
+      "relationships": {
+        "node_type": {
+          "data": null
+        },
+        "uid": {
+          "data": null
+        },
+        "categories": {
+          "data": [
+            {
+              "type": "taxonomy_term--events_category",
+              "id": "59ed4265-effc-488d-934b-99195abafaa0",
+              "meta": {
+                "drupal_internal__target_id": 70
+              }
+            }
+          ]
+        },
+        "contact_list": {
+          "data": {
+            "type": "paragraph--contact_box",
+            "id": "92357bc6-e5d8-451d-acf3-6e7f8ae970fe",
+            "meta": {
+              "target_revision_id": 3220662,
+              "drupal_internal__target_id": 3199581
+            }
+          }
+        },
+        "content_status": {
+          "data": null
+        },
+        "district": {
+          "data": {
+            "type": "taxonomy_term--district",
+            "id": "22bda97f-3abc-46b7-9bef-d847ecedd9dd",
+            "meta": {
+              "drupal_internal__target_id": 47
+            }
+          }
+        },
+        "external_entity_source": {
+          "data": null
+        },
+        "group": {
+          "data": [
+            {
+              "type": "taxonomy_term--events_targetgroup",
+              "id": "976b8392-b844-46d8-8f08-cd1909936d01",
+              "meta": {
+                "drupal_internal__target_id": 12
+              }
+            }
+          ]
+        },
+        "image": {
+          "data": {
+            "type": "media--image",
+            "id": "510f90f1-bdee-438c-917b-9b0a544e2bae",
+            "meta": {
+              "drupal_internal__target_id": 17451
+            }
+          }
+        },
+        "local_keywords": {
+          "data": []
+        },
+        "paragraphs": {
+          "data": []
+        },
+        "price": {
+          "data": {
+            "type": "paragraph--price",
+            "id": "9a5897ce-e5c4-4f23-8410-782375dda4b2",
+            "meta": {
+              "target_revision_id": 3220665,
+              "drupal_internal__target_id": 3199584
+            }
+          }
+        },
+        "superevent": {
+          "data": null
+        },
+        "video": {
+          "data": null
+        }
+      }
+    },
+    {
+      "type": "event",
+      "id": "5776dba8-ced0-4d0c-ae56-60b7532426de",
+      "attributes": {
+        "drupal_internal__nid": 25841,
+        "title": "One Bowl",
+        "teaser": "One Bowl is a community kitchen serving vegan food every \r\nSunday.",
+        "body": "<p>Every week, a group of volunteers comes together to cook a warm, vegan meal for anyone who wants to join. We welcome people from all walks of life, no matter your background or financial situation. Our goal is to create a safe and kind space where everyone feels seen and valued. We believe in sharing food, stories, and time together to build community rooted in love, generosity, and equality. We post updates about each week's dinner on our Facebook page. Feel free to check in and come by!</p>",
+        "path": "https://brugbyen.kk.dk/det-sker/one-bowl",
+        "external_url": {
+          "uri": "https://kraftwerket.kk.dk/events/one-bowl-0",
+          "title": null,
+          "options": []
+        },
+        "scheduled_dates": [
+          {
+            "value": "2026-01-18T17:00:00+01:00",
+            "end_value": "2026-01-18T19:00:00+01:00",
+            "rrule": "RRULE:FREQ=WEEKLY;UNTIL=20261213T225900Z;BYDAY=SU",
+            "timezone": "Europe/Copenhagen",
+            "infinite": false
+          }
+        ],
+        "schedule_type": "repeated",
+        "status": true,
+        "changed": "2026-05-07T10:15:00+00:00",
+        "langcode": "da"
+      },
+      "relationships": {
+        "node_type": {
+          "data": null
+        },
+        "uid": {
+          "data": null
+        },
+        "categories": {
+          "data": [
+            {
+              "type": "taxonomy_term--events_category",
+              "id": "b70a49fa-9b8b-4d13-8a62-7e9457de0d22",
+              "meta": {
+                "drupal_internal__target_id": 187
+              }
+            }
+          ]
+        },
+        "contact_list": {
+          "data": {
+            "type": "paragraph--contact_box",
+            "id": "3de94e72-2929-4478-87fe-5e602424ccb6",
+            "meta": {
+              "target_revision_id": 3240035,
+              "drupal_internal__target_id": 3219149
+            }
+          }
+        },
+        "content_status": {
+          "data": null
+        },
+        "district": {
+          "data": {
+            "type": "taxonomy_term--district",
+            "id": "1564b5bf-f011-44d0-9498-2abb987e1b6a",
+            "meta": {
+              "drupal_internal__target_id": 48
+            }
+          }
+        },
+        "external_entity_source": {
+          "data": {
+            "type": "external_entity_source--external_entity_source",
+            "id": "missing",
+            "meta": {
+              "links": {
+                "help": {
+                  "href": "https://www.drupal.org/docs/8/modules/json-api/core-concepts#missing",
+                  "meta": {
+                    "about": "Usage and meaning of the 'missing' resource identifier."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "group": {
+          "data": [
+            {
+              "type": "taxonomy_term--events_targetgroup",
+              "id": "76d24157-5ab4-4e64-a93c-036eddf61d76",
+              "meta": {
+                "drupal_internal__target_id": 10
+              }
+            },
+            {
+              "type": "taxonomy_term--events_targetgroup",
+              "id": "f78c00d0-3df3-48ab-9919-8926da171dde",
+              "meta": {
+                "drupal_internal__target_id": 11
+              }
+            },
+            {
+              "type": "taxonomy_term--events_targetgroup",
+              "id": "976b8392-b844-46d8-8f08-cd1909936d01",
+              "meta": {
+                "drupal_internal__target_id": 12
+              }
+            },
+            {
+              "type": "taxonomy_term--events_targetgroup",
+              "id": "a3c29e3a-7a46-47f1-98b4-768879066653",
+              "meta": {
+                "drupal_internal__target_id": 13
+              }
+            }
+          ]
+        },
+        "image": {
+          "data": {
+            "type": "media--image",
+            "id": "3b0618c0-b3a4-4cf7-a7c0-eaad745fbdc0",
+            "meta": {
+              "drupal_internal__target_id": 9890
+            }
+          }
+        },
+        "local_keywords": {
+          "data": [
+            {
+              "type": "taxonomy_term--event_local",
+              "id": "a6b919e3-7e9b-4d9d-8993-932170f0b2cb",
+              "meta": {
+                "drupal_internal__target_id": 194
+              }
+            }
+          ]
+        },
+        "paragraphs": {
+          "data": []
+        },
+        "price": {
+          "data": {
+            "type": "paragraph--price",
+            "id": "51f955b2-f70b-4ec1-a97c-30c0512fdf88",
+            "meta": {
+              "target_revision_id": 3240038,
+              "drupal_internal__target_id": 3219152
+            }
+          }
+        },
+        "superevent": {
+          "data": null
+        },
+        "video": {
+          "data": null
+        }
+      }
+    },
+    {
+      "type": "event",
+      "id": "cd5537b1-236f-460e-b774-92a990ac6ae3",
+      "attributes": {
+        "drupal_internal__nid": 28611,
+        "title": "International Citizen Days 2026 (fredag)",
+        "teaser": "Du er inviteret til et helt særligt velkomstarrangement målrettet den internationale befolkning i Greater Copenhagen for at fejre mangfoldighed og tværkulturel forståelse. Arrangementet finder sted i hjertet af København den 25. og 26. september.",
+        "body": "<p>International Citizen Days 2026 samler offentlige myndigheder, private organisationer og lokale fællesskaber over to dage med hjælp og vejledning om alt fra karriere og netværk til bolig og socialt liv. Med et spændende program bestående af inspirerende oplæg, debatter, sjove aktiviteter og en livlig messe i en varm og hyggelig atmosfære er målet at gøre din overgang fra global til lokal borger så god som muligt.</p><p><strong>FREDAG DEN 25. SEPTEMBER 2026</strong></p><p>Fokus for fredag er karriere og netværk og giver dig mulighed for at møde spændende virksomheder samt en bred vifte af organisationer, der tilbyder vejledning i, hvordan du kan udfolde dit professionelle potentiale og kickstarte din karriere i Danmark. Du bliver introduceret til det danske arbejdsmarked – herunder de uskrevne regler i dansk arbejdskultur, rekrutteringsprocesser og overenskomster – og der vil være rig mulighed for at mingle og udvide dit netværk.</p><p>International Citizen Days arrangeres af Københavns Kommune/International House Copenhagen og er medfinansieret af EU’s Interreg ØKS-program som en del af Cross-border Talent Bridge-projektet sammen med&nbsp;European Social Fund og Danmarks Erhvervsfremmebestyrelse.</p><p><a href=\"https://icdays.kk.dk/\">Læs mere om International Citizen Days 2026 her</a></p><p><a href=\"https://www.facebook.com/internationalhousecopenhagen\">Følg International House Copenhagen på Facebook for flere opdateringer</a></p>",
+        "path": "https://brugbyen.kk.dk/det-sker/international-citizen-days-2026-fredag",
+        "external_url": null,
+        "scheduled_dates": [
+          {
+            "value": "2026-09-25T12:00:00+02:00",
+            "end_value": "2026-09-25T16:00:00+02:00",
+            "rrule": null,
+            "timezone": "Europe/Copenhagen",
+            "infinite": false
+          }
+        ],
+        "schedule_type": "single",
+        "status": true,
+        "changed": "2026-03-19T11:57:45+00:00",
+        "langcode": "da"
+      },
+      "relationships": {
+        "node_type": {
+          "data": null
+        },
+        "uid": {
+          "data": null
+        },
+        "categories": {
+          "data": [
+            {
+              "type": "taxonomy_term--events_category",
+              "id": "f601e492-b24d-4d30-b7a1-87e8e22ef1fd",
+              "meta": {
+                "drupal_internal__target_id": 64
+              }
+            },
+            {
+              "type": "taxonomy_term--events_category",
+              "id": "b2bd87aa-8227-4e5e-b985-34a268b8476f",
+              "meta": {
+                "drupal_internal__target_id": 182
+              }
+            }
+          ]
+        },
+        "contact_list": {
+          "data": {
+            "type": "paragraph--contact_box",
+            "id": "9db552aa-7868-47d0-9bc0-bc690db88858",
+            "meta": {
+              "target_revision_id": 3382257,
+              "drupal_internal__target_id": 3359781
+            }
+          }
+        },
+        "content_status": {
+          "data": null
+        },
+        "district": {
+          "data": {
+            "type": "taxonomy_term--district",
+            "id": "4f22fc11-aabb-4758-af72-fb255452d55d",
+            "meta": {
+              "drupal_internal__target_id": 50
+            }
+          }
+        },
+        "external_entity_source": {
+          "data": null
+        },
+        "group": {
+          "data": [
+            {
+              "type": "taxonomy_term--events_targetgroup",
+              "id": "976b8392-b844-46d8-8f08-cd1909936d01",
+              "meta": {
+                "drupal_internal__target_id": 12
+              }
+            }
+          ]
+        },
+        "image": {
+          "data": {
+            "type": "media--image",
+            "id": "2be2cc46-f9b2-47ff-b65d-532feeb9900c",
+            "meta": {
+              "drupal_internal__target_id": 19323
+            }
+          }
+        },
+        "local_keywords": {
+          "data": []
+        },
+        "paragraphs": {
+          "data": []
+        },
+        "price": {
+          "data": {
+            "type": "paragraph--price",
+            "id": "801d762a-b103-4537-b0e8-754e3a805d51",
+            "meta": {
+              "target_revision_id": 3382260,
+              "drupal_internal__target_id": 3359784
+            }
+          }
+        },
+        "superevent": {
+          "data": null
+        },
+        "video": {
+          "data": null
+        }
+      }
+    },
+    {
+      "type": "event",
+      "id": "782ca3f5-ea7d-4299-a29c-f5935f21fdd3",
+      "attributes": {
+        "drupal_internal__nid": 34951,
+        "title": "The Good Channel pop-up kunstinstallation",
+        "teaser": "Oplev The Good Channel på Træbryggen. En offentlig installation med gode nyheder, løbende talks og events, der sætter fokus på fremskridt, nye idéer og løsninger på nogle af verdens største udfordringer.",
+        "body": "<p>Kriser og konflikter fylder meget i nyhedsstrømmen. Særligt for unge kan en konstant strøm af kriser få fremtiden til at føles overvældende. Men verden er også fuld af fremskridt, nye idéer og mennesker, der finder løsninger på nogle af vores største udfordringer. De historier får bare sjældent den samme opmærksomhed.</p><p>The Good Channel er en offentlig installation skabt af A Circular Design Studio, som giver mere plads til netop de historier. Ikke for at se væk fra problemerne, men for at give et mere nuanceret og aktuelt billede af verden med nyheder kurateret af Verdens Bedste Nyheder. For de historier, vi bliver eksponeret for, påvirker vores syn på verden og på fremtiden. Vi tror på, at nuanceret viden kan skabe håb, og at håb kan skabe motivation til handling. Når vi også hører om de fremskridt, løsninger og initiativer, der allerede virker, bliver det lettere at forestille sig, at forandring er mulig, og at vi selv kan være med til at skabe den.</p><p>I generationer har TV’et været et vindue til verden og et sted, hvor vi har samlet os om nyhederne. Et stort fjernsyn står nu midt i det offentlige rum. Her er ingen lysende skærm eller endeløs strøm af breaking news. I stedet møder du en analog nyhedskanal med printede historier, der giver plads til fordybelse og inviterer dig til at stoppe op et øjeblik.</p><p>Historierne på skærmen skifter over tid, og installationen danner også ramme om talks, events og offentlige samtaler. Kig forbi, bliv lidt klogere på det, der bevæger verden fremad, og kom gerne igen. Alle er velkomne.</p>",
+        "path": "https://brugbyen.kk.dk/det-sker/the-good-channel-pop-up-kunstinstallation",
+        "external_url": null,
+        "scheduled_dates": [
+          {
+            "value": "2026-08-12T00:00:00+02:00",
+            "end_value": "2026-10-02T00:00:00+02:00",
+            "rrule": null,
+            "timezone": "Europe/Copenhagen",
+            "infinite": false
+          }
+        ],
+        "schedule_type": "prolonged",
+        "status": true,
+        "changed": "2026-08-12T07:49:44+00:00",
+        "langcode": "da"
+      },
+      "relationships": {
+        "node_type": {
+          "data": null
+        },
+        "uid": {
+          "data": null
+        },
+        "categories": {
+          "data": [
+            {
+              "type": "taxonomy_term--events_category",
+              "id": "d7db2b7d-1fda-4cb0-8648-84f771aa499d",
+              "meta": {
+                "drupal_internal__target_id": 158
+              }
+            },
+            {
+              "type": "taxonomy_term--events_category",
+              "id": "053c9213-7fce-4831-890b-fb4285b7039f",
+              "meta": {
+                "drupal_internal__target_id": 72
+              }
+            }
+          ]
+        },
+        "contact_list": {
+          "data": {
+            "type": "paragraph--contact_box",
+            "id": "8f8e2090-3e95-4718-a51a-bd7e910c06ee",
+            "meta": {
+              "target_revision_id": 3446698,
+              "drupal_internal__target_id": 3406447
+            }
+          }
+        },
+        "content_status": {
+          "data": null
+        },
+        "district": {
+          "data": {
+            "type": "taxonomy_term--district",
+            "id": "0ee52d1d-5065-4b3f-93b5-12bc7aff9b06",
+            "meta": {
+              "drupal_internal__target_id": 46
+            }
+          }
+        },
+        "external_entity_source": {
+          "data": null
+        },
+        "group": {
+          "data": [
+            {
+              "type": "taxonomy_term--events_targetgroup",
+              "id": "976b8392-b844-46d8-8f08-cd1909936d01",
+              "meta": {
+                "drupal_internal__target_id": 12
+              }
+            }
+          ]
+        },
+        "image": {
+          "data": {
+            "type": "media--image",
+            "id": "84d841c6-a7e9-4b6e-b2cf-26386d4b0714",
+            "meta": {
+              "drupal_internal__target_id": 25534
+            }
+          }
+        },
+        "local_keywords": {
+          "data": []
+        },
+        "paragraphs": {
+          "data": []
+        },
+        "price": {
+          "data": {
+            "type": "paragraph--price",
+            "id": "b23c16b9-84b0-4e51-acca-efeefbfb4cf6",
+            "meta": {
+              "target_revision_id": 3446701,
+              "drupal_internal__target_id": 3406450
+            }
+          }
+        },
+        "superevent": {
+          "data": null
+        },
+        "video": {
+          "data": null
+        }
+      }
+    }
+  ],
+  "included": [
+    {
+      "type": "media--image",
+      "id": "2638b0eb-bffa-4013-b727-3c1e91c9ec35",
+      "attributes": {
+        "name": "photo_2025-07-03_07-59-01.jpg"
+      },
+      "relationships": {
+        "bundle": {
+          "data": null
+        },
+        "uid": {
+          "data": null
+        },
+        "thumbnail": {
+          "data": {
+            "type": "file--file",
+            "id": "e7024bce-dc12-4e2d-a829-7ea61ecbd111",
+            "meta": {
+              "alt": null,
+              "title": null,
+              "width": 905,
+              "height": 1280,
+              "drupal_internal__target_id": 903680,
+              "url": "https://brugbyen.kk.dk/sites/default/files/co-creation/event/photo_2025-07-03_07-59-01.jpg"
+            }
+          }
+        },
+        "file": {
+          "data": {
+            "type": "file--file",
+            "id": "e7024bce-dc12-4e2d-a829-7ea61ecbd111",
+            "meta": {
+              "alt": "",
+              "title": "",
+              "width": 905,
+              "height": 1280,
+              "drupal_internal__target_id": 903680,
+              "url": "https://brugbyen.kk.dk/sites/default/files/co-creation/event/photo_2025-07-03_07-59-01.jpg"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "media--image",
+      "id": "05f69af0-2ebc-4fce-a3f7-62152487a69a",
+      "attributes": {
+        "name": "Unavngivet (30).png"
+      },
+      "relationships": {
+        "bundle": {
+          "data": null
+        },
+        "uid": {
+          "data": null
+        },
+        "thumbnail": {
+          "data": {
+            "type": "file--file",
+            "id": "124b4429-154e-4a1c-92ea-729bda57181d",
+            "meta": {
+              "alt": "",
+              "title": null,
+              "width": 1200,
+              "height": 554,
+              "drupal_internal__target_id": 921518,
+              "url": "https://brugbyen.kk.dk/sites/default/files/2025-10/Unavngivet%20%2830%29.png"
+            }
+          }
+        },
+        "file": {
+          "data": {
+            "type": "file--file",
+            "id": "124b4429-154e-4a1c-92ea-729bda57181d",
+            "meta": {
+              "alt": "",
+              "title": "",
+              "width": 1200,
+              "height": 554,
+              "drupal_internal__target_id": 921518,
+              "url": "https://brugbyen.kk.dk/sites/default/files/2025-10/Unavngivet%20%2830%29.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "media--image",
+      "id": "510f90f1-bdee-438c-917b-9b0a544e2bae",
+      "attributes": {
+        "name": "000070520033.jpg"
+      },
+      "relationships": {
+        "bundle": {
+          "data": null
+        },
+        "uid": {
+          "data": null
+        },
+        "thumbnail": {
+          "data": {
+            "type": "file--file",
+            "id": "564af9c2-bae9-49a9-8778-298df6849fe3",
+            "meta": {
+              "alt": null,
+              "title": null,
+              "width": 3130,
+              "height": 2075,
+              "drupal_internal__target_id": 1074984,
+              "url": "https://brugbyen.kk.dk/sites/default/files/co-creation/event/000070520033.jpg"
+            }
+          }
+        },
+        "file": {
+          "data": {
+            "type": "file--file",
+            "id": "564af9c2-bae9-49a9-8778-298df6849fe3",
+            "meta": {
+              "alt": "",
+              "title": "",
+              "width": 3130,
+              "height": 2075,
+              "drupal_internal__target_id": 1074984,
+              "url": "https://brugbyen.kk.dk/sites/default/files/co-creation/event/000070520033.jpg"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "media--image",
+      "id": "3b0618c0-b3a4-4cf7-a7c0-eaad745fbdc0",
+      "attributes": {
+        "name": "one%20bowl.jpg"
+      },
+      "relationships": {
+        "bundle": {
+          "data": null
+        },
+        "uid": {
+          "data": null
+        },
+        "thumbnail": {
+          "data": {
+            "type": "file--file",
+            "id": "f5d1ba26-0df4-44aa-830d-1371e3340172",
+            "meta": {
+              "alt": "",
+              "title": null,
+              "width": 2310,
+              "height": 893,
+              "drupal_internal__target_id": 1084682,
+              "url": "https://brugbyen.kk.dk/sites/default/files/one%2520bowl.jpg"
+            }
+          }
+        },
+        "file": {
+          "data": {
+            "type": "file--file",
+            "id": "f5d1ba26-0df4-44aa-830d-1371e3340172",
+            "meta": {
+              "alt": "",
+              "title": null,
+              "width": 2310,
+              "height": 893,
+              "drupal_internal__target_id": 1084682,
+              "url": "https://brugbyen.kk.dk/sites/default/files/one%2520bowl.jpg"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "media--image",
+      "id": "2be2cc46-f9b2-47ff-b65d-532feeb9900c",
+      "attributes": {
+        "name": "ICD 2026_lys.png"
+      },
+      "relationships": {
+        "bundle": {
+          "data": null
+        },
+        "uid": {
+          "data": null
+        },
+        "thumbnail": {
+          "data": {
+            "type": "file--file",
+            "id": "e98a09e3-678a-4925-b371-ea2b57ba4542",
+            "meta": {
+              "alt": "",
+              "title": null,
+              "width": 1920,
+              "height": 554,
+              "drupal_internal__target_id": 1154226,
+              "url": "https://brugbyen.kk.dk/sites/default/files/2026-03/ICD%202026_lys.png"
+            }
+          }
+        },
+        "file": {
+          "data": {
+            "type": "file--file",
+            "id": "e98a09e3-678a-4925-b371-ea2b57ba4542",
+            "meta": {
+              "alt": "",
+              "title": "",
+              "width": 1920,
+              "height": 554,
+              "drupal_internal__target_id": 1154226,
+              "url": "https://brugbyen.kk.dk/sites/default/files/2026-03/ICD%202026_lys.png"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "media--image",
+      "id": "84d841c6-a7e9-4b6e-b2cf-26386d4b0714",
+      "attributes": {
+        "name": "IMG_1816_0.JPG"
+      },
+      "relationships": {
+        "bundle": {
+          "data": null
+        },
+        "uid": {
+          "data": null
+        },
+        "thumbnail": {
+          "data": {
+            "type": "file--file",
+            "id": "498afc35-cec0-4a72-9b1e-23633f878d5f",
+            "meta": {
+              "alt": null,
+              "title": null,
+              "width": 5472,
+              "height": 3648,
+              "drupal_internal__target_id": 1178053,
+              "url": "https://brugbyen.kk.dk/sites/default/files/co-creation/event/IMG_1816_0.JPG"
+            }
+          }
+        },
+        "file": {
+          "data": {
+            "type": "file--file",
+            "id": "498afc35-cec0-4a72-9b1e-23633f878d5f",
+            "meta": {
+              "alt": "",
+              "title": "",
+              "width": 5472,
+              "height": 3648,
+              "drupal_internal__target_id": 1178053,
+              "url": "https://brugbyen.kk.dk/sites/default/files/co-creation/event/IMG_1816_0.JPG"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "file--file",
+      "id": "e7024bce-dc12-4e2d-a829-7ea61ecbd111",
+      "attributes": {
+        "uri": {
+          "value": "public://co-creation/event/photo_2025-07-03_07-59-01.jpg",
+          "url": "/sites/default/files/co-creation/event/photo_2025-07-03_07-59-01.jpg"
+        },
+        "filename": "photo_2025-07-03_07-59-01.jpg",
+        "filemime": "image/jpeg"
+      },
+      "relationships": {
+        "uid": {
+          "data": null
+        }
+      }
+    },
+    {
+      "type": "file--file",
+      "id": "124b4429-154e-4a1c-92ea-729bda57181d",
+      "attributes": {
+        "uri": {
+          "value": "public://2025-10/Unavngivet (30).png",
+          "url": "/sites/default/files/2025-10/Unavngivet%20%2830%29.png"
+        },
+        "filename": "Unavngivet (30).png",
+        "filemime": "image/png"
+      },
+      "relationships": {
+        "uid": {
+          "data": null
+        }
+      }
+    },
+    {
+      "type": "file--file",
+      "id": "564af9c2-bae9-49a9-8778-298df6849fe3",
+      "attributes": {
+        "uri": {
+          "value": "public://co-creation/event/000070520033.jpg",
+          "url": "/sites/default/files/co-creation/event/000070520033.jpg"
+        },
+        "filename": "000070520033.jpg",
+        "filemime": "image/jpeg"
+      },
+      "relationships": {
+        "uid": {
+          "data": null
+        }
+      }
+    },
+    {
+      "type": "file--file",
+      "id": "f5d1ba26-0df4-44aa-830d-1371e3340172",
+      "attributes": {
+        "uri": {
+          "value": "public://one%20bowl.jpg",
+          "url": "/sites/default/files/one%2520bowl.jpg"
+        },
+        "filename": "one%20bowl.jpg",
+        "filemime": "image/jpeg"
+      },
+      "relationships": {
+        "uid": {
+          "data": null
+        }
+      }
+    },
+    {
+      "type": "file--file",
+      "id": "e98a09e3-678a-4925-b371-ea2b57ba4542",
+      "attributes": {
+        "uri": {
+          "value": "public://2026-03/ICD 2026_lys.png",
+          "url": "/sites/default/files/2026-03/ICD%202026_lys.png"
+        },
+        "filename": "ICD 2026_lys.png",
+        "filemime": "image/png"
+      },
+      "relationships": {
+        "uid": {
+          "data": null
+        }
+      }
+    },
+    {
+      "type": "file--file",
+      "id": "498afc35-cec0-4a72-9b1e-23633f878d5f",
+      "attributes": {
+        "uri": {
+          "value": "public://co-creation/event/IMG_1816_0.JPG",
+          "url": "/sites/default/files/co-creation/event/IMG_1816_0.JPG"
+        },
+        "filename": "IMG_1816_0.JPG",
+        "filemime": "image/jpeg"
+      },
+      "relationships": {
+        "uid": {
+          "data": null
+        }
+      }
+    },
+    {
+      "type": "paragraph--price",
+      "id": "fe229868-602e-44e5-9429-d5ac50b94ffb",
+      "attributes": {
+        "price_type": "free",
+        "prices": [],
+        "unique_price": null,
+        "registration": false,
+        "link": null
+      },
+      "relationships": {
+        "paragraph_type": {
+          "data": {
+            "type": "paragraphs",
+            "id": "c0b8644e-1976-4e5a-aa08-363334750537",
+            "meta": {
+              "drupal_internal__target_id": "price"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "paragraph--price",
+      "id": "550fea5f-baa5-48cf-96c0-4fc4fad89299",
+      "attributes": {
+        "price_type": "payment_unique",
+        "prices": [],
+        "unique_price": "180",
+        "registration": false,
+        "link": {
+          "uri": "https://billetto.dk/e/lydbad-med-ole-testesen-billetter-1928976?utm_source=organiser&utm_medium=share&utm_campaign=copy_link&utm_content=1928976",
+          "title": "",
+          "options": []
+        }
+      },
+      "relationships": {
+        "paragraph_type": {
+          "data": {
+            "type": "paragraphs",
+            "id": "c0b8644e-1976-4e5a-aa08-363334750537",
+            "meta": {
+              "drupal_internal__target_id": "price"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "paragraph--price",
+      "id": "9a5897ce-e5c4-4f23-8410-782375dda4b2",
+      "attributes": {
+        "price_type": "free",
+        "prices": [],
+        "unique_price": null,
+        "registration": false,
+        "link": {
+          "uri": "https://detgroenneloppemarked.dk/book-en-stand/",
+          "title": "",
+          "options": []
+        }
+      },
+      "relationships": {
+        "paragraph_type": {
+          "data": {
+            "type": "paragraphs",
+            "id": "c0b8644e-1976-4e5a-aa08-363334750537",
+            "meta": {
+              "drupal_internal__target_id": "price"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "paragraph--price",
+      "id": "51f955b2-f70b-4ec1-a97c-30c0512fdf88",
+      "attributes": {
+        "price_type": "payment_multiple",
+        "prices": [
+          {
+            "price_title": "Pay what you can",
+            "price_value": 0
+          },
+          {
+            "price_title": "suggested donation",
+            "price_value": 50
+          }
+        ],
+        "unique_price": null,
+        "registration": false,
+        "link": null
+      },
+      "relationships": {
+        "paragraph_type": {
+          "data": {
+            "type": "paragraphs",
+            "id": "c0b8644e-1976-4e5a-aa08-363334750537",
+            "meta": {
+              "drupal_internal__target_id": "price"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "paragraph--price",
+      "id": "801d762a-b103-4537-b0e8-754e3a805d51",
+      "attributes": {
+        "price_type": "free",
+        "prices": [],
+        "unique_price": null,
+        "registration": true,
+        "link": {
+          "uri": "https://icdays.kk.dk/",
+          "title": "",
+          "options": []
+        }
+      },
+      "relationships": {
+        "paragraph_type": {
+          "data": {
+            "type": "paragraphs",
+            "id": "c0b8644e-1976-4e5a-aa08-363334750537",
+            "meta": {
+              "drupal_internal__target_id": "price"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "paragraph--price",
+      "id": "b23c16b9-84b0-4e51-acca-efeefbfb4cf6",
+      "attributes": {
+        "price_type": "free",
+        "prices": [],
+        "unique_price": null,
+        "registration": false,
+        "link": null
+      },
+      "relationships": {
+        "paragraph_type": {
+          "data": {
+            "type": "paragraphs",
+            "id": "c0b8644e-1976-4e5a-aa08-363334750537",
+            "meta": {
+              "drupal_internal__target_id": "price"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "paragraph--contact_box",
+      "id": "ea5efcce-9540-481c-8e80-43c90c698c42",
+      "attributes": {
+        "title": null
+      },
+      "relationships": {
+        "paragraph_type": {
+          "data": {
+            "type": "paragraphs",
+            "id": "466a4311-45e9-45f3-87a9-ea6c8c2887b7",
+            "meta": {
+              "drupal_internal__target_id": "contact_box"
+            }
+          }
+        },
+        "contact_list": {
+          "data": [
+            {
+              "type": "paragraph--contact_information",
+              "id": "aa2b3543-8090-4a7d-9449-563f87868414",
+              "meta": {
+                "target_revision_id": 2846429,
+                "drupal_internal__target_id": 2835185
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "paragraph--contact_box",
+      "id": "b41e35b8-2917-4ea9-be64-2151e9578bf9",
+      "attributes": {
+        "title": "Thorvaldsens Museum"
+      },
+      "relationships": {
+        "paragraph_type": {
+          "data": {
+            "type": "paragraphs",
+            "id": "466a4311-45e9-45f3-87a9-ea6c8c2887b7",
+            "meta": {
+              "drupal_internal__target_id": "contact_box"
+            }
+          }
+        },
+        "contact_list": {
+          "data": [
+            {
+              "type": "paragraph--contact_information",
+              "id": "10f89d0d-a5ee-415f-98ec-d421c5adc546",
+              "meta": {
+                "target_revision_id": 3445007,
+                "drupal_internal__target_id": 2884793
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "paragraph--contact_box",
+      "id": "92357bc6-e5d8-451d-acf3-6e7f8ae970fe",
+      "attributes": {
+        "title": null
+      },
+      "relationships": {
+        "paragraph_type": {
+          "data": {
+            "type": "paragraphs",
+            "id": "466a4311-45e9-45f3-87a9-ea6c8c2887b7",
+            "meta": {
+              "drupal_internal__target_id": "contact_box"
+            }
+          }
+        },
+        "contact_list": {
+          "data": [
+            {
+              "type": "paragraph--contact_information",
+              "id": "080996bc-dbdb-4ae8-a9eb-210d95bc2007",
+              "meta": {
+                "target_revision_id": 3220659,
+                "drupal_internal__target_id": 3199578
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "paragraph--contact_box",
+      "id": "3de94e72-2929-4478-87fe-5e602424ccb6",
+      "attributes": {
+        "title": null
+      },
+      "relationships": {
+        "paragraph_type": {
+          "data": {
+            "type": "paragraphs",
+            "id": "466a4311-45e9-45f3-87a9-ea6c8c2887b7",
+            "meta": {
+              "drupal_internal__target_id": "contact_box"
+            }
+          }
+        },
+        "contact_list": {
+          "data": [
+            {
+              "type": "paragraph--contact_information",
+              "id": "d4786726-040c-43d6-92d6-645901908c15",
+              "meta": {
+                "target_revision_id": 3240032,
+                "drupal_internal__target_id": 3219146
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "paragraph--contact_box",
+      "id": "9db552aa-7868-47d0-9bc0-bc690db88858",
+      "attributes": {
+        "title": null
+      },
+      "relationships": {
+        "paragraph_type": {
+          "data": {
+            "type": "paragraphs",
+            "id": "466a4311-45e9-45f3-87a9-ea6c8c2887b7",
+            "meta": {
+              "drupal_internal__target_id": "contact_box"
+            }
+          }
+        },
+        "contact_list": {
+          "data": [
+            {
+              "type": "paragraph--contact_information",
+              "id": "4749a28a-3123-4b1d-9e5f-92323c08ca1d",
+              "meta": {
+                "target_revision_id": 3382254,
+                "drupal_internal__target_id": 3359778
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "paragraph--contact_box",
+      "id": "8f8e2090-3e95-4718-a51a-bd7e910c06ee",
+      "attributes": {
+        "title": null
+      },
+      "relationships": {
+        "paragraph_type": {
+          "data": {
+            "type": "paragraphs",
+            "id": "466a4311-45e9-45f3-87a9-ea6c8c2887b7",
+            "meta": {
+              "drupal_internal__target_id": "contact_box"
+            }
+          }
+        },
+        "contact_list": {
+          "data": [
+            {
+              "type": "paragraph--contact_information",
+              "id": "3ac19ec5-76eb-4d9b-8754-b5f70bc83ffd",
+              "meta": {
+                "target_revision_id": 3446695,
+                "drupal_internal__target_id": 3406444
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "paragraph--contact_information",
+      "id": "aa2b3543-8090-4a7d-9449-563f87868414",
+      "attributes": {
+        "contact": {
+          "org_id": "",
+          "location_id": null,
+          "address_id": "",
+          "name": "Regnbuepladsen",
+          "alias": "",
+          "address_line1": "Regnbuepladsen 1",
+          "address_line2": "",
+          "accordion_address": "",
+          "postal_code": "1550",
+          "city": "København",
+          "specific_place": "",
+          "email": "",
+          "contact_link": "",
+          "phone": "",
+          "homepage": "",
+          "message_link": "",
+          "message_link_corporation": "",
+          "booking_link": "",
+          "contact_person_name": "",
+          "contact_person_email": "",
+          "contact_person_telephone": "",
+          "opening_hours_free_text": "",
+          "title": "",
+          "text": "",
+          "text_format": "wysiwyg_contact_box",
+          "processed": ""
+        }
+      },
+      "relationships": {
+        "paragraph_type": {
+          "data": {
+            "type": "paragraphs",
+            "id": "cd935cbe-6eaa-4eeb-b2d0-21168a046fc5",
+            "meta": {
+              "drupal_internal__target_id": "contact_information"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "paragraph--contact_information",
+      "id": "10f89d0d-a5ee-415f-98ec-d421c5adc546",
+      "attributes": {
+        "contact": {
+          "org_id": "b337",
+          "location_id": "",
+          "address_id": "",
+          "name": "Thorvaldsens Museum ",
+          "alias": "",
+          "address_line1": "Bertel Thorvaldsens Plads 2",
+          "address_line2": "",
+          "accordion_address": "",
+          "postal_code": "",
+          "city": "",
+          "specific_place": "",
+          "email": "",
+          "contact_link": "",
+          "phone": "",
+          "homepage": "",
+          "message_link": "",
+          "message_link_corporation": "",
+          "booking_link": "",
+          "contact_person_name": "",
+          "contact_person_email": "",
+          "contact_person_telephone": "",
+          "opening_hours_free_text": "",
+          "title": "",
+          "text": "",
+          "text_format": "wysiwyg_contact_box",
+          "processed": ""
+        }
+      },
+      "relationships": {
+        "paragraph_type": {
+          "data": {
+            "type": "paragraphs",
+            "id": "cd935cbe-6eaa-4eeb-b2d0-21168a046fc5",
+            "meta": {
+              "drupal_internal__target_id": "contact_information"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "paragraph--contact_information",
+      "id": "080996bc-dbdb-4ae8-a9eb-210d95bc2007",
+      "attributes": {
+        "contact": {
+          "org_id": "",
+          "location_id": null,
+          "address_id": "",
+          "name": "Den Grønne Cykelsti, Pladsen mellem Jagtvej og Rantzausgade, Nørrebro",
+          "alias": "",
+          "address_line1": "",
+          "address_line2": "",
+          "accordion_address": "",
+          "postal_code": "",
+          "city": "",
+          "specific_place": "",
+          "email": "",
+          "contact_link": "",
+          "phone": "",
+          "homepage": "https://www.facebook.com/detgroenneloppemarked?locale=da_DK",
+          "message_link": "",
+          "message_link_corporation": "",
+          "booking_link": "",
+          "contact_person_name": "",
+          "contact_person_email": "",
+          "contact_person_telephone": "",
+          "opening_hours_free_text": "",
+          "title": "",
+          "text": "",
+          "text_format": "wysiwyg_contact_box",
+          "processed": ""
+        }
+      },
+      "relationships": {
+        "paragraph_type": {
+          "data": {
+            "type": "paragraphs",
+            "id": "cd935cbe-6eaa-4eeb-b2d0-21168a046fc5",
+            "meta": {
+              "drupal_internal__target_id": "contact_information"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "paragraph--contact_information",
+      "id": "d4786726-040c-43d6-92d6-645901908c15",
+      "attributes": {
+        "contact": {
+          "org_id": "",
+          "location_id": null,
+          "address_id": "",
+          "name": "KraftWerket",
+          "alias": "",
+          "address_line1": "Valgårdsvej 2",
+          "address_line2": "",
+          "accordion_address": "",
+          "postal_code": "2500",
+          "city": "Valby",
+          "specific_place": "",
+          "email": "",
+          "contact_link": "",
+          "phone": "",
+          "homepage": "",
+          "message_link": "",
+          "message_link_corporation": "",
+          "booking_link": "",
+          "contact_person_name": "",
+          "contact_person_email": "",
+          "contact_person_telephone": "",
+          "opening_hours_free_text": "",
+          "title": "",
+          "text": "",
+          "text_format": "wysiwyg_contact_box",
+          "processed": ""
+        }
+      },
+      "relationships": {
+        "paragraph_type": {
+          "data": {
+            "type": "paragraphs",
+            "id": "cd935cbe-6eaa-4eeb-b2d0-21168a046fc5",
+            "meta": {
+              "drupal_internal__target_id": "contact_information"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "paragraph--contact_information",
+      "id": "4749a28a-3123-4b1d-9e5f-92323c08ca1d",
+      "attributes": {
+        "contact": {
+          "org_id": "",
+          "location_id": null,
+          "address_id": "",
+          "name": "Øksnehallen",
+          "alias": "",
+          "address_line1": "Halmtorvet 11",
+          "address_line2": "",
+          "accordion_address": "",
+          "postal_code": "1700",
+          "city": "København",
+          "specific_place": "",
+          "email": "info@example.org",
+          "contact_link": "",
+          "phone": "",
+          "homepage": "http://www.icdays.kk.dk/",
+          "message_link": "",
+          "message_link_corporation": "",
+          "booking_link": "",
+          "contact_person_name": "",
+          "contact_person_email": "",
+          "contact_person_telephone": "",
+          "opening_hours_free_text": "",
+          "title": "",
+          "text": "",
+          "text_format": "wysiwyg_contact_box",
+          "processed": ""
+        }
+      },
+      "relationships": {
+        "paragraph_type": {
+          "data": {
+            "type": "paragraphs",
+            "id": "cd935cbe-6eaa-4eeb-b2d0-21168a046fc5",
+            "meta": {
+              "drupal_internal__target_id": "contact_information"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "paragraph--contact_information",
+      "id": "3ac19ec5-76eb-4d9b-8754-b5f70bc83ffd",
+      "attributes": {
+        "contact": {
+          "org_id": "",
+          "location_id": null,
+          "address_id": "",
+          "name": "Træbryggen foran Dansk Arkitektur Center i BLOX",
+          "alias": "",
+          "address_line1": "Bryghuspladsen 10",
+          "address_line2": "",
+          "accordion_address": "",
+          "postal_code": "1473",
+          "city": "København K",
+          "specific_place": "",
+          "email": "",
+          "contact_link": "",
+          "phone": "",
+          "homepage": "https://www.acirculardesignstudio.com/kunstv%C3%A6rker",
+          "message_link": "",
+          "message_link_corporation": "",
+          "booking_link": "",
+          "contact_person_name": "",
+          "contact_person_email": "",
+          "contact_person_telephone": "",
+          "opening_hours_free_text": "",
+          "title": "",
+          "text": "",
+          "text_format": "wysiwyg_contact_box",
+          "processed": ""
+        }
+      },
+      "relationships": {
+        "paragraph_type": {
+          "data": {
+            "type": "paragraphs",
+            "id": "cd935cbe-6eaa-4eeb-b2d0-21168a046fc5",
+            "meta": {
+              "drupal_internal__target_id": "contact_information"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "taxonomy_term--district",
+      "id": "a18bf6f2-abd2-45f9-85ec-92c4ea16ee0b",
+      "attributes": {
+        "name": "Amager Vest",
+        "weight": 0
+      }
+    },
+    {
+      "type": "taxonomy_term--district",
+      "id": "0ee52d1d-5065-4b3f-93b5-12bc7aff9b06",
+      "attributes": {
+        "name": "Indre by",
+        "weight": 5
+      }
+    },
+    {
+      "type": "taxonomy_term--district",
+      "id": "22bda97f-3abc-46b7-9bef-d847ecedd9dd",
+      "attributes": {
+        "name": "Nørrebro",
+        "weight": 6
+      }
+    },
+    {
+      "type": "taxonomy_term--district",
+      "id": "1564b5bf-f011-44d0-9498-2abb987e1b6a",
+      "attributes": {
+        "name": "Valby",
+        "weight": 7
+      }
+    },
+    {
+      "type": "taxonomy_term--district",
+      "id": "4f22fc11-aabb-4758-af72-fb255452d55d",
+      "attributes": {
+        "name": "Vesterbro / Kgs. Enghave",
+        "weight": 9
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "d89a18e3-a449-4983-85de-72d1290b938c",
+      "attributes": {
+        "name": "Bevægelse",
+        "weight": 0
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "0a5cb693-79bc-4255-892a-9c39feadc24f",
+      "attributes": {
+        "name": "Musik",
+        "weight": 15
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "59ed4265-effc-488d-934b-99195abafaa0",
+      "attributes": {
+        "name": "Marked",
+        "weight": 14
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "b70a49fa-9b8b-4d13-8a62-7e9457de0d22",
+      "attributes": {
+        "name": "Mad",
+        "weight": 13
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "f601e492-b24d-4d30-b7a1-87e8e22ef1fd",
+      "attributes": {
+        "name": "Debat og foredrag",
+        "weight": 1
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "b2bd87aa-8227-4e5e-b985-34a268b8476f",
+      "attributes": {
+        "name": "Fællesskaber",
+        "weight": 6
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "d7db2b7d-1fda-4cb0-8648-84f771aa499d",
+      "attributes": {
+        "name": "Historie og samfund",
+        "weight": 7
+      }
+    },
+    {
+      "type": "taxonomy_term--events_category",
+      "id": "053c9213-7fce-4831-890b-fb4285b7039f",
+      "attributes": {
+        "name": "Kunst",
+        "weight": 11
+      }
+    },
+    {
+      "type": "taxonomy_term--events_targetgroup",
+      "id": "76d24157-5ab4-4e64-a93c-036eddf61d76",
+      "attributes": {
+        "name": "Børn",
+        "weight": 0
+      }
+    },
+    {
+      "type": "taxonomy_term--events_targetgroup",
+      "id": "976b8392-b844-46d8-8f08-cd1909936d01",
+      "attributes": {
+        "name": "Voksne",
+        "weight": 2
+      }
+    },
+    {
+      "type": "taxonomy_term--events_targetgroup",
+      "id": "f78c00d0-3df3-48ab-9919-8926da171dde",
+      "attributes": {
+        "name": "Unge",
+        "weight": 1
+      }
+    },
+    {
+      "type": "taxonomy_term--events_targetgroup",
+      "id": "a3c29e3a-7a46-47f1-98b4-768879066653",
+      "attributes": {
+        "name": "Seniorer",
+        "weight": 3
+      }
+    }
+  ],
+  "links": {
+    "self": {
+      "href": "https://brugbyen.kk.dk/api/event?filter%5Bstatus%5D=1&filter%5Bnid%5D%5Bcondition%5D%5Bpath%5D=drupal_internal__nid&filter%5Bnid%5D%5Bcondition%5D%5Boperator%5D=IN&filter%5Bnid%5D%5Bcondition%5D%5Bvalue%5D%5B0%5D=9536&filter%5Bnid%5D%5Bcondition%5D%5Bvalue%5D%5B1%5D=25841&filter%5Bnid%5D%5Bcondition%5D%5Bvalue%5D%5B2%5D=28611&filter%5Bnid%5D%5Bcondition%5D%5Bvalue%5D%5B3%5D=34951&filter%5Bnid%5D%5Bcondition%5D%5Bvalue%5D%5B4%5D=25686&filter%5Bnid%5D%5Bcondition%5D%5Bvalue%5D%5B5%5D=17981&include=image.file%2Cprice%2Ccontact_list.contact_list%2Cdistrict%2Ccategories%2Cgroup&page%5Blimit%5D=50"
+    }
+  },
+  "meta": {
+    "count": 6
+  }
+}
