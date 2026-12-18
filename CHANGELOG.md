@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [3.0.5] - 2026-12-18
+
 - Updated the `symfony/*` packages to 6.4.53 and `guzzlehttp/guzzle` to 8.8.1 to fix the advisories that
   `composer audit` reported (#709).
 - Updated PHP in the API image to 8.4.29 to fix the PHP security advisories. The image uses the new
