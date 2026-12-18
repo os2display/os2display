@@ -2,6 +2,8 @@
 
 ## Table of contents
 
+- [Unreleased](#unreleased)
+  - [BRND feed: empty sport centre](#brnd-feed-empty-sport-centre)
 - [2.x -> 3.0](#2x---30)
   - [What changed](#what-changed)
   - [Operator guide](#operator-guide)
@@ -19,6 +21,13 @@
     - [Convert external templates to custom templates](#convert-external-templates-to-custom-templates)
     - [`BaseSlideExecution` replaced by hooks](#baseslideexecution-replaced-by-hooks)
     - [Removed feed types](#removed-feed-types)
+
+## Unreleased
+
+### BRND feed: empty sport centre
+
+A BRND feed source with an empty sport centre ID now shows the bookings of the whole company. Before, it
+showed no data. Set a sport centre ID to keep the bookings of one centre.
 
 ## 2.x -> 3.0
 

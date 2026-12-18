@@ -49,6 +49,7 @@ class BrndFeedType implements FeedTypeInterface
                 'type' => 'text',
                 'name' => 'sport_center_id',
                 'label' => 'Sportcenter ID',
+                'helpText' => 'Tom = alle centre.',
                 'formGroupClasses' => 'mb-3',
             ],
         ];
@@ -97,11 +98,12 @@ class BrndFeedType implements FeedTypeInterface
             $secrets = new SecretsDTO($feedSource);
 
             $baseUri = $secrets->apiBaseUri;
-            $sportCenterId = $configuration['sport_center_id'] ?? null;
+            $sportCenterId = $configuration['sport_center_id'] ?? '';
+            $sportCenterId = is_string($sportCenterId) ? $sportCenterId : '';
             $areaFilter = $configuration['area'] ?? '';
             $facilityFilter = $configuration['facility'] ?? '';
 
-            if ('' === $baseUri || !is_string($sportCenterId) || '' === trim($sportCenterId)) {
+            if ('' === $baseUri) {
                 return $result;
             }
 
@@ -309,7 +311,7 @@ class BrndFeedType implements FeedTypeInterface
 
     public function getRequiredConfiguration(): array
     {
-        return ['sport_center_id'];
+        return [];
     }
 
     public function getSupportedFeedOutputType(): string

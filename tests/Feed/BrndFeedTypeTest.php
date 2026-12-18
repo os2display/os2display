@@ -12,6 +12,10 @@ use App\Service\FeedService;
 use PHPUnit\Framework\TestCase;
 use Psr\Cache\CacheItemPoolInterface;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\Cache\Adapter\ArrayAdapter;
+use Symfony\Component\HttpClient\MockHttpClient;
+use Symfony\Component\HttpClient\Response\MockResponse;
+use Symfony\Component\Uid\Ulid;
 
 class BrndFeedTypeTest extends TestCase
 {
@@ -123,6 +127,80 @@ class BrndFeedTypeTest extends TestCase
             '2.0',
             ['BKN-5'],
         ];
+    }
+
+    public function testSportCenterIsNotRequired(): void
+    {
+        $feedType = $this->createFeedType([]);
+
+        $this->assertSame([], $feedType->getRequiredConfiguration());
+    }
+
+    public function testGetDataWithoutSportCenterStillFetchesBookings(): void
+    {
+        $feedType = $this->createFeedType($this->sampleBookings());
+
+        $data = $feedType->getData($this->createFeed([], '2.0'));
+
+        $this->assertSame(['BKN-1', 'BKN-2', 'BKN-3', 'BKN-4', 'BKN-5'], array_column($data['bookings'], 'bookingcode'));
+    }
+
+    public function testAdminFormHelpTextSaysEmptySportCenterMeansAllCenters(): void
+    {
+        $options = $this->createFeedType([])->getAdminFormOptions($this->createFeedSource('2.0'));
+        $option = $this->findFormOption($options, 'sport_center_id');
+
+        $this->assertSame('Sportcenter ID', $option['label'] ?? null);
+        $this->assertSame('Tom = alle centre.', $option['helpText'] ?? null);
+    }
+
+    public function testApiClientAsksForTheWholeCompanyWithoutSportCenter(): void
+    {
+        $body = $this->requestedBookingsBody('');
+
+        $this->assertSame('company', $body['companyID']);
+        $this->assertSame('company', $body['associationID']);
+        $this->assertSame('Company', $body['associationType']);
+    }
+
+    public function testApiClientAsksForTheSportCenterWhenSet(): void
+    {
+        $body = $this->requestedBookingsBody('sport-1');
+
+        $this->assertSame('company', $body['companyID']);
+        $this->assertSame('sport-1', $body['associationID']);
+        $this->assertSame('Sportcenter', $body['associationType']);
+    }
+
+    /**
+     * @return array<string, mixed> the JSON body of the bookings request
+     */
+    private function requestedBookingsBody(string $sportCenterId): array
+    {
+        $bookingsBody = null;
+        $httpClient = new MockHttpClient(function (string $method, string $url, array $options) use (&$bookingsBody): MockResponse {
+            if (str_ends_with($url, '/generate-token')) {
+                return new MockResponse('{"data":{"access_token":"t"}}');
+            }
+            $bookingsBody = json_decode($options['body'], true);
+
+            return new MockResponse('{"data":[]}');
+        });
+        $feedSource = $this->createMock(FeedSource::class);
+        $feedSource->method('getSecrets')->willReturn([
+            'api_base_uri' => 'https://brndapi.brnd.com',
+            'company_id' => 'company',
+            'api_auth_key' => 'key',
+            'api_version' => '1.0',
+        ]);
+        $feedSource->method('getId')->willReturn(new Ulid());
+
+        $client = new ApiClient($httpClient, new ArrayAdapter(), $this->createMock(LoggerInterface::class));
+        $client->getInfomonitorBookingsDetails($feedSource, $sportCenterId);
+
+        $this->assertIsArray($bookingsBody);
+
+        return $bookingsBody;
     }
 
     public function testGetAdminFormOptionsIncludesHelpTextForIdFiltersOnApiV2(): void

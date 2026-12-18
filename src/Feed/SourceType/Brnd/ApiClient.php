@@ -16,6 +16,7 @@ class ApiClient
 {
     private const string AUTH_ASSOCIATION_TYPE = 'Company';
     private const string BOOKINGS_ASSOCIATION_TYPE = 'Sportcenter';
+    private const string BOOKINGS_ASSOCIATION_TYPE_COMPANY = 'Company';
     private const int STATUS_CANCELLED = 5;
     private const int STATUS_ALLOCATED = 4;
     private const int TOKEN_TTL = 1200;
@@ -96,11 +97,18 @@ class ApiClient
 
             $versionPath = '/v'.$secrets->apiVersion;
 
+            // Empty sport centre: ask for the whole company.
+            $isCompany = '' === trim($sportCenterId);
+            $associationId = $isCompany ? $secrets->companyId : $sportCenterId;
+            $associationType = $isCompany
+                ? self::BOOKINGS_ASSOCIATION_TYPE_COMPANY
+                : self::BOOKINGS_ASSOCIATION_TYPE;
+
             return $client->request('POST', $versionPath.'/get-infomonitor-bookings-details', [
                 'json' => [
                     'companyID' => $secrets->companyId,
-                    'associationID' => $sportCenterId,
-                    'associationType' => self::BOOKINGS_ASSOCIATION_TYPE,
+                    'associationID' => $associationId,
+                    'associationType' => $associationType,
                     'date' => $date,
                     'startTime' => $startTime,
                     'endTime' => $endTime,

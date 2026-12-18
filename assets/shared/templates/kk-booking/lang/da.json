@@ -1,0 +1,15 @@
+{
+  "labelTime": [{ "type": 0, "value": "Hvornår" }],
+  "labelPlace": [{ "type": 0, "value": "Hvor" }],
+  "labelArea": [{ "type": 0, "value": "Område" }],
+  "labelActivity": [{ "type": 0, "value": "Hvad" }],
+  "labelBookingBy": [{ "type": 0, "value": "Hvem" }],
+  "labelTeam": [{ "type": 0, "value": "Hold" }],
+  "labelChangingRooms": [{ "type": 0, "value": "Omklædningsrum" }],
+  "labelRemarks": [{ "type": 0, "value": "Bemærkninger" }],
+  "sectionNow": [{ "type": 0, "value": "Nu" }],
+  "sectionLater": [{ "type": 0, "value": "Senere i dag" }],
+  "sectionToday": [{ "type": 0, "value": "I dag" }],
+  "sectionFinished": [{ "type": 0, "value": "Afsluttet" }],
+  "page": [{ "type": 0, "value": "side" }]
+}

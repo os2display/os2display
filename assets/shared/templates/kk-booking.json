@@ -1,0 +1,310 @@
+{
+  "title": "KK Booking",
+  "id": "01M3V8GSQWMEHT0AJXYN3XM85A",
+  "options": {},
+  "adminForm": [
+    {
+      "key": "kk-booking-form-1",
+      "input": "header",
+      "text": "Skabelon: KK Booking",
+      "name": "header1",
+      "formGroupClasses": "h4 mb-3"
+    },
+    {
+      "key": "kk-booking-form-2",
+      "input": "header-h3",
+      "text": "Opsæt feed",
+      "name": "header2",
+      "formGroupClasses": "h5 mb-3"
+    },
+    {
+      "key": "kk-booking-form-3",
+      "input": "feed",
+      "text": "Opsæt feed",
+      "name": "feeds",
+      "supportedFeedOutputType": "brnd-booking",
+      "singleSelect": false,
+      "formGroupClasses": "mb-3"
+    },
+    {
+      "key": "kk-booking-form-4",
+      "input": "duration",
+      "name": "duration",
+      "type": "number",
+      "min": "1",
+      "label": "Varighed pr. side (i sekunder)",
+      "helpText": "Antal sekunder hver side vises. Er der flere bookinger, end der er plads til, vises de på flere sider.",
+      "required": true,
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-booking-form-5",
+      "input": "header-h3",
+      "text": "Visning",
+      "name": "header3",
+      "formGroupClasses": "h5 mt-3 mb-3"
+    },
+    {
+      "key": "kk-booking-form-6",
+      "input": "input",
+      "name": "title",
+      "label": "Overskrift",
+      "helpText": "Lad stå tomt for at bruge anlæggets navn fra den første booking.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-booking-form-7",
+      "input": "checkbox",
+      "name": "hideNowSection",
+      "label": "Skjul \"Nu\"-sektion",
+      "helpText": "Samler de igangværende bookinger med de kommende i én liste.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-booking-form-8",
+      "input": "checkbox",
+      "name": "showFinished",
+      "label": "Vis afsluttede bookinger",
+      "helpText": "Viser dagens afsluttede bookinger nederst. Som standard fjernes en booking, når den er slut.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-booking-form-9",
+      "input": "checkbox",
+      "name": "hideClock",
+      "label": "Skjul ur",
+      "helpText": "Fjerner klokkeslættet i overskriften.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-booking-form-10",
+      "input": "select",
+      "required": true,
+      "label": "Tekststørrelse",
+      "formGroupClasses": "col-md-6 mb-3",
+      "options": [
+        {
+          "key": "fontsize1",
+          "title": "xs",
+          "value": "font-size-xs"
+        },
+        {
+          "key": "fontsize2",
+          "title": "s",
+          "value": "font-size-s"
+        },
+        {
+          "key": "fontsize3",
+          "title": "m",
+          "value": "font-size-m"
+        },
+        {
+          "key": "fontsize4",
+          "title": "l",
+          "value": "font-size-lg"
+        },
+        {
+          "key": "fontsize5",
+          "title": "xl",
+          "value": "font-size-xl"
+        }
+      ],
+      "name": "fontSize"
+    },
+    {
+      "key": "kk-booking-form-11",
+      "input": "header-h3",
+      "text": "Felter",
+      "name": "header4",
+      "formGroupClasses": "h5 mt-3 mb-3"
+    },
+    {
+      "key": "kk-booking-form-12",
+      "input": "checkbox",
+      "name": "hideTime",
+      "label": "Skjul kolonnen Hvornår",
+      "helpText": "Skjuler tidspunktet for bookingen.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-booking-form-13",
+      "input": "input",
+      "name": "labelTime",
+      "label": "Etiket: Hvornår",
+      "helpText": "Lad stå tomt for \"Hvornår\".",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-booking-form-14",
+      "input": "checkbox",
+      "name": "hidePlace",
+      "label": "Skjul kolonnen Hvor",
+      "helpText": "Skjuler banen eller lokalet.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-booking-form-15",
+      "input": "input",
+      "name": "labelPlace",
+      "label": "Etiket: Hvor",
+      "helpText": "Lad stå tomt for \"Hvor\".",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-booking-form-16",
+      "input": "checkbox",
+      "name": "hideActivity",
+      "label": "Skjul kolonnen Hvad",
+      "helpText": "Skjuler aktiviteten.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-booking-form-17",
+      "input": "input",
+      "name": "labelActivity",
+      "label": "Etiket: Hvad",
+      "helpText": "Lad stå tomt for \"Hvad\".",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-booking-form-18",
+      "input": "checkbox",
+      "name": "hideBookingBy",
+      "label": "Skjul kolonnen Hvem",
+      "helpText": "Skjuler, hvem der har booket.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-booking-form-19",
+      "input": "input",
+      "name": "labelBookingBy",
+      "label": "Etiket: Hvem",
+      "helpText": "Lad stå tomt for \"Hvem\".",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-booking-form-20",
+      "input": "checkbox",
+      "name": "hideRemarks",
+      "label": "Skjul kolonnen Bemærkninger",
+      "helpText": "Kolonnen vises kun, når mindst én booking på siden har en bemærkning.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-booking-form-21",
+      "input": "input",
+      "name": "labelRemarks",
+      "label": "Etiket: Bemærkninger",
+      "helpText": "Lad stå tomt for \"Bemærkninger\".",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-booking-form-22",
+      "input": "checkbox",
+      "name": "hideChangingRooms",
+      "label": "Skjul kolonnen Omklædningsrum",
+      "helpText": "Kolonnen vises kun, når mindst én booking på siden har et omklædningsrum.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-booking-form-23",
+      "input": "input",
+      "name": "labelChangingRooms",
+      "label": "Etiket: Omklædningsrum",
+      "helpText": "Lad stå tomt for \"Omklædningsrum\".",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-booking-form-24",
+      "input": "textarea",
+      "name": "houseBookingNames",
+      "label": "Anlæggets egne bookinger (én pr. linje)",
+      "helpText": "Bookinger, hvor \"Hvem\" svarer til en af linjerne, samles i én linje i bunden i stedet for at fylde rækker. Standard: Anlæggets egen brug.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-booking-form-25",
+      "input": "checkbox",
+      "name": "showHouseBookingsAsRows",
+      "label": "Vis anlæggets egne bookinger som rækker",
+      "helpText": "Viser dem som almindelige rækker i stedet for i linjen i bunden.",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-booking-form-26",
+      "input": "header-h3",
+      "text": "Logo",
+      "name": "header5",
+      "formGroupClasses": "h5 mt-3 mb-3"
+    },
+    {
+      "key": "kk-booking-form-27",
+      "input": "checkbox",
+      "label": "Vis logo fra tema",
+      "name": "showLogo",
+      "formGroupClasses": "col-md-6 mb-3"
+    },
+    {
+      "key": "kk-booking-form-28",
+      "input": "select",
+      "required": false,
+      "label": "Logostørrelse",
+      "formGroupClasses": "col-md-6 mb-3",
+      "options": [
+        {
+          "key": "logosize1",
+          "title": "s",
+          "value": "logo-size-s"
+        },
+        {
+          "key": "logosize2",
+          "title": "m",
+          "value": "logo-size-m"
+        },
+        {
+          "key": "logosize3",
+          "title": "l",
+          "value": "logo-size-l"
+        }
+      ],
+      "name": "logoSize"
+    },
+    {
+      "key": "kk-booking-form-29",
+      "input": "select",
+      "required": false,
+      "label": "Logoposition",
+      "formGroupClasses": "col-md-6 mb-3",
+      "options": [
+        {
+          "key": "logoposition1",
+          "title": "Top/venstre",
+          "value": "logo-position-top-left"
+        },
+        {
+          "key": "logoposition2",
+          "title": "Top/højre",
+          "value": "logo-position-top-right"
+        },
+        {
+          "key": "logoposition3",
+          "title": "Bund/venstre",
+          "value": "logo-position-bottom-left"
+        },
+        {
+          "key": "logoposition4",
+          "title": "Bund/højre",
+          "value": "logo-position-bottom-right"
+        }
+      ],
+      "name": "logoPosition"
+    },
+    {
+      "key": "kk-booking-form-30",
+      "input": "checkbox",
+      "label": "Margin om logo",
+      "name": "logoMargin",
+      "formGroupClasses": "col-md-6 mb-3"
+    }
+  ]
+}
